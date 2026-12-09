@@ -182,5 +182,19 @@
     "date": "September 2026",
     "status": "OK",
     "checklistRow": "R8"
+  },
+  "fabric-1279972-op": {
+    "text": "How can we easily identify local measures?",
+    "source": "\"Local measures on report with shared dataset\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/local-meaures-on-report-with-shared-dataset/1279972",
+    "date": "August 2020",
+    "status": "OK"
+  },
+  "fabric-4892941-ans": {
+    "text": "Power BI currently has no built-in dependency view for report-level measures.",
+    "source": "Accepted answer, \"How to find all used measures within Power BI report on DirectLake?\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/ho-to-find-all-used-measures-within-power-bi-report-on-directlake/4892941",
+    "date": "December 2025",
+    "status": "OK"
   }
 }
