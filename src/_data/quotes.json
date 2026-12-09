@@ -39,6 +39,13 @@
     "status": "FIX",
     "checklistRow": "4"
   },
+  "fabric-2954348": {
+    "text": "I have no breadcrumb trail on what was there.",
+    "source": "\"Fix this Something's wrong with one or more fields\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/fix-this-somethings-wrong-with-one-or-more-fields-/2954348",
+    "date": "December 2022",
+    "status": "OK"
+  },
   "fabric-144939": {
     "text": "Is there a way to retrieve all measures from one pbix file and export or copy them to a txt file? That would help for further documentation and as well mass changes if needed.",
     "source": "\"Is there a way to retrieve all measures?\", Fabric Community",
