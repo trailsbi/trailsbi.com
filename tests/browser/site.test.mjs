@@ -261,28 +261,30 @@ for (const scheme of ["dark"]) {
 }
 
 test("no page requests anything from another origin; images are sized; pages stay under budget", async () => {
-  const context = await ctx.browser.newContext();
-  const p = await context.newPage();
   const problems = [];
-  let bytes = 0;
-  p.on("request", (req) => {
-    if (!req.url().startsWith(ctx.base) && !req.url().startsWith("data:")) problems.push(`external request: ${req.url()}`);
-  });
-  p.on("response", async (res) => {
-    const type = res.request().resourceType();
-    if (["document", "stylesheet", "script"].includes(type)) {
-      try { bytes += (await res.body()).length; } catch { /* ignore */ }
-    }
-  });
   for (const u of ALL) {
-    bytes = 0;
-    await p.goto(ctx.base + u, { waitUntil: "load" });
-    if (bytes > 150 * 1024) problems.push(`${u}: ${Math.round(bytes / 1024)} KB of HTML, CSS and JS`);
+    // A new context for each page is a first visit with an empty cache. Every body is counted
+    // before the total is checked.
+    const context = await ctx.browser.newContext();
+    const p = await context.newPage();
+    const bodies = [];
+    p.on("request", (req) => {
+      if (!req.url().startsWith(ctx.base) && !req.url().startsWith("data:")) problems.push(`external request: ${req.url()}`);
+    });
+    p.on("response", (res) => {
+      if (["document", "stylesheet", "script"].includes(res.request().resourceType())) {
+        bodies.push(res.body().then((b) => b.length, () => 0));
+      }
+    });
+    await p.goto(ctx.base + u, { waitUntil: "networkidle" });
+    const bytes = (await Promise.all(bodies)).reduce((a, b) => a + b, 0);
+    // 200 KB uncompressed (the user, 9 Dec 2026): the shared stylesheet and live.js put the largest pages at about 185.
+    if (bytes > 200 * 1024) problems.push(`${u}: ${Math.round(bytes / 1024)} KB of HTML, CSS and JS`);
     const bad = await p.evaluate(() => [...document.querySelectorAll("img")]
       .filter((i) => !i.getAttribute("width") || !i.getAttribute("height") || !i.hasAttribute("alt")).map((i) => i.src));
     for (const b of bad) problems.push(`${u}: image without width, height or alt: ${b}`);
+    await context.close();
   }
-  await context.close();
   assert.deepEqual(problems, []);
 });
 
