@@ -195,8 +195,9 @@ test("the menu stays when you follow any of its links, and while you scroll", { 
     for (const y of [0, 600, 100000]) {
       await page.evaluate((top) => scrollTo(0, top), y);
       await page.waitForTimeout(60);
-      const r = await page.evaluate(() => ({ nav: document.querySelector(".docs-menu").getBoundingClientRect().top, foot: document.querySelector(".foot").getBoundingClientRect().top }));
-      assert.ok(r.nav >= -1 || r.foot < 800, `${href} at ${y}: the menu is at ${r.nav}`);
+      // On a short page the menu reaches the end of its column and goes up with it, which is right.
+      const r = await page.evaluate(() => { const m = document.querySelector(".docs-menu"); const box = m.getBoundingClientRect(); return { nav: box.top, end: m.parentElement.getBoundingClientRect().bottom - box.bottom }; });
+      assert.ok(r.nav >= -1 || Math.abs(r.end) <= 1, `${href} at ${y}: the menu is at ${r.nav}`);
     }
   }
   await context.close();
