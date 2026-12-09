@@ -90,7 +90,7 @@ test("inner pages on a laptop: grids and lists are hairline cells from frame to 
   const context = await ctx.browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await context.newPage();
   const GRIDS = { "/features/": ".fgrid", "/problems/": ".qs.cards", 
-    "/changelog/": ".changelog" }; // Articles, Samples, sample views, Feedback and Design partners are cards (live.test.mjs)
+    "/changelog/": ".changelog" }; // Articles, Samples, sample views, Feedback and Design partners are cards (live-cards.test.mjs)
   const problems = [];
   for (const [u, sel] of Object.entries(GRIDS)) {
     await p.goto(ctx.base + u);
@@ -109,7 +109,7 @@ test("inner pages on a laptop: grids and lists are hairline cells from frame to 
 
 // Every card on the site tints when the pointer is over it, except home's question, security and setup
 // cards, and the boxes of Articles, Samples, sample views, Feedback, Design partners and Support: those keep their background
-// and turn teal at the edge, with dots (live.test.mjs).
+// and turn teal at the edge, with dots (live-cards.test.mjs).
 const CARDS = [ // the Lineage tour's names draw a teal line instead (lineage.test.mjs)
   ["/problems/", ".qs.cards > li"], ["/features/", ".fcard"],
   ...(ALL.includes("/docs/") ? [["/docs/", ".docs-cards > li"]] : [])];

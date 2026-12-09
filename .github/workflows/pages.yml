@@ -55,9 +55,15 @@ jobs:
           TRAILSBI_DIR: trailsbi
       - name: Check internal links
         run: node tools/check-links.mjs
+      # Chromium only: the runner image has the libraries it needs, and the site brings its own fonts.
+      # --with-deps fetched 36 MB of fonts from Ubuntu's mirror, which once took ten minutes.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Browser checks (layout, accessibility, no external requests)
         run: |
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
           npm run test:browser
         env:
           TRAILSBI_DIR: trailsbi
