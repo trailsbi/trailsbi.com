@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; frame-src 'self' https://www.youtube-nocookie.com">
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
@@ -11,18 +11,17 @@
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:image" content="{{ site.url }}{{ ogImage or '/og.jpg' }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#13203B">
+<meta name="theme-color" content="#0E151E">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="TrailsBI blog" href="/blog/feed.xml">
-<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-{%- for sheet in extraCss %}
-<link rel="stylesheet" href="/assets/css/{{ sheet }}">
-{%- endfor %}
-<script src="/assets/js/theme-init.js"></script>
-{%- for block in jsonldFor({ kind: jsonld or 'page', url: page.url, title: question or title, description: description, site: site, release: release, faq: faq, breadcrumbs: breadcrumbs, updated: updated, published: published, author: author, image: ogImage }) %}
+<link rel="preload" href="/assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+{#- Pages of the site that keep the docs menu also need docs.css. #}
+{%- set sheets = extraCss or [] %}{% if page.url in docs.linked and "docs.css" not in sheets %}{% set sheets = sheets.concat(["docs.css"]) %}{% endif %}
+<link rel="stylesheet" href="/assets/css/{{ sheets | cssBundle }}.css">
+{%- if livePage %}
+<script src="/assets/js/init.js"></script>
+{%- endif %}
+{%- for block in jsonldFor({ kind: jsonld or 'page', url: page.url, title: question or title, description: description, site: site, release: release, faq: faq, breadcrumbs: breadcrumbs, updated: updated, published: published, author: author, image: ogImage, component: component }) %}
 <script type="application/ld+json">{{ block | ldjson | safe }}</script>
 {%- endfor %}

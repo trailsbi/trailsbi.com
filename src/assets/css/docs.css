@@ -21,7 +21,7 @@
 #docs-results p { margin: 0; padding: 12px; color: var(--muted); }
 #docs-results mark { background: none; color: var(--ink); font-weight: 600; }
 .docs-nav { padding: 14px; font-size: 15px; }
-.docs-nav h2 { margin: 18px 0 4px; color: var(--muted); font: 600 13.5px var(--sans); letter-spacing: 0; }
+.docs-nav h2 { margin: 12px 0 2px; color: var(--muted); font: 600 13.5px var(--sans); letter-spacing: 0; }
 .docs-nav h2:first-child { margin-top: 0; }
 .docs-nav ul { list-style: none; margin: 0; padding: 0; }
 .docs-nav a { display: block; padding: 4px 10px; border-left: 1px solid var(--line); color: var(--ink-2); text-decoration: none; line-height: 1.4; }

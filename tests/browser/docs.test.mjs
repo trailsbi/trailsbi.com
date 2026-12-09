@@ -128,7 +128,7 @@ test("docs in print: no menu, search or On this page", { skip }, async () => {
 });
 
 for (const [w, cols] of [[1440, 2], [1100, 2], [820, 2], [390, 1], [320, 1]]) {
-  test(`docs home at ${w}px: the search, two big cards, six small ones and a list, nothing cut off`, { skip }, async () => {
+  test(`docs home at ${w}px: the search, two big cards, eight small ones and a list, nothing cut off`, { skip }, async () => {
     const { page, context } = await open(HOME, { viewport: { width: w, height: 900 } });
     const r = await page.evaluate(() => {
       const box = (el) => el.getBoundingClientRect(), all = (s) => [...document.querySelectorAll(s)];
@@ -141,7 +141,8 @@ for (const [w, cols] of [[1440, 2], [1100, 2], [820, 2], [390, 1], [320, 1]]) {
         n: [big.length, small.length, all(".docs-list > li").length],
         cols: [cols(big), cols(small)],
         near: space.filter(([l, r]) => l < 20 || r < 20 || Math.abs(l - r) > 2).map((x) => x.map(Math.round)),
-        heights: new Set(small.map((c) => Math.round(box(c).height))).size,
+        // the guides are grouped by component (Lineage, Diff, Scan): within a group the cards are one height
+        heights: Math.max(...all(".docs-small").map((g) => new Set([...g.children].map((c) => Math.round(box(c).height))).size)),
         sizes: [size(big), size(small)],
         left: small.filter((c) => box(c.querySelector("svg")).right <= box(c.querySelector("h3")).left).length,
         cut: [...big, ...small].filter((c) => { const s = box(c.querySelector("svg")); return [".da-main", ".da-back"].some((q) => { const b = box(c.querySelector(q)); return b.left < s.left - 1 || b.right > s.right + 1; }); }).length,
@@ -150,11 +151,11 @@ for (const [w, cols] of [[1440, 2], [1100, 2], [820, 2], [390, 1], [320, 1]]) {
         search: [Math.round(box(document.getElementById("docs-search")).height), Math.round(box(document.getElementById("docs-search")).width), Math.round(box(document.querySelector(".docs-main")).width), box(document.getElementById("docs-search")).bottom < box(big[0]).top],
       };
     });
-    assert.deepEqual(r.n, [2, 6, 4]);
+    assert.deepEqual(r.n, [2, 8, 4]); // Scan 1, Lineage's six views (the user, 9 Dec 2026), Diff 1
     assert.deepEqual(r.cols, [cols, cols]);
     assert.deepEqual(r.near, [], "a small card's drawing has the same space on both sides, 20px or more");
     assert.equal(r.heights, 1, "the small cards differ in height");
-    assert.deepEqual([r.sizes, r.left, r.cut, r.over], [[1, 1], 6, 0, 0]);
+    assert.deepEqual([r.sizes, r.left, r.cut, r.over], [[1, 1], 8, 0, 0]);
     assert.deepEqual(r.plain, ["rgba(0, 0, 0, 0)", "0px"], "a small card's drawing has no panel and no line");
     assert.ok(r.search[0] >= 48 && r.search[1] >= Math.min(r.search[2], 480) - 1 && r.search[3], `search ${r.search}`);
     await context.close();

@@ -1,4 +1,4 @@
-// Screenshots of built pages at 390, 768 and 1440 px, light and dark, into .shots/.
+// Screenshots of built pages at 390, 768 and 1440 px, in the site's one theme (dark), into .shots/.
 // Usage: node tools/shots.mjs [/path/ ...]   (no paths = every page)
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -15,7 +15,7 @@ const server = await startServer(0);
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 try {
-  for (const theme of ["light", "dark"]) {
+  for (const theme of ["dark"]) {
     for (const width of widths) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme });
       const page = await context.newPage();

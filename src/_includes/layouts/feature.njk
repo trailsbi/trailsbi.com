@@ -4,9 +4,20 @@
 {% from "macros/components.njk" import cmd, figure as fig, related as relatedList with context %}
 {% block content %}
 {%- set body = content | headingIds -%}
+{#- The views' pages are in the docs' Lineage section (the user, 8 Dec 2026): the docs' menu beside them and
+    "On this page" on the right, as on the other docs pages. The others keep the article layout. #}
+{%- set inDocs = page.url in docs.linked %}
+{%- if inDocs %}
+<div class="wrap docs">
+  {% include "partials/docs-menu.njk" %}
+  <div class="docs-main">
+  <article class="article-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a> / Lineage</nav>
+{%- else %}
 <div class="wrap article">
   <article class="article-main">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/features/">Features</a> / <span aria-current="page">{{ heading }}</span></nav>
+{%- endif %}
     <h1>{{ heading }}</h1>
     <p class="lede">{{ lede | safe }}</p>
     {%- if figure %}
@@ -19,12 +30,22 @@
     {{ relatedList(answers) | replace('class="related"', 'class="related answers"') | safe }}
     <p class="sample-link">See it on a real model: <a href="{{ sample.href }}">{{ sample.name }}</a>. Open the {{ sample.view }} view from the side rail.</p>
   </article>
+  {%- if inDocs %}
+  </div>
+  <aside class="docs-toc" aria-label="On this page">
+    <h2 class="side-h">On this page</h2>
+    <ul class="toc">
+      {%- for h in body | headings %}<li><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}
+      <li><a href="#answers-these-questions">Answers these questions</a></li>
+    </ul>
+  </aside>
+  {%- else %}
   <aside class="article-side" aria-label="On this page">
     <div class="try">
       <p>Try it on your own project.</p>
       {#- pip only: the box has no pip/uv switch, so it must not follow a choice made elsewhere. #}
       {{ cmd("cmd-side", "pip install trailsbi") }}
-      <p class="small"><a href="/setup/">Install and setup</a></p>
+      <p class="small"><a href="/setup/">Installation</a></p>
     </div>
     <div>
       <h2 class="side-h">On this page</h2>
@@ -40,5 +61,6 @@
     </div>
     {%- endif %}
   </aside>
+  {%- endif %}
 </div>
 {% endblock %}

@@ -1,0 +1,16 @@
+---js
+{
+  layout: "layouts/page.njk",
+  pagination: { data: "samples", size: 1, alias: "s", before: (all) => all.filter((s) => s.scan), addAllPagesToCollections: true },
+  permalink: "/samples/{{ s.title | slugify }}/scan/",
+  extraCss: ["pages.css"],
+  bodyClass: "no-frame",
+  tool: "scan",
+}
+---
+{#- A sample's Scan page (the user, 9 Dec 2026): what the sample is, then the Scan report itself, embedded. -#}
+<section class="sample" aria-labelledby="h-{{ s.id }}">
+  {% include "partials/sample-head.njk" %}
+  <p class="sample-note">{{ s.scan.note }}</p>
+  <iframe class="sample-frame" src="{{ s.scan.report }}" title="{{ s.title }}: the TrailsBI Scan report" loading="lazy"></iframe>
+</section>

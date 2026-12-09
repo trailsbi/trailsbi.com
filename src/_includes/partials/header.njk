@@ -13,7 +13,6 @@
     <a class="gh" href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>
     {%- endif %}{% endfor %}
     <a class="gh" href="{{ site.github }}">GitHub</a>
-    <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">{% include "partials/theme-icons.njk" %}</button>
     <a class="btn small btn-install" href="/setup/">Install</a>
     <details class="menu">
       <summary>Menu</summary>

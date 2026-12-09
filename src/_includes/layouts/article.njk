@@ -41,7 +41,11 @@
       <p>Try it on your own project.</p>
       {#- pip only: the box has no pip/uv switch, so it must not follow a choice made elsewhere. #}
       {{ cmd("cmd-side", "pip install trailsbi") }}
-      <p class="small"><a href="/setup/">Install and setup</a></p>
+      <p class="small"><a href="/setup/">Installation</a></p>
+      {%- set owners = components | answeredBy(page.url) %}
+      {%- if owners.length %}
+      <p class="small">Answered by {% for c in owners %}{% if not loop.first %} and {% endif %}<a href="/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}.</p>
+      {%- endif %}
     </div>
     <div>
       <h2 class="side-h">On this page</h2>

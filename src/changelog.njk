@@ -3,13 +3,16 @@ layout: layouts/page.njk
 permalink: /changelog/
 title: Changelog | TrailsBI
 description: Every TrailsBI release and what changed in it, newest first, from the project's CHANGELOG on GitHub. The current version is shown at the top.
-extraCss: [pages.css]
+extraCss: [pages.css, live.css]
+livePage: true
 breadcrumbs: [{ name: Changelog, url: /changelog/ }]
 ---
+{%- from "macros/components.njk" import cmd with context %}
+<div class="card changelog-intro">
 <div class="changelog-head"><h1>Changelog</h1><a href="{{ site.github }}/releases.atom">RSS</a></div>
 <p class="lede">Every release of TrailsBI, newest first. The current version is {{ release.version }}, released {{ release.date | readableDate }}. Update with:</p>
-{% from "macros/components.njk" import cmd with context %}
 {{ cmd("cmd-upgrade", "pip install -U trailsbi", "uv tool upgrade trailsbi", "Update with") }}
+</div>
 {#- One section per release date, newest first: the date on the left, and on the right each release of that day.
     The text is the tool's CHANGELOG. lib/changelog.js splits it into changes and gives each its image from
     changelogImages.json. Every release keeps its own anchor, so links to /changelog/#<version> still land on it. #}

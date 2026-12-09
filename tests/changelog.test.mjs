@@ -90,3 +90,11 @@ test("links to a change lead to it", () => {
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(exists("/changelog/") && raw("/changelog/").includes("releases.atom"), "no feed");
 });
+
+// The title, the line and the update command sit in a card of their own (the user, 9 Dec 2026).
+test("changelog: the title, the current version line and the update command are in one card above the releases", () => {
+  const card = page("/changelog/").querySelector("main .changelog-intro");
+  assert.ok(card, "no card");
+  assert.ok(card.querySelector(".changelog-head h1") && card.querySelector(".lede") && card.querySelector(".cmd code"), "the card misses the title, the line or the command");
+  assert.ok(card.nextElementSibling?.classList.contains("changelog"), "the releases do not follow the card");
+});

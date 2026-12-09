@@ -10,7 +10,7 @@ extraCss: [pages.css]
 tags: feature
 order: 1
 breadcrumbs:
-  - { name: Features, url: /features/ }
+  - { name: Docs, url: /docs/ }
 figure:
   img: /img/ws-workspace.jpg
   alt: "TrailsBI Workspace view on Microsoft's samples arranged as two workspaces, with one semantic model and its three reports selected"

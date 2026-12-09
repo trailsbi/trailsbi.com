@@ -1,0 +1,276 @@
+[
+  {
+    "slug": "scan",
+    "homeArt": "scan",
+    "name": "TrailsBI Scan",
+    "short": "Scan",
+    "pitch": "Scan traces passwords, keys and typed data in your project, before you share it.",
+    "finds": ["passwords", "keys", "typed data"],
+    "answers": [
+      "Is there any saved keys in the project?",
+      "Is it safe to push the project to Git?",
+      "Is there any typed data in the queries?",
+      "Which values are picked in filters?"
+    ],
+    "line": "Passwords, keys and typed data in your project, before you share it.",
+    "command": "trailsbi scan \"D:\\Reports\\Sales\"",
+    "title": "TrailsBI Scan: find passwords and keys in a Power BI project",
+    "description": "Find passwords, keys, tokens and typed rows in a Power BI project's files before you share it or push it to Git. Free, and it runs offline.",
+    "art": "secret",
+    "picture": {
+      "img": "/img/changelog/scan.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": "The page of TrailsBI Scan: a key, a password and a token found in queries, showing only their first two characters, with the file and line."
+    },
+    "docs": "/docs/scan/",
+    "docsText": "Security check",
+    "questions": [
+      {
+        "q": "Is there a password in this project?",
+        "a": "Passwords, keys and tokens in Power Query, DAX, parameters, connection strings, descriptions, report texts and comments."
+      },
+      {
+        "q": "Is it safe to push this project to Git?",
+        "a": "Scan lists what shouldn't be shared, with the object, the file and the line, so you can remove it first."
+      },
+      {
+        "q": "Did someone type data into a query?",
+        "a": "Rows typed into queries with Enter data, #table or Table.FromRows, and into DATATABLE."
+      },
+      {
+        "q": "Which values are picked in filters?",
+        "a": "The fields with values picked in filters, slicers and bookmarks, and how many."
+      }
+    ],
+    "steps": [
+      "Save the report in Power BI Desktop as a Power BI project: File, Save as, Power BI project (.pbip).",
+      "Run trailsbi scan on the project, or on a folder with several reports and models.",
+      "Read the report it writes, as a page, Markdown or JSON. It never shows a secret: only its first two characters."
+    ],
+    "insideIntro": "Each finding says which object it's in, and the file and line.",
+    "parts": [
+      {
+        "text": "Secrets: passwords, keys and tokens, and the known shapes of cloud and service keys"
+      },
+      {
+        "text": "Typed rows: data typed into queries and DATATABLE"
+      },
+      {
+        "text": "Picked values: the fields with values picked in filters, slicers and bookmarks"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does the report show the secrets it finds?",
+        "a": "No. It shows only the first two characters of a secret, and none of a short one. Typed and picked values aren't in it either."
+      },
+      {
+        "q": "Does it change my project?",
+        "a": "No. It changes nothing in the project, saves no run, and nothing leaves your machine."
+      },
+      {
+        "q": "Does finding nothing mean there is nothing?",
+        "a": "No. Scan knows the common ways to write these. A password built from pieces, or a key with a name of your own, isn't found."
+      },
+      {
+        "q": "Can I run it in a pipeline?",
+        "a": "Yes. It writes Markdown and JSON as well as the page, for a pull request or another tool."
+      }
+    ],
+    "problems": []
+  },
+  {
+    "slug": "lineage",
+    "homeArt": "report",
+    "name": "TrailsBI Lineage",
+    "short": "Lineage",
+    "pitch": "Lineage shows where every field comes from and where it goes, model health and AI readiness.",
+    "finds": ["comes from", "where it goes", "model health", "AI readiness"],
+    "answers": [
+      "Where is this measure used?",
+      "Where does this number come from?",
+      "Which columns can I safely remove?",
+      "Is the model ready for Copilot?"
+    ],
+    "line": "Where every field comes from and where it goes, model health and AI readiness.",
+    "command": "trailsbi lineage \"D:\\Reports\\Sales\"",
+    "title": "TrailsBI Lineage: end-to-end data lineage for Power BI, free and offline",
+    "description": "Follow any column or measure from data source to visual, across every report on a model, with model health and AI readiness. Free, and it runs offline.",
+    "art": "chain",
+    "sample": "/samples/",
+    "docs": "/docs/first-report/",
+    "docsText": "Your first report",
+    "questions": [
+      {
+        "q": "Where is this measure used?",
+        "a": "Every visual and page that uses it, across all the reports on the model, including report-level measures.",
+        "href": "/power-bi-where-used/"
+      },
+      {
+        "q": "Where does this number come from?",
+        "a": "The data source, queries, tables, columns and measures it reads, in order, down to the column.",
+        "href": "/power-bi-column-level-lineage/"
+      },
+      {
+        "q": "Which columns can I safely remove?",
+        "a": "Columns and measures that no visual, measure, relationship or filter uses, so you can remove them with confidence.",
+        "href": "/find-unused-columns-measures-power-bi/"
+      },
+      {
+        "q": "Is the model ready for Copilot?",
+        "a": "A structural readiness score from the foundations Microsoft recommends, with the items each finding is about.",
+        "href": "/features/ai-readiness/"
+      }
+    ],
+    "steps": [
+      "Save the report in Power BI Desktop as a Power BI project: File, Save as, Power BI project (.pbip).",
+      "Run trailsbi lineage on the project, or on a folder with several reports and models.",
+      "Open the page it writes: one HTML file with Lineage, Model, Reports, Health and AI Readiness, to read in any browser or attach to a pull request."
+    ],
+    "insideIntro": "One page with six views of the project. Select an item in one view to see it in the others.",
+    "parts": [
+      {
+        "text": "Lineage: where a field comes from, and everything built on it",
+        "href": "/features/lineage/"
+      },
+      {
+        "text": "Workspace: every report and model of a folder, and how they connect",
+        "href": "/features/workspace/"
+      },
+      {
+        "text": "Model: every table, column, measure and relationship, with its code",
+        "href": "/features/model/"
+      },
+      {
+        "text": "Reports: what each page and visual uses",
+        "href": "/features/reports/"
+      },
+      {
+        "text": "Health: Best Practice Analyzer rules, unused and missing fields",
+        "href": "/features/health/"
+      },
+      {
+        "text": "AI Readiness: whether the model is set up the way Copilot needs",
+        "href": "/features/ai-readiness/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is TrailsBI Lineage free?",
+        "a": "Yes. It is open source under the Apache 2.0 licence, with no sign-in, no trial and no limits."
+      },
+      {
+        "q": "Does it need access to the Power BI service?",
+        "a": "No. It reads the TMDL and PBIR files of a project saved in Power BI Desktop. It needs no workspace permissions, no XMLA endpoint and no admin rights."
+      },
+      {
+        "q": "Does it read my data?",
+        "a": "No. It reads metadata files only and never opens cache.abf or imported data. Nothing leaves your machine."
+      },
+      {
+        "q": "Can it show lineage across several reports and models?",
+        "a": "Yes. Point it at a folder, or several, and it builds one page for every report and model in them, with the live connections between them."
+      },
+      {
+        "q": "Can I see the same views inside Power BI?",
+        "a": "Yes. trailsbi lineage with --embed adds the TrailsBI visual to the report, with the same views."
+      }
+    ],
+    "problems": [
+      "/power-bi-where-used/",
+      "/power-bi-impact-analysis-rename-delete/",
+      "/find-unused-columns-measures-power-bi/",
+      "/power-bi-column-level-lineage/",
+      "/inherited-power-bi-model/",
+      "/document-power-bi-model/"
+    ]
+  },
+  {
+    "slug": "diff",
+    "homeArt": "diff",
+    "name": "TrailsBI Diff",
+    "short": "Diff",
+    "pitch": "Diff tells you what a change breaks, before you publish your reports to a broader audience.",
+    "finds": ["breaks", "before you publish"],
+    "answers": [
+      "What breaks if I rename this?",
+      "What changed since the last version?",
+      "Which visuals may show different numbers?",
+      "What does this pull request change?"
+    ],
+    "line": "What a change breaks, before your users find out.",
+    "command": "trailsbi diff \"D:\\Reports\\Sales\"",
+    "title": "TrailsBI Diff: compare two versions of a Power BI project",
+    "description": "Compare two versions of a Power BI project and see what changed, which visuals and measures break, and what may show different numbers. Free and offline.",
+    "art": "rename",
+    "picture": {
+      "img": "/img/changelog/diff.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": "The page of TrailsBI Diff for Microsoft's Store Sales sample: one visual breaks, and the renamed and rewritten measures are listed."
+    },
+    "docs": "/docs/diff/",
+    "docsText": "Compare versions",
+    "questions": [
+      {
+        "q": "What breaks if I rename this?",
+        "a": "Every visual, measure and filter that no longer resolves, apart from what was already broken.",
+        "href": "/power-bi-impact-analysis-rename-delete/"
+      },
+      {
+        "q": "What changed since the last version?",
+        "a": "What was removed, added, renamed, moved or rewritten, with the code before and after. Reformatted DAX is no change."
+      },
+      {
+        "q": "Which visuals may show different numbers?",
+        "a": "The visuals and pages that use a measure, column or filter whose meaning changed."
+      },
+      {
+        "q": "What does this pull request change?",
+        "a": "Markdown for the pull request, and JSON that a pipeline can use to fail the build when something breaks."
+      }
+    ],
+    "steps": [
+      "Run trailsbi lineage on the project once, or keep both versions in folders.",
+      "Change the report or the model, then run trailsbi diff on the project.",
+      "Read the page it writes: what changed, what breaks and why, to read, send or attach to a ticket."
+    ],
+    "insideIntro": "A rename is a rename, not a delete and an add, and what was already broken is listed apart.",
+    "parts": [
+      {
+        "text": "What breaks: references that no longer resolve, and everything built on them"
+      },
+      {
+        "text": "What may show different numbers: visuals and pages that use what changed"
+      },
+      {
+        "text": "What changed: removed, added, renamed, moved, rewritten and recreated objects"
+      },
+      {
+        "text": "What was already broken, and what the change does to Health and readiness"
+      }
+    ],
+    "faq": [
+      {
+        "q": "What can it compare?",
+        "a": "A project with its last saved run, two folders, or two saved runs. Old first, then new."
+      },
+      {
+        "q": "Does it count a rename as a delete and an add?",
+        "a": "No. Objects are paired by the identifier Power BI keeps, so a rename is a rename, and following a rename in code is no change."
+      },
+      {
+        "q": "Can it fail a build?",
+        "a": "Yes, with a step of your own: it writes Markdown for the pull request and JSON that says what breaks. Findings alone don't fail the build."
+      },
+      {
+        "q": "Does it change my project?",
+        "a": "No. It saves no run and changes none of the project's files."
+      }
+    ],
+    "problems": [
+      "/power-bi-impact-analysis-rename-delete/"
+    ]
+  }
+]

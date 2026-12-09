@@ -1,0 +1,23 @@
+{#- The embed section: --embed puts the TrailsBI visual inside a Power BI report. It works for Lineage
+    today, so it sits on /lineage/; it comes back to home once every tool can embed. Reports from
+    TrailsBI 1.8.0 and earlier link to /#visual, which init.js forwards here. #}
+{%- from "macros/components.njk" import cmd with context %}
+<section class="sec" id="visual" aria-labelledby="visual-h"><div class="wrap visual">
+  <div>
+    <h2 id="visual-h">Embed inside Power BI</h2>
+    <p class="intro">The TrailsBI visual shows the same Lineage, Model, Reports, Health and AI Readiness views inside a Power BI report.</p>
+    <p>One command sets it up: <code>--embed</code> adds a hidden TrailsBI table to the model and a TrailsBI page with the visual already on it.</p>
+    <div class="actions">
+      <a class="btn" href="{{ site.marketplace }}">Get it on Microsoft Marketplace</a>
+      <a class="btn quiet" href="/features/power-bi-visual/">How the visual works</a>
+    </div>
+  </div>
+  <div class="visual-steps">
+    <ol class="vsteps">
+      <li>Save your Power BI file in PBIP, then run:{{ cmd("cmd-embed", 'trailsbi lineage "your-pbip-project-path" --embed', wrap=true) }}</li>
+      <li>Open the project and refresh (Home, Refresh), then go to the TrailsBI page.</li>
+    </ol>
+    <p class="small">Note: The TrailsBI page is hidden from report readers, but the table holds your model's names, DAX and data source addresses, and what someone typed into the project, such as a password. Embed it only where that is allowed.</p>
+    <p class="small">Report not in the PBIR format? <a href="/features/power-bi-visual/#get-the-visual">Add the visual by hand</a>.</p>
+  </div>
+</div></section>

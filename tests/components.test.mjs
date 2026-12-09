@@ -10,14 +10,9 @@ const itemKey = (i) => (i.kind === "column" ? `column:${i.table}[${i.label}]` : 
 const tokens = readFileSync(new URL("../src/assets/css/tokens.css", import.meta.url), "utf8");
 const gallery = () => draftsSite().page("/_dev/components/");
 
-test("icons.json colours match the --t-* tokens (light and dark)", () => {
-  const light = tokens.split("@media")[0];
-  const dark = tokens.split(':root[data-theme="dark"]')[1];
-  for (const [kind, hex] of Object.entries(icons.colors.light)) {
-    assert.match(light, new RegExp(`--t-${kind}:\\s*${hex}`, "i"), `light --t-${kind}`);
-  }
+test("icons.json's dark colours match the --t-* tokens (the site is dark only)", () => {
   for (const [kind, hex] of Object.entries(icons.colors.dark)) {
-    assert.match(dark, new RegExp(`--t-${kind}:\\s*${hex}`, "i"), `dark --t-${kind}`);
+    assert.match(tokens, new RegExp(`--t-${kind}:\\s*${hex}`, "i"), `--t-${kind}`);
   }
   for (const name of ["db", "measure", "column", "table", "page", "v_matrix", "v_slicer", "calcgroup", "query"]) {
     assert.ok(icons.icons[name], `icon ${name} missing`);

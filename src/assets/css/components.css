@@ -11,8 +11,12 @@
 /* Command box */
 .cmd { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; min-height: 42px; padding: 4px 6px 4px 12px; border: 1px solid var(--line); background: var(--paper-2); }
 .cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 15px; color: var(--ink); }
-.cmd .copy { flex: none; height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink-2); font: 500 13px var(--sans); cursor: pointer; }
+.cmd .copy { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink-2); font: 500 13px var(--sans); cursor: pointer; }
 .cmd .copy:hover { border-color: var(--ink); color: var(--ink); }
+/* Copy is an icon (the user, 8 Dec 2026). Copied: a teal tick in place of the icon, so the button keeps its size (site.js sets .done). */
+.copy { position: relative; }
+.copy.done, .copy.done:hover { color: transparent; } /* the icon draws in currentColor */
+.copy.done::after { content: ""; position: absolute; left: 50%; top: 46%; width: 5px; height: 10px; border: solid var(--teal); border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg); }
 .pm { display: inline-flex; flex: none; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
 .pm button { border: 0; border-radius: 3px; padding: 3px 8px; background: transparent; color: var(--muted); font: 500 12.5px var(--sans); cursor: pointer; }
 .pm button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
@@ -43,9 +47,8 @@
 .note .cmd { margin-top: 8px; max-width: 32em; }
 
 /* FAQ */
-.faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
-.faq details:first-of-type { border-top: 1px solid var(--line); }
-.faq summary { cursor: pointer; color: var(--ink); font: 600 18px/1.35 var(--serif); }
+.faq details { padding: 16px 0; } /* no dividers (the user, 9 Dec 2026) */
+.faq summary { cursor: pointer; color: var(--ink); font: 600 18px/1.35 var(--sans); }
 .faq details p { margin: 10px 0 0; max-width: 40em; }
 .faq .cmd { margin-top: 10px; max-width: 32em; }
 
@@ -56,6 +59,14 @@
 .c-column { --c: var(--t-column); } .c-calc { --c: var(--t-calc); } .c-measure { --c: var(--t-measure); }
 .c-calcgroup { --c: var(--t-calcgroup); } .c-visual { --c: var(--t-visual); } .c-page { --c: var(--t-page); }
 .c-model { --c: var(--t-model); } .c-report { --c: var(--t-report); }
+
+/* The card (the user, 9 Dec 2026): one box for every card on the site that turns teal at the edge on hover
+   and, on the live pages, shows the hover dots (live.js puts them in every .card). Lists and pages give it
+   their own padding and layout; on the dark band it takes the band's line and sheet. */
+.card { border: 1px solid var(--line); background: var(--paper-2); transition: border-color .15s ease; }
+.card:hover { border-color: var(--teal); }
+.band .card { border-color: var(--band-line); background: var(--sheet); }
+.band .card:hover { border-color: var(--teal); }
 
 /* Figure with numbered callouts */
 .fig { margin: 0; }
@@ -81,8 +92,8 @@
 @media (max-width: 520px) { .fig .pins { display: none; } .fig figcaption ol { display: none; } }
 
 /* Verified quote */
-.quote { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--teal); }
-.quote p { margin: 0; color: var(--ink); font: italic 500 19px/1.45 var(--serif); }
+.quote { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 1px solid var(--line); } /* marked with a hairline */
+.quote p { margin: 0; color: var(--ink); font: 500 19px/1.45 var(--sans); }
 .quote cite { display: block; margin-top: 8px; color: var(--muted); font: normal 13.5px/1.4 var(--sans); }
 .quote cite a { color: var(--muted); }
 
@@ -106,13 +117,12 @@
 /* Answer panel (home hero) */
 .answer { border: 1px solid var(--line); background: var(--paper-2); padding: 18px; }
 .answer header { padding: 2px 2px 38px; }
-.answer .q { margin: 0; color: var(--ink); font: 600 24px/1.3 var(--serif); }
+.answer .q { margin: 0; color: var(--ink); font: 600 24px/1.3 var(--sans); }
 .answer .tag { white-space: nowrap; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); font: 500 0.78em/1.6 var(--sans); }
 /* Tree: one layer per kind of object, lines drawn by site.js into svg.links behind the chips. */
 .tree { position: relative; }
 .tree .links { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; }
 .links .link { fill: none; stroke: var(--muted); stroke-width: 1.25; }
-.links marker path { fill: var(--muted); }
 .flow { position: relative; border: 1.5px dotted var(--muted); border-radius: 0; padding: 22px 12px 20px; }
 /* Each side's name sits on its outer edge (top for upstream, bottom for downstream), where no line runs. */
 .answer .flow-h { position: absolute; left: 12px; top: -0.8em; z-index: 2; margin: 0; padding: 0 6px; white-space: nowrap; background: var(--paper-2); color: var(--ink); font: 600 14.5px/1.6 var(--sans); letter-spacing: 0; }
@@ -166,16 +176,17 @@
 .la .k-model { color: var(--t-model); }
 
 /* The home page's hairline pattern, shared by every page. Boxes have square corners (no radius on the box rules), and
-   quotes are marked with a hairline. Laptops: frame lines at the content column's edges for the whole
+   quotes are marked with a hairline (.quote above). Laptops: frame lines at the content column's edges for the whole
    page (the home page draws its own, per section), and the route cards become hairline cells. */
-.quote { border-left: 1px solid var(--line); }
-.prose :is(.hub, .routes) > li { max-width: none; }
+.prose .routes > li { max-width: none; }
 @media (min-width: 1024px) {
   /* main holds its children's margins (flow-root) and the footer's gap, so the lines meet the header and the footer. */
   body:not(.home) main { position: relative; display: flow-root; padding-bottom: var(--section); }
   body:not(.home) .foot { margin-top: 0; }
   body:not(.home) main::before { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: max(0px, (100% - var(--wrap)) / 2); right: max(0px, (100% - var(--wrap)) / 2); border-inline: 1px solid var(--line); pointer-events: none; }
   body:not(.home) main > * { position: relative; z-index: 1; }
+  body.tool-page main::before { content: none; } /* no side lines on Scan and Diff, as on home (the user, 8 Dec 2026) */
+  body:is(.no-frame, :has(main .docs)) main::before { content: none; } /* nor on the docs, the pages with their menu, and the articles (the user, 9 Dec 2026) */
   /* Feedback: the three ways to reach us. */
   .routes { gap: 0; margin-inline: calc(-1 * var(--gutter)); border-block: 1px solid var(--line); }
   .routes li { position: relative; padding: 24px; border: 0; }
@@ -186,19 +197,13 @@
   .routes.rows li:nth-child(3n+1) { padding-left: var(--gutter); border-left: 0; }
   .routes.rows li:nth-child(3n) { padding-right: var(--gutter); }
   .routes.rows li:nth-child(n+4) { border-top: 1px solid var(--line); }
-  .routes.rows li:nth-child(3n+1)::after { content: none; }
-  .routes li + li::after { content: ""; position: absolute; z-index: 2; pointer-events: none; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat; top: -6px; bottom: -6px; left: -6px; width: 11px; }
 }
 
 /* Hover: every card on the site tints a little when the pointer is over it. The tint is set against
    the card's own background: the card colour on pages, the page colour inside the card-coloured tour,
-   and a faint white on the navy trust band. The other card grids set theirs with their layout. */
-.hub > li, .routes li, .views > figure, .steps > li, .facts > div, .tour-list > li { transition: background-color .15s ease; }
-.hub > li:hover, .routes li:hover, .views > figure:hover, main .steps > li:hover { background-color: var(--paper-2); }
+   The other card grids set theirs with their layout. Home's question, security and setup cards keep
+   their background: they turn teal at the edge and show dots instead (pages.css, live.css). */
+.routes li, .steps > li, .facts > div, .tour-list > li { transition: background-color .15s ease; }
+.routes li:hover, main .steps:not(.setup) > li:hover { background-color: var(--paper-2); }
 .tour-list > li:hover { background-color: var(--paper); }
-.band .facts > div:hover { background-color: rgb(255 255 255 / .05); }
 /* Blog and compare rows: the title's link covers the row. */
-.hub > li { position: relative; }
-.hub h2 a::after { content: ""; position: absolute; inset: 0; }
-.hub > li:focus-within { outline: 2px solid var(--teal); outline-offset: -2px; }
-.hub h2 a:focus-visible { outline: none; }

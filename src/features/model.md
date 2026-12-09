@@ -10,7 +10,7 @@ extraCss: [pages.css]
 tags: feature
 order: 3
 breadcrumbs:
-  - { name: Features, url: /features/ }
+  - { name: Docs, url: /docs/ }
 figure:
   img: /img/ra-diagram.jpg
   alt: "TrailsBI Model view relationship diagram on Microsoft's Retail Analysis sample"

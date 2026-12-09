@@ -1,0 +1,14 @@
+{#- One live panel: the tool's real output, line by line (src/_data/live.json). Set `tool` before including.
+    The text is all in the page; live.js only reveals it in turn (spec: 2026-12-02-live-site-design.md, 6).
+    After the run the screen switches to a picture of the whole page the run wrote (live.js adds .html)
+    and scrolls it from top to bottom; the footer links to that page, which is on the site as the tool
+    wrote it. The picture's size comes from liveScreens.json (tools/live-screens.mjs). -#}
+{%- set p = live[tool] %}
+{#- No header row (the user took it out): the figure is named for screen readers, and Pause sits in the footer. #}
+<figure class="live-panel live-{{ tool }}" data-live="{{ tool }}" aria-label="{{ p.name }} running on {{ p.sample }}">
+  <div class="live-screen">
+    <pre class="live-term"><code><span class="ln k-cmd">{{ p.command }}</span>{% for l in p.lines %}<span class="ln k-{{ l.kind }}">{{ l.text }}</span>{% endfor %}</code></pre>
+    <div class="live-html" aria-hidden="true"><img src="{{ p.screen }}" width="{{ liveScreens[tool].width }}" height="{{ liveScreens[tool].height }}" alt="" loading="lazy" decoding="async"></div>
+  </div>
+  <footer class="live-foot"><span class="src">From {{ p.from }}</span><span class="live-acts"><button class="live-pause" type="button" aria-pressed="false">Pause</button><a href="{{ p.report }}">Open this sample report</a></span></footer>
+</figure>

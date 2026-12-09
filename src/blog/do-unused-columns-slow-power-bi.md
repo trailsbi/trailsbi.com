@@ -11,8 +11,9 @@ updated: 2026-11-16
 jsonld: post
 extraCss: [pages.css]
 tags: post
+tool: lineage
 breadcrumbs:
-  - { name: Blog, url: /blog/ }
+  - { name: Articles, url: /blog/ }
 sources:
   - { text: "Microsoft Learn: Data reduction techniques for Import modeling", url: "https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction" }
   - { text: "r/MicrosoftFabric: Semantic model size cut 85%, no change in refresh", url: "https://www.reddit.com/r/MicrosoftFabric/comments/1ko5ivh/semantic_model_size_cut_85_no_change_in_refresh/" }

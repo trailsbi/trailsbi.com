@@ -32,8 +32,8 @@ test("the page has its intro, two grids of six cards, and no number of partners"
   const t = main().text.replace(/\s+/g, " ");
   assert.ok(t.includes("We at TrailsBI are on a mission to 10x your productivity by rethinking how teams work with Power BI today. We are on the lookout for design partners to shape what comes next."));
   assert.deepEqual(main().querySelectorAll("h2").map((h) => h.text), ["Is this you?", "What you get", "What we ask"]);
-  for (const list of main().querySelectorAll(".routes")) assert.equal(list.querySelectorAll("li h3").length, 6);
-  assert.equal(main().querySelectorAll(".routes").length, 2);
+  for (const list of main().querySelectorAll(".box-cards")) assert.equal(list.querySelectorAll("li h3").length, 6);
+  assert.equal(main().querySelectorAll(".box-cards").length, 2); // Articles' cards (the user, 9 Dec 2026)
   assert.doesNotMatch(t, /\b(five|5) (teams|design partners|partners)/i);
   assert.match(t, /Don't send project files/);
   assert.ok(main().querySelector('a[href="/privacy/"]'));

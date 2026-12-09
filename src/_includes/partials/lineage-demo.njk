@@ -1,0 +1,10 @@
+{#- /lineage/: the demo screenshot that plays the video in place (moved here from home). #}
+{% from "macros/components.njk" import figure with context %}
+<section class="demo" aria-labelledby="demo-h"><div class="wrap">
+  <h2 id="demo-h">See it in Action</h2>
+  {{ figure("/img/demo-lineage.jpg", "TrailsBI lineage view of Microsoft's Competitive Marketing Analysis sample with Units YoY Change selected: what it reads on the left, the visuals and pages that use it on the right", 1600, 900,
+    [{x: 8.5, y: 24, text: "The data source, then the tables, columns and measures the selected measure reads."},
+     {x: 58.5, y: 27, text: "The selected measure, Units YoY Change. Click any card to highlight its lineage."},
+     {x: 78.3, y: 42.2, text: "Every visual and page that would change if you edited it."}],
+    "", 1, site.demo, true, site.demoId) }}
+</div></section>

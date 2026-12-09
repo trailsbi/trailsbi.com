@@ -10,6 +10,9 @@ import { readDocs } from "./lib/docs.js";
 import { docsArt } from "./lib/docs-art.js";
 import { lineageArt } from "./lib/lineage-art.js";
 import release from "./src/_data/release.js";
+import { bundleName, bundles } from "./lib/css-bundles.js";
+import { externalLinks } from "./lib/external-links.js";
+import { phoneImages } from "./lib/phone-images.js";
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -54,17 +57,48 @@ export default function (eleventyConfig) {
     return line.replace(/^-\s*/, "").replace(/\*\*/g, "").replace(/`/g, "").trim();
   });
   eleventyConfig.addFilter("head", (arr = [], n = 1) => arr.slice(0, n));
+  // A tool's title with the words it finds in a <span class="find"> each (the Scan page's title, 9 Dec 2026);
+  // a word not in the text fails the build.
+  eleventyConfig.addFilter("markFinds", (text = "", words = []) => {
+    let html = esc(text);
+    for (const w of words ?? []) {
+      const e = esc(w);
+      if (!html.includes(e)) throw new Error(`"${w}" is not in "${text}"`);
+      html = html.replace(e, `<span class="find">${e}</span>`);
+    }
+    return html;
+  });
+  eleventyConfig.addFilter("cssBundle", bundleName);
+  // The components whose page lists this problem page (src/_data/components.json), for its "Answered by" line.
+  eleventyConfig.addFilter("answeredBy", (components, url) => (components ?? []).filter((c) => c.problems.includes(url)));
+  eleventyConfig.addGlobalData("cssBundles", bundles);
+  eleventyConfig.addTransform("phoneImages", function (content) {
+    return (this.page.outputPath || "").endsWith(".html") ? phoneImages(content, resolve("src")) : content;
+  });
+  // Links that leave the site open in a new tab (lib/external-links.js).
+  eleventyConfig.addTransform("externalLinks", function (content) {
+    return (this.page.outputPath || "").endsWith(".html") ? externalLinks(content) : content;
+  });
 
   // {% quote "id" %}: a verified quote from src/_data/quotes.json. Unknown or unverified ids fail the build.
   const quotesFile = new URL("./src/_data/quotes.json", import.meta.url);
   // {% quote "id", true %}: the short form for question cards, the source only (no date, no link).
-  eleventyConfig.addShortcode("quote", (id, card = false) => {
+  // {% quote "id", true, ["a phrase"] %}: and the words to highlight (home's stack of question cards).
+  // Each phrase becomes a <mark class="hl"> with one span per word; a phrase not in the quote fails the build.
+  eleventyConfig.addShortcode("quote", (id, card = false, highlight = []) => {
     const quotes = JSON.parse(readFileSync(quotesFile, "utf8"));
     const q = quotes[id];
     if (!q) throw new Error(`Unknown quote id "${id}" (add it to src/_data/quotes.json from the verification checklist)`);
     if (!["OK", "FIX"].includes(q.status)) throw new Error(`Quote "${id}" is not verified (status ${q.status})`);
-    const cite = card ? `${esc(q.source)}.` : `${esc(q.source)}, ${esc(q.date)}. <a href="${esc(q.url)}">Read the thread</a>`;
-    return `<blockquote class="quote"><p>“${esc(q.text)}”</p><cite>${cite}</cite></blockquote>`;
+    const src = card ? `${esc(q.source)}.` : `${esc(q.source)}, ${esc(q.date)}. <a href="${esc(q.url)}">Read the thread</a>`;
+    let text = esc(q.text);
+    for (const phrase of highlight ?? []) {
+      const p = esc(phrase), at = text.indexOf(p);
+      if (at < 0) throw new Error(`Quote "${id}" has no "${phrase}" to highlight (highlights must be the quote's own words)`);
+      const words = p.split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ");
+      text = `${text.slice(0, at)}<mark class="hl">${words}</mark>${text.slice(at + p.length)}`;
+    }
+    return `<blockquote class="quote"><p>“${text}”</p><cite>${src}</cite></blockquote>`;
   });
   // {% lineageArt "id" %}: a line drawing of lineage from lib/lineage-art.js.
   eleventyConfig.addShortcode("lineageArt", (id) => lineageArt(id));

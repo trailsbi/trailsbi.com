@@ -1,0 +1,7 @@
+---
+pagination: { data: cssBundles, size: 1, alias: bundle }
+permalink: "/assets/css/{{ bundle.name }}.css"
+eleventyExcludeFromCollections: true
+layout: false
+---
+{{ bundle.css | safe }}

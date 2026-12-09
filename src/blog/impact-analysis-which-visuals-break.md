@@ -11,8 +11,9 @@ updated: 2026-11-16
 jsonld: post
 extraCss: [pages.css]
 tags: post
+tool: lineage
 breadcrumbs:
-  - { name: Blog, url: /blog/ }
+  - { name: Articles, url: /blog/ }
 sources:
   - { text: "Microsoft Learn: Semantic model impact analysis", url: "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-dataset-impact-analysis" }
   - { text: "Microsoft Learn: Data lineage in Power BI", url: "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-data-lineage" }

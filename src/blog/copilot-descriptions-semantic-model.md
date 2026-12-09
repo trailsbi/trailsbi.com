@@ -12,8 +12,9 @@ updated: 2026-11-16
 jsonld: post
 extraCss: [pages.css]
 tags: post
+tool: lineage
 breadcrumbs:
-  - { name: Blog, url: /blog/ }
+  - { name: Articles, url: /blog/ }
 sources:
   - { text: "Microsoft Learn: Prepare data for AI, FAQ", url: "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-prepare-data-ai-faq" }
   - { text: "Microsoft Learn: Optimize your semantic model for Copilot", url: "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-evaluate-data" }

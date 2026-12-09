@@ -5,6 +5,7 @@
     "q": "Where is this measure used?",
     "a": "Every visual, page and report that uses a column or measure, across all the reports built on a semantic model.",
     "quote": "reddit-r2",
+    "highlight": ["which reports use which measures?"],
     "art": "used",
     "area": "a"
   },
@@ -14,6 +15,7 @@
     "q": "What breaks if I rename this?",
     "a": "The visuals that would show \"Something's wrong with one or more fields\", found before your users find them.",
     "quote": "fabric-1017199-ms",
+    "highlight": ["Model changes like rename don't flow out to all the reports"],
     "art": "rename",
     "area": "c"
   },
@@ -23,6 +25,7 @@
     "q": "Which columns can I safely remove?",
     "a": "The columns and measures that no visual, filter or used measure depends on, in the reports you give it. Relationship keys are marked so you can keep them.",
     "quote": "reddit-r1",
+    "highlight": ["60%+ of the fields in my models aren't being used"],
     "art": "unused",
     "area": "d"
   },
@@ -32,6 +35,7 @@
     "q": "How do I get column-level lineage?",
     "a": "From the data source through tables, columns and measures to each visual, with no admin rights and no Power BI service access.",
     "quote": "fabric-4298263",
+    "highlight": ["table and column specific lineage","tool to show where tables and columns are used, not just models"],
     "art": "chain",
     "area": "b"
   },
@@ -41,6 +45,7 @@
     "q": "Inherited a Power BI model?",
     "a": "Every table, measure and visual someone else built, mapped from source to page, before the first change request arrives.",
     "quote": "reddit-r5",
+    "highlight": ["\"star destroyer schema\""],
     "art": "inherit",
     "area": "e"
   },
@@ -50,6 +55,7 @@
     "q": "How do I document a Power BI model?",
     "a": "One offline page with every table, column and measure, its DAX and Power Query, and the relationships, ready to hand over.",
     "quote": "fabric-144939",
+    "highlight": ["way to retrieve all measures from one pbix file"],
     "art": "doc",
     "area": "f"
   },

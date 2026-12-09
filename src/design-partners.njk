@@ -3,7 +3,9 @@ layout: layouts/page.njk
 permalink: /design-partners/
 title: Design partners | TrailsBI
 description: Help shape what comes next in TrailsBI. Who design partners are, what you get, what we ask of you, and how to write to us.
-extraCss: [pages.css]
+extraCss: [pages.css, live.css]
+livePage: true
+bodyClass: box-page no-frame
 breadcrumbs: [{ name: Design partners, url: /design-partners/ }]
 mail:
   subject: TrailsBI - Design Partner Opportunity
@@ -33,29 +35,30 @@ mail:
   {{ cmd("partner-email", site.partnerEmail) }}
 </div>
 
+{#- The lists as the Articles page's cards (the user, 9 Dec 2026), three to a row, with the hover dots. -#}
 <h2>Is this you?</h2>
-<ul class="routes rows">
-  <li><h3>You build</h3><p>Finding where a number comes from takes longer than building the next one.</p></li>
-  <li><h3>You inherit</h3><p>Somebody left, and now you own a model and thirty reports that nobody can explain.</p></li>
-  <li><h3>You lead</h3><p>Your team works on the same models, and the map of it all is in your head.</p></li>
-  <li><h3>You govern</h3><p>You answer for Power BI across the company, and can't see what depends on what.</p></li>
-  <li><h3>You consult</h3><p>Every client is a new maze, and the first week goes into drawing it.</p></li>
-  <li><h3>You prepare for AI</h3><p>You want Copilot and agents to give answers that people can trust.</p></li>
+<ul class="post-cards box-cards">
+  <li class="card"><h3>You build</h3><p class="post-lede">Finding where a number comes from takes longer than building the next one.</p></li>
+  <li class="card"><h3>You inherit</h3><p class="post-lede">Somebody left, and now you own a model and thirty reports that nobody can explain.</p></li>
+  <li class="card"><h3>You lead</h3><p class="post-lede">Your team works on the same models, and the map of it all is in your head.</p></li>
+  <li class="card"><h3>You govern</h3><p class="post-lede">You answer for Power BI across the company, and can't see what depends on what.</p></li>
+  <li class="card"><h3>You consult</h3><p class="post-lede">Every client is a new maze, and the first week goes into drawing it.</p></li>
+  <li class="card"><h3>You prepare for AI</h3><p class="post-lede">You want Copilot and agents to give answers that people can trust.</p></li>
 </ul>
 
 <h2>What you get</h2>
-<ul class="routes rows">
-  <li><h3>Your worst task, rethought</h3><p>Bring the one you dread. We work out together what it would take to make it disappear.</p></li>
-  <li><h3>Your Power BI, mapped</h3><p>We help you run TrailsBI on your own projects and read what it finds with you. Your files stay with you.</p></li>
-  <li><h3>First look</h3><p>You try new ideas while they can still change.</p></li>
-  <li><h3>A say in the roadmap</h3><p>You see what we plan, and tell us what should come first, and what shouldn't come at all.</p></li>
-  <li><h3>The maker on the line</h3><p>You talk to the person who writes the code, not to a support queue.</p></li>
-  <li><h3>Your name on it, or not</h3><p>We credit you if you like, and say nothing if you don't.</p></li>
+<ul class="post-cards box-cards">
+  <li class="card"><h3>Your worst task, rethought</h3><p class="post-lede">Bring the one you dread. We work out together what it would take to make it disappear.</p></li>
+  <li class="card"><h3>Your Power BI, mapped</h3><p class="post-lede">We help you run TrailsBI on your own projects and read what it finds with you. Your files stay with you.</p></li>
+  <li class="card"><h3>First look</h3><p class="post-lede">You try new ideas while they can still change.</p></li>
+  <li class="card"><h3>A say in the roadmap</h3><p class="post-lede">You see what we plan, and tell us what should come first, and what shouldn't come at all.</p></li>
+  <li class="card"><h3>The maker on the line</h3><p class="post-lede">You talk to the person who writes the code, not to a support queue.</p></li>
+  <li class="card"><h3>Your name on it, or not</h3><p class="post-lede">We credit you if you like, and say nothing if you don't.</p></li>
 </ul>
 
 <h2>What we ask</h2>
 <p>Half an hour to start. After that, try things that aren't finished, and be blunt about them.</p>
 
-<div class="note">
+<div class="card note box-note">
   <p><strong>Don't send project files, screenshots or a client's names.</strong> We never need them. Your email and our notes from it are used only for this, and deleted when you ask. See the <a href="/privacy/">privacy policy</a>.</p>
 </div>

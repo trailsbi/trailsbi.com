@@ -1,6 +1,6 @@
 [
   { "version": "1.8.0", "start": "Diff", "file": "diff.jpg", "alt": "The page of trailsbi diff for Microsoft's Store Sales sample: one visual breaks, and the renamed and rewritten measures are listed.", "width": 1600, "height": 900 },
-  { "version": "1.8.0", "start": "Scan", "file": "scan.jpg", "alt": "The page of trailsbi scan: two passwords found in queries, showing only their first two characters, with the file and line.", "width": 1600, "height": 900 },
+  { "version": "1.8.0", "start": "Scan", "file": "scan.jpg", "alt": "The page of trailsbi scan: a key, a password and a token found in queries, showing only their first two characters, with the file and line.", "width": 1600, "height": 900 },
   { "version": "1.7.1", "start": "--embed adds the TrailsBI visual 1.4.0", "file": "visual-1-4.jpg", "alt": "The TrailsBI visual 1.4.0 with the Filter chip in its toolbar and the new Health cards.", "width": 1600, "height": 900 },
   { "version": "1.7.0", "start": "Cleanup mode", "file": "cleanup.jpg", "alt": "Cleanup in the Reports view: two pages are marked as left out, and Save Filters is ready.", "width": 1600, "height": 901 },
   { "version": "1.7.0", "start": "Structural readiness", "file": "readiness.jpg", "alt": "The AI Readiness view with the score called structural readiness, and the note that says what it checks.", "width": 1600, "height": 900 },

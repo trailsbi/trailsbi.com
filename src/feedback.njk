@@ -3,36 +3,40 @@ layout: layouts/page.njk
 permalink: /feedback/
 title: Feedback | TrailsBI
 description: Suggest a feature, report a bug or tell us something privately. Where each kind of TrailsBI feedback goes and what to include so we can act on it.
-extraCss: [pages.css]
+extraCss: [pages.css, live.css]
+livePage: true
+bodyClass: box-page no-frame
 breadcrumbs: [{ name: Feedback, url: /feedback/ }]
 ---
 <h1>Feedback</h1>
 <p class="lede">TrailsBI is shaped by what Power BI developers tell us. Here is where each kind of feedback goes, so it reaches the right place.</p>
 
-<ul class="routes">
-  <li>
+{#- The routes as the Articles page's cards (the user, 9 Dec 2026): hairline boxes that turn teal at the
+    edge with the hover dots (live.js), each ending in a line with where it goes and its link. -#}
+<ul class="post-cards box-cards">
+  <li class="card">
     <h2>Ideas and feature requests</h2>
     {%- if site.discussions %}
-    <p>Suggest an idea, or vote and comment on others, in GitHub Discussions. The <a href="/changelog/">changelog</a> shows what has shipped.</p>
-    <a href="{{ site.discussions }}">Open GitHub Discussions</a>
+    <p class="post-lede">Suggest an idea, or vote and comment on others, in GitHub Discussions. The <a href="/changelog/">changelog</a> shows what has shipped.</p>
+    <p class="post-foot"><span class="meta-line">GitHub Discussions</span><a class="read" href="{{ site.discussions }}">Open GitHub Discussions →</a></p>
     {%- else %}
-    <p>For now, ideas go to GitHub Issues with the feature request form. The <a href="/changelog/">changelog</a> shows what has shipped.</p>
-    <a href="{{ site.github }}/issues/new/choose">Suggest a feature</a>
+    <p class="post-lede">For now, ideas go to GitHub Issues with the feature request form. The <a href="/changelog/">changelog</a> shows what has shipped.</p>
+    <p class="post-foot"><span class="meta-line">GitHub Issues</span><a class="read" href="{{ site.github }}/issues/new/choose">Suggest a feature →</a></p>
     {%- endif %}
   </li>
-  <li>
+  <li class="card">
     <h2>Bugs</h2>
-    <p>Open an issue with the bug report form. It asks for what we need to reproduce the problem.</p>
-    <a href="{{ site.github }}/issues/new/choose">Report a bug</a>
+    <p class="post-lede">Open an issue with the bug report form. It asks for what we need to reproduce the problem.</p>
+    <p class="post-foot"><span class="meta-line">GitHub Issues</span><a class="read" href="{{ site.github }}/issues/new/choose">Report a bug →</a></p>
   </li>
-  <li>
+  <li class="card">
     <h2>Anything private</h2>
-    <p>For anything you would rather not post in public, email us.</p>
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <p class="post-lede">For anything you would rather not post in public, email us.</p>
+    <p class="post-foot"><span class="meta-line">Email</span><a class="read" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
   </li>
 </ul>
 
-<div class="note">
+<div class="card note box-note">
   <p><strong>A small project that shows the problem is the most useful thing you can send.</strong> Remove anything confidential first: rename tables if you need to, and never share the <code>.pbi</code> folders, <code>cache.abf</code> or a client's files. If you can, reproduce the problem on one of Microsoft's <a href="/samples/">sample reports</a>.</p>
   <p>Security problems go through <a href="{{ site.github }}/security/advisories/new">private vulnerability reporting</a>, never a public issue.</p>
 </div>

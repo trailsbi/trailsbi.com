@@ -1,0 +1,23 @@
+{#- /lineage/: the five report views. On laptops the names sit in a row on top, the selected one's text under
+    them and its screenshot below; it plays by itself (site.js runs it; the user, 8 Dec 2026). #}
+<section class="sec tour" id="features" aria-labelledby="tour-h">
+  <div class="tour-stick"><div class="wrap tour-grid">
+    <h2 id="tour-h" class="vh">Analyze your reports</h2>
+    <div class="tour-side">
+      <ol class="tour-list">
+        {%- for f in tour %}
+        <li{% if loop.first %} class="on" aria-current="true"{% endif %}>
+          <h3><a href="{{ f.url }}">{{ f.name }}</a></h3>
+          <p>{{ f.text }}</p>
+          <div class="tour-shot"><img src="/img/tour/{{ f.shot }}-dark.jpg" alt="{{ f.alt }}" width="1600" height="900" loading="lazy" decoding="async"></div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <div class="tour-view">
+      {%- for f in tour %}
+      <div class="tour-pic{% if loop.first %} on{% endif %}"{% if not loop.first %} aria-hidden="true"{% endif %}><img src="/img/tour/{{ f.shot }}-dark.jpg" alt="{{ f.alt }}" width="1600" height="900" loading="lazy" decoding="async"></div>
+      {%- endfor %}
+    </div>
+  </div></div>
+</section>

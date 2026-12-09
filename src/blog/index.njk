@@ -1,19 +1,67 @@
 ---
 layout: layouts/page.njk
 permalink: /blog/
-title: Blog | TrailsBI
+title: Articles | TrailsBI
 description: Practical articles on Power BI lineage, model cleanup and impact analysis, with the evidence and sources behind each one of them.
-extraCss: [pages.css]
-breadcrumbs: [{ name: Blog, url: /blog/ }]
+extraCss: [pages.css, live.css]
+livePage: true
+bodyClass: articles no-frame
+breadcrumbs: [{ name: Articles, url: /blog/ }]
 ---
-<h1>Blog</h1>
+{#- The articles (the user, 9 Dec 2026): the latest on its own, with the developer quote it answers beside
+    it (the quote of the first problem page in its `related`); the next four as cards; the rest as rows
+    under "More articles". Each names the tool it is about (`tool` in its front matter) as logo | name.
+    The whole feature, card or row is the link. -#}
+{%- macro toolMark(slug) -%}
+{%- for c in components %}{% if c.slug == slug %}<p class="tool-h"><span class="tool-logo">{% include "partials/logo.svg.njk" %}<span class="vh">TrailsBI</span></span><span class="tool-bar" aria-hidden="true"></span> <span class="tool-name">{{ c.short }}</span></p>{% endif %}{% endfor -%}
+{%- endmacro -%}
+{%- macro when(post) -%}
+<time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time> · {{ post.content | readingTime }} minute read
+{%- endmacro -%}
+{%- set posts = collections.post | reverse %}
+<h1>Articles</h1>
 <p class="lede">Practical notes on Power BI lineage, model cleanup and impact analysis, with the evidence behind them. <a href="/blog/feed.xml">Subscribe to the feed</a>.</p>
-<ul class="hub posts">
-  {%- for post in collections.post | reverse %}
-  <li>
-    <h2><a href="{{ post.url }}">{{ post.data.question }}</a></h2>
-    <p class="meta-line"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
-    <p>{{ post.data.lede }}</p>
-  </li>
+{%- if posts.length %}
+{%- set latest = posts[0] %}
+{%- set ns = { q: null } %}
+{%- for r in latest.data.related %}{% for item in questions %}{% if not ns.q and item.url == r.url and item.quote %}{% set ns = { q: item } %}{% endif %}{% endfor %}{% endfor %}
+<div class="card post-feature{% if not ns.q %} solo{% endif %}"><a href="{{ latest.url }}">
+  <div class="post-text">
+    {{ toolMark(latest.data.tool) }}
+    <h2>{{ latest.data.question }}</h2>
+    <p class="lede">{{ latest.data.lede }}</p>
+    <p class="meta-line">{{ when(latest) }}</p>
+  </div>
+  {%- if ns.q %}
+  <div class="post-q">
+    {% quote ns.q.quote, true, ns.q.highlight %}
+  </div>
+  {%- endif %}
+</a></div>
+{%- endif %}
+{%- if posts.length > 1 %}
+<ul class="post-cards">
+  {%- for post in posts.slice(1, 5) %}
+  <li class="card"><a href="{{ post.url }}">
+    {{ toolMark(post.data.tool) }}
+    <h2>{{ post.data.question }}</h2>
+    <p class="post-lede">{{ post.data.lede }}</p>
+    <p class="post-foot"><span class="meta-line">{{ when(post) }}</span><span class="read">Read →</span></p>
+  </a></li>
   {%- endfor %}
 </ul>
+{%- endif %}
+{%- if posts.length > 5 %}
+<section class="post-more" aria-labelledby="more-h">
+  <h2 id="more-h">More articles</h2>
+  <ul class="post-rows">
+    {%- for post in posts.slice(5) %}
+    <li><a href="{{ post.url }}">
+      <span class="meta-line"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></span>
+      <div class="post-row-text"><h3>{{ post.data.question }}</h3><p class="post-lede">{{ post.data.lede }}</p></div>
+      <span class="read">Read →</span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

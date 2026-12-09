@@ -2,9 +2,9 @@
     {% from "macros/components.njk" import cmd, chip, figure, limits, faq, sources, related, author with context %} -#}
 
 {#- Command box, on one line so Markdown leaves it intact. With uv, the command follows the pip/uv
-    choice; switch=false hides the switch itself. -#}
-{% macro cmd(id, pip, uv=null, label="Install with", switch=true) -%}
-<div class="cmd">{% if uv and switch %}<span class="pm" role="group" aria-label="{{ label }}"><button type="button" data-pm="pip" aria-pressed="true">pip</button><button type="button" data-pm="uv" aria-pressed="false">uv</button></span>{% endif %}<code id="{{ id }}" tabindex="0"{% if uv %} data-pip="{{ pip }}" data-uv="{{ uv }}"{% endif %}>{{ pip }}</code><button class="copy" type="button" data-copy="{{ id }}">Copy</button></div>
+    choice; switch=false hides the switch itself. wrap=true lets a long command wrap, only between words. -#}
+{% macro cmd(id, pip, uv=null, label="Install with", switch=true, wrap=false) -%}
+<div class="cmd">{% if uv and switch %}<span class="pm" role="group" aria-label="{{ label }}"><button type="button" data-pm="pip" aria-pressed="true">pip</button><button type="button" data-pm="uv" aria-pressed="false">uv</button></span>{% endif %}<code id="{{ id }}" tabindex="0"{% if uv %} data-pip="{{ pip }}" data-uv="{{ uv }}"{% endif %}{% if wrap %} class="wraps"{% endif %}>{% if wrap %}{% for w in pip.split(" ") %}<span class="w">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% else %}{{ pip }}{% endif %}</code><button class="copy" type="button" data-copy="{{ id }}" aria-label="Copy" title="Copy"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
 {%- endmacro %}
 
 {#- Entity chip: the report's icon in its type colour, with a left edge in the same colour. -#}

@@ -35,9 +35,11 @@ function walk(dir, out = []) {
 }
 
 /** URL paths of every built HTML page, excluding the generated sample reports. */
-export function pages({ includeSamples = false } = {}) {
+export function pages({ includeSamples = false, includeMoved = false } = {}) {
   return walk(SITE)
     .filter((f) => f.endsWith(".html"))
+    // A moved page (a sample's old address) is only a pointer to the new one, with no layout to check.
+    .filter((f) => includeMoved || !readFileSync(f, "utf8").includes('http-equiv="refresh"'))
     .map((f) => "/" + relative(SITE, f).split(sep).join("/"))
     .map((u) => (u.endsWith("/index.html") ? u.slice(0, -"index.html".length) : u))
     .filter((u) => includeSamples || !u.startsWith("/samples/live/"))
@@ -111,3 +113,6 @@ export function assertArticle(urlPath, bodySections) {
   assert.ok(!/\bunused\b/i.test(text.text), `${urlPath}: says "unused" outside a quote`);
   assert.equal(doc.querySelector(".article-side .cmd code")?.text.trim(), "pip install trailsbi", `${urlPath}: no pip install command in the side column`);
 }
+
+/** The stylesheets a built page links to. */
+export const sheetsOf = (url) => page(url).querySelectorAll('link[rel="stylesheet"]').map((l) => l.getAttribute("href"));

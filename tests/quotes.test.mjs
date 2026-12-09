@@ -43,3 +43,24 @@ test("an unknown quote id fails the build", () => {
     rmSync(join(root, "tests", "scratch"), { recursive: true, force: true });
   }
 });
+
+// A card's highlighted phrases must be words the person actually wrote: a phrase that is not in the verified
+// quote fails the build, so a typo never shows a made-up highlight.
+test("a highlight that is not in the quote fails the build", () => {
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  mkdirSync(join(root, "tests", "scratch"), { recursive: true });
+  const work = mkdtempSync(join(root, "tests", "scratch", "hl-"));
+  const rel = relative(root, work);
+  try {
+    cpSync(join(root, "src", "_data"), join(work, "_data"), { recursive: true });
+    cpSync(join(root, "src", "_includes"), join(work, "_includes"), { recursive: true });
+    writeFileSync(join(work, "bad.md"), "---\npermalink: /bad/\n---\n{% quote \"reddit-r2\", true, [\"which dashboards use which tables?\"] %}\n");
+    const r = spawnSync(process.execPath, [join(root, "node_modules/@11ty/eleventy/cmd.cjs"),
+      `--config=${join(root, "eleventy.config.js")}`, `--input=${rel}`, `--output=${join(rel, "_out")}`, "--quiet"],
+      { cwd: root, encoding: "utf8" });
+    assert.notEqual(r.status, 0, "build should fail");
+    assert.match(r.stderr + r.stdout, /which dashboards use which tables\?/);
+  } finally {
+    rmSync(join(root, "tests", "scratch"), { recursive: true, force: true });
+  }
+});

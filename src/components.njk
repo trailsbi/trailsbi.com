@@ -1,0 +1,67 @@
+---js
+{
+  // The landing page of each component, /lineage/, /scan/ and /diff/, from src/_data/components.json.
+  layout: "layouts/base.njk",
+  pagination: { data: "components", size: 1, alias: "c", addAllPagesToCollections: true },
+  permalink: (data) => `/${data.c.slug}/`,
+  extraCss: ["pages.css", "live.css"],
+  livePage: true,
+  jsonld: "component",
+  eleventyComputed: {
+    title: (data) => data.c.title,
+    description: (data) => data.c.description,
+    // Scan, Diff and Lineage are one page design, from home's parts (the user, 8 Dec 2026).
+    bodyClass: "component tool-page",
+    faq: (data) => data.c.faq,
+    ogImage: (data) => `/img/og/${data.c.slug}.png`,
+    breadcrumbs: (data) => [{ name: data.c.name, url: `/${data.c.slug}/` }],
+    component: (data) => ({ name: data.c.name, description: data.c.line }),
+  },
+}
+---
+{% from "macros/components.njk" import cmd, faq as faqList, figure with context %}
+{#- Scan, Diff and Lineage (the user, 8 Dec 2026): a hero over the home hero's field and glow with "[logo] | Scan"
+    above the title ("TrailsBI Scan traces ...") and the command; what it answers; the sample report; what it answers; home's security band; home's setup with only this tool in step 3; then the
+    questions and More, as on every tool's page. #}
+<section class="hero tool-sec tool-{{ c.slug }}" aria-labelledby="{{ c.slug }}-h"><canvas class="field" width="0" height="0" aria-hidden="true"></canvas><div class="wrap">
+  <div class="tool-text">
+    {% set tag = "p" %}{% include "partials/tool-heading.njk" %}{% set tag = null %}
+    <h1 id="{{ c.slug }}-h">TrailsBI {{ c.pitch | markFinds(c.finds) | safe }}</h1>
+    <div class="install">{{ cmd("cmd-" + c.slug, c.command, wrap=true) }}</div>
+    {#- Offline and private, moved here from Lineage's band, on every tool's page (the user, 8 Dec 2026). "Imported":
+        Scan reports what was typed into the project. #}
+    <p class="hero-note">{{ c.name }} runs on your machine. It makes no network calls, sends no telemetry and needs no sign-in, and it reads your project's metadata, never its imported data. <a href="/trust/">Visit our trust page</a></p>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="answers-h"><div class="wrap">
+  <h2 id="answers-h">What it answers</h2>
+  <ul class="qs answers-grid">
+    {%- for q in c.questions %}
+    <li class="card"><h3>{% if q.href %}<a href="{{ q.href }}">{{ q.q }}</a>{% else %}{{ q.q }}{% endif %}</h3><p>{{ q.a }}</p></li>
+    {%- endfor %}
+  </ul>
+</div></section>
+
+{#- The live page the tool wrote for the sample, across the content width; live.js makes the frame as tall as
+    the report, so the page scrolls rather than the frame (the user, 8 Dec 2026). Lineage shows its tour of
+    the five views here instead (the user, 8 Dec 2026), after its demo (the user, 9 Dec 2026). #}
+{%- if c.slug == "lineage" %}
+{% include "partials/lineage-demo.njk" %}
+
+{% include "partials/lineage-tour.njk" %}
+{%- else %}
+{%- set lv = live[c.slug] %}
+<section class="sec sample" aria-label="Sample report"><div class="wrap">
+  <iframe class="sample-frame" src="{{ lv.report }}" scrolling="no" title="The page {{ c.name }} wrote for {{ lv.from }}" loading="lazy"></iframe>
+</div></section>
+{%- endif %}
+
+{% include "partials/security-band.njk" %}
+
+{% set setupTools = [c] %}{% include "partials/setup-steps.njk" %}
+
+{% include "partials/component-end.njk" %}
+{#- Lineage's extras are gone: How it works, What's in it and Offline and private (now in the hero); the embed
+    section (partials/embed.njk) is hidden until every view is in the visual, and init.js sends the tool's
+    #visual links to the visual's page (the user, 8 and 9 Dec 2026). #}

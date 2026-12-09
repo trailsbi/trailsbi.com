@@ -18,7 +18,7 @@
     "href": "https://github.com/microsoft/powerbi-desktop-samples"
    }
   ],
-  "command": "trailsbi \"D:\\Reports\\Competitive Marketing Analysis\"",
+  "command": "trailsbi lineage \"D:\\Reports\\Competitive Marketing Analysis\"",
   "findings": [
    {
     "tag": "Error",
@@ -119,7 +119,15 @@
     "label": "AI Readiness Score"
    }
   ],
-  "area": "b1"
+  "area": "b1",
+  "scan": {
+   "report": "/samples/live/cma-scan.html",
+   "note": "TrailsBI Scan on a copy of this sample, with made-up secrets planted where people leave them. None of them is a real credential."
+  },
+  "diff": {
+   "report": "/samples/live/cma-diff.html",
+   "note": "TrailsBI Diff between this sample as Microsoft ships it and a copy with four changes: a column renamed, a measure rewritten, one removed and one added."
+  }
  },
  {
   "id": "hr",
@@ -140,7 +148,7 @@
     "href": "https://github.com/microsoft/powerbi-desktop-samples"
    }
   ],
-  "command": "trailsbi \"D:\\Reports\\Human Resources Sample\"",
+  "command": "trailsbi lineage \"D:\\Reports\\Human Resources Sample\"",
   "findings": [
    {
     "tag": "Error",
@@ -241,7 +249,15 @@
     "label": "AI Readiness Score"
    }
   ],
-  "area": "s1"
+  "area": "s1",
+  "scan": {
+   "report": "/samples/live/hr-scan.html",
+   "note": "TrailsBI Scan on a copy of this sample, with made-up secrets planted where people leave them. None of them is a real credential."
+  },
+  "diff": {
+   "report": "/samples/live/hr-diff.html",
+   "note": "TrailsBI Diff between this sample as Microsoft ships it and a copy with four changes: a column renamed, a measure rewritten, one removed and one added."
+  }
  },
  {
   "id": "rs",
@@ -262,7 +278,7 @@
     "href": "https://github.com/microsoft/powerbi-desktop-samples"
    }
   ],
-  "command": "trailsbi \"D:\\Reports\\Regional Sales Sample\"",
+  "command": "trailsbi lineage \"D:\\Reports\\Regional Sales Sample\"",
   "findings": [
    {
     "tag": "Error",
@@ -363,7 +379,15 @@
     "label": "AI Readiness Score"
    }
   ],
-  "area": "s2"
+  "area": "s2",
+  "scan": {
+   "report": "/samples/live/rs-scan.html",
+   "note": "TrailsBI Scan on a copy of this sample, with made-up secrets planted where people leave them. None of them is a real credential."
+  },
+  "diff": {
+   "report": "/samples/live/rs-diff.html",
+   "note": "TrailsBI Diff between this sample as Microsoft ships it and a copy with four changes: a column renamed, a measure rewritten, one removed and one added."
+  }
  },
  {
   "id": "ra",
@@ -384,7 +408,7 @@
     "href": "https://github.com/microsoft/powerbi-desktop-samples"
    }
   ],
-  "command": "trailsbi \"D:\\Reports\\Retail Analysis Sample\"",
+  "command": "trailsbi lineage \"D:\\Reports\\Retail Analysis Sample\"",
   "findings": [
    {
     "tag": "Impact",
@@ -485,7 +509,15 @@
     "label": "AI Readiness Score"
    }
   ],
-  "area": "s3"
+  "area": "s3",
+  "scan": {
+   "report": "/samples/live/ra-scan.html",
+   "note": "TrailsBI Scan on a copy of this sample, with made-up secrets planted where people leave them. None of them is a real credential."
+  },
+  "diff": {
+   "report": "/samples/live/ra-diff.html",
+   "note": "TrailsBI Diff between this sample as Microsoft ships it and a copy with four changes: a column renamed, a measure rewritten, one removed and one added."
+  }
  },
  {
   "id": "ss",
@@ -506,7 +538,7 @@
     "href": "https://github.com/microsoft/powerbi-desktop-samples"
    }
   ],
-  "command": "trailsbi \"D:\\Reports\\Store Sales Sample\"",
+  "command": "trailsbi lineage \"D:\\Reports\\Store Sales Sample\"",
   "findings": [
    {
     "tag": "Unused",
@@ -607,7 +639,15 @@
     "label": "AI Readiness Score"
    }
   ],
-  "area": "s4"
+  "area": "s4",
+  "scan": {
+   "report": "/samples/live/ss-scan.html",
+   "note": "TrailsBI Scan on a copy of this sample, with made-up secrets planted where people leave them. None of them is a real credential."
+  },
+  "diff": {
+   "report": "/samples/live/ss-diff.html",
+   "note": "TrailsBI Diff between this sample as Microsoft ships it and a copy with four changes: a column renamed, a measure rewritten, one removed and one added."
+  }
  },
  {
   "id": "ws",
@@ -624,7 +664,7 @@
     "href": "https://github.com/microsoft/powerbi-desktop-samples"
    }
   ],
-  "command": "trailsbi \"D:\\Git\\Sample Datasets\" \"D:\\Git\\Sales Reports\"",
+  "command": "trailsbi lineage \"D:\\Git\\Sample Datasets\" \"D:\\Git\\Sales Reports\"",
   "findings": [
    {
     "tag": "Lineage",
@@ -682,6 +722,10 @@
    }
   ],
   "area": "b2",
-  "description": "Two Power BI workspaces analysed in one TrailsBI run: five Microsoft samples and two reports connected live to a shared model."
+  "description": "Two Power BI workspaces analysed in one TrailsBI run: five Microsoft samples and two reports connected live to a shared model.",
+  "scan": {
+   "report": "/samples/live/ws-scan.html",
+   "note": "TrailsBI Scan on both workspaces, with made-up secrets planted in each model. None of them is a real credential."
+  }
  }
 ]

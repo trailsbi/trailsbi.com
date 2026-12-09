@@ -1,7 +1,7 @@
 [
-  { "text": "Problems", "href": "/problems/" },
-  { "text": "Features", "href": "/features/" },
-  { "text": "Samples", "href": "/samples/" },
+  { "text": "Scan", "href": "/scan/" },
+  { "text": "Lineage", "href": "/lineage/" },
+  { "text": "Diff", "href": "/diff/" },
   { "text": "Docs", "href": "/docs/", "docs": true, "right": true },
   { "text": "Articles", "href": "/blog/", "right": true }
 ]

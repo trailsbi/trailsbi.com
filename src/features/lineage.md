@@ -11,7 +11,7 @@ extraCss: [pages.css]
 tags: feature
 order: 2
 breadcrumbs:
-  - { name: Features, url: /features/ }
+  - { name: Docs, url: /docs/ }
 figure:
   img: /img/hero-lineage.jpg
   alt: "TrailsBI Lineage view with Units YoY Change selected on Microsoft's Competitive Marketing Analysis sample"

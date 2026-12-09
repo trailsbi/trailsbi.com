@@ -10,7 +10,7 @@ extraCss: [pages.css]
 tags: feature
 order: 6
 breadcrumbs:
-  - { name: Features, url: /features/ }
+  - { name: Docs, url: /docs/ }
 figure:
   img: /img/cma-ai.jpg
   alt: "TrailsBI AI Readiness view on Microsoft's Competitive Marketing Analysis sample"

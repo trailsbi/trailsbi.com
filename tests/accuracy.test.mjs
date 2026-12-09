@@ -65,14 +65,11 @@ test("while the Copilot pages are drafts, hub and feed descriptions don't promis
   assert.ok(!/copilot/i.test(subtitle), "feed subtitle mentions Copilot");
 });
 
-test("the home #visual section the tool links to has the short setup and a way to the manual steps", () => {
-  const v = page("/").querySelector("#visual");
-  assert.equal(v.querySelector("h2").text.trim(), "Embed inside Power BI");
-  assert.deepEqual(v.querySelectorAll(".vsteps > li").map((li) => li.text.replace(/\s+/g, " ").trim().split(":")[0]),
-    ["Save your Power BI file in PBIP, then run", "Open the project and refresh (Home, Refresh), then go to the TrailsBI page."]);
-  assert.match(v.querySelector(".small").text, /^Note: The TrailsBI page is hidden from report readers/);
-  const manual = v.querySelectorAll("a").find((a) => a.getAttribute("href") === "/features/power-bi-visual/#get-the-visual");
-  assert.ok(manual, "no link to the manual setup for reports not in PBIR");
+// The tool links to /lineage/#visual; with the embed section hidden (the user, 8 Dec 2026) init.js sends it to
+// the visual's page, which has the manual steps.
+test("the #visual links the tool writes lead to the visual's manual steps", () => {
+  const init = readFileSync(new URL("../src/assets/js/init.js", import.meta.url), "utf8");
+  assert.match(init, /\/features\/power-bi-visual\/#get-the-visual/);
   const steps = page("/features/power-bi-visual/").querySelector("main").text;
   assert.match(steps, /TrailsBI\.pbiviz/);
   assert.match(steps, /Visualizations pane/);

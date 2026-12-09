@@ -24,6 +24,25 @@ for (const url of LIVE) {
   });
 }
 
+// The views' pages are in the docs, in its Lineage section (the user, 8 Dec 2026): the docs' menu beside
+// them, the page marked in it, and "Docs / Lineage" above the title. Their addresses stay.
+const VIEWS = { "/features/lineage/": "Lineage view", "/features/workspace/": "Workspace view", "/features/model/": "Model view",
+  "/features/reports/": "Reports view", "/features/health/": "Health view", "/features/ai-readiness/": "AI Readiness view" };
+for (const [url, title] of Object.entries(VIEWS)) {
+  test(`${url} is in the docs' Lineage section, with the docs' menu beside it`, () => {
+    const p = page(url), nav = p.querySelector(".docs-nav");
+    assert.ok(nav, "no docs menu");
+    const heads = nav.querySelectorAll("h2").map((h) => h.text.trim());
+    const lineage = nav.querySelectorAll("ul")[heads.indexOf("Lineage")];
+    const link = lineage?.querySelectorAll("a").find((a) => a.getAttribute("href") === url);
+    assert.equal(link?.text.trim(), title, "not listed under Lineage");
+    assert.equal(link.getAttribute("aria-current"), "page");
+    const crumbs = p.querySelector(".article-main .crumbs");
+    assert.equal(crumbs.querySelector("a").getAttribute("href"), "/docs/");
+    assert.match(crumbs.text.replace(/\s+/g, " ").trim(), /^Docs \/ Lineage$/);
+  });
+}
+
 test("workspace page explains --split", () => {
   assert.ok(page("/features/workspace/").text.includes("--split"));
 });
@@ -53,4 +72,12 @@ test("features hub links every live feature page, AI Readiness included", () => 
   const hrefs = page("/features/").querySelectorAll("main a").map((a) => a.getAttribute("href"));
   for (const u of LIVE) assert.ok(hrefs.includes(u), `hub misses ${u}`);
   assert.ok(page("/features/ai-readiness/").querySelector("h1"), "AI Readiness page is not live");
+});
+
+// The docs home's Lineage section shows the six views as cards, each with its own drawing (the user, 9 Dec
+// 2026); the Lineage guides (Workspaces, Leave pages out, Show it in Power BI, Saved runs) are in the menu.
+test("docs home: the Lineage section is the six views' cards, each with its own drawing", () => {
+  const sec = page("/docs/").querySelectorAll(".docs-main section").find((s) => s.querySelector("h2")?.text.trim() === "Lineage");
+  const cards = sec.querySelectorAll(".docs-cards > li").map((c) => [c.querySelector("h3 a").getAttribute("href"), c.querySelector("svg")?.getAttribute("class")]);
+  assert.deepEqual(cards, ["lineage", "workspace", "model", "reports", "health", "ai-readiness"].map((v) => [`/features/${v}/`, `da da-view-${v}`]));
 });

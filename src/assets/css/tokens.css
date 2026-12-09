@@ -1,44 +1,43 @@
-/* Design tokens from DESIGN.md. Every other stylesheet uses these names, never raw values. */
+/* Design tokens from DESIGN.md. Every other stylesheet uses these names, never raw values.
+   The site has one theme, dark, in the colours of the report TrailsBI writes. */
 :root {
-  color-scheme: light;
-  --paper: #FFFFFF;
-  --paper-2: #F5F7F9;
-  --sheet: #FFFFFF;
-  --plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23AEB9C5' stroke-width='1.2'/%3E%3C/svg%3E");
-  --ink: #13203B;
-  --ink-2: #3B4A5E;
-  --muted: #5C6A78;
-  --line: #D9E0E7;
-  --link: #0F7F74;
-  --teal: #1FA79A;
+  color-scheme: dark;
+  --paper: #0E151E;
+  --paper-2: #141D28;
+  --sheet: #141D28;
+  --ink: #E3E9F0;
+  --ink-2: #C2CCD7;
+  --muted: #97A5B4;
+  --line: #2B3848;
+  --link: #6FE0D5;
+  --teal: #4FD1C5;
   --mint: #4FD1C5;
-  --band: #13203B;
-  --band-line: #2C3D5E;
+  --band: #0A1017;
+  --band-line: #243141;
   --on-band: #E6ECF3;
-  --on-band-muted: #B3C1D1;
+  --on-band-muted: #97A5B4;
   --on-band-strong: #FFFFFF;
-  --bad: #C62828;
-  --logo-ink: #13203B;
-  --logo-acc: #1FA79A;
+  --bad: #F07474;
+  --logo-ink: #FFFFFF;
+  --logo-acc: #4FD1C5;
 
   /* Item-type colours, the same values as the TrailsBI report. */
-  --t-source: #2F6F5E;
-  --t-query: #6A4C93;
-  --t-table: #1F5FA8;
-  --t-column: #2F7F96;
-  --t-calc: #A86A12;
-  --t-measure: #A2336E;
-  --t-calcgroup: #B4532A;
-  --t-visual: #3B7A2C;
-  --t-page: #46525E;
-  --t-model: #2C5AA0;
-  --t-report: #3B7A2C;
+  --t-source: #5DB39B;
+  --t-query: #A68BD8;
+  --t-table: #64A0E6;
+  --t-column: #5AB6D0;
+  --t-calc: #DBA34C;
+  --t-measure: #E27CB1;
+  --t-calcgroup: #E88D61;
+  --t-visual: #79BC69;
+  --t-page: #A3AFBB;
+  --t-model: #7AA7E6;
+  --t-report: #7DBB6B;
 
-  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
-  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Outfit", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 
-  --fs-display: clamp(38px, 5vw, 70px);
+  --fs-display: clamp(34px, 5vw, 68px);
   --fs-h1: clamp(34px, 4.2vw, 52px);
   --fs-h2: clamp(28px, 3vw, 38px);
   --fs-h2-article: 28px;
@@ -56,68 +55,4 @@
   --wrap: 1160px;
   --gutter: clamp(16px, 4vw, 40px);
   --section: 72px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #0E151E;
-    --paper-2: #141D28;
-    --sheet: #141D28;
-    --plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23435468' stroke-width='1.2'/%3E%3C/svg%3E");
-    --ink: #E3E9F0;
-    --ink-2: #C2CCD7;
-    --muted: #97A5B4;
-    --line: #2B3848;
-    --link: #6FE0D5;
-    --teal: #4FD1C5;
-    --band: #0A1017;
-    --band-line: #243141;
-    --on-band-muted: #97A5B4;
-    --bad: #F07474;
-    --logo-ink: #FFFFFF;
-    --logo-acc: #4FD1C5;
-    --t-source: #5DB39B;
-    --t-query: #A68BD8;
-    --t-table: #64A0E6;
-    --t-column: #5AB6D0;
-    --t-calc: #DBA34C;
-    --t-measure: #E27CB1;
-    --t-calcgroup: #E88D61;
-    --t-visual: #79BC69;
-    --t-page: #A3AFBB;
-    --t-model: #7AA7E6;
-    --t-report: #7DBB6B;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #0E151E;
-  --paper-2: #141D28;
-  --sheet: #141D28;
-  --plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23435468' stroke-width='1.2'/%3E%3C/svg%3E");
-  --ink: #E3E9F0;
-  --ink-2: #C2CCD7;
-  --muted: #97A5B4;
-  --line: #2B3848;
-  --link: #6FE0D5;
-  --teal: #4FD1C5;
-  --band: #0A1017;
-  --band-line: #243141;
-  --on-band-muted: #97A5B4;
-  --bad: #F07474;
-  --logo-ink: #FFFFFF;
-  --logo-acc: #4FD1C5;
-  --t-source: #5DB39B;
-  --t-query: #A68BD8;
-  --t-table: #64A0E6;
-  --t-column: #5AB6D0;
-  --t-calc: #DBA34C;
-  --t-measure: #E27CB1;
-  --t-calcgroup: #E88D61;
-  --t-visual: #79BC69;
-  --t-page: #A3AFBB;
-  --t-model: #7AA7E6;
-  --t-report: #7DBB6B;
 }

@@ -3,8 +3,16 @@
     "heading": "Product",
     "links": [
       {
-        "text": "Features",
-        "href": "/features/"
+        "text": "Scan",
+        "href": "/scan/"
+      },
+      {
+        "text": "Lineage",
+        "href": "/lineage/"
+      },
+      {
+        "text": "Diff",
+        "href": "/diff/"
       },
       {
         "text": "Samples",
@@ -24,7 +32,7 @@
     "heading": "Resources",
     "links": [
       {
-        "text": "Install and Setup",
+        "text": "Installation",
         "href": "/setup/"
       },
       {

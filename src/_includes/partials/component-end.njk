@@ -1,0 +1,15 @@
+{#- The end of a tool's page: its questions, then Also Check, a card for each of the other two tools (in place of
+    More: the user, 9 Dec 2026). #}
+<section class="sec" aria-labelledby="faq-h"><div class="wrap">
+  <h2 id="faq-h">Questions</h2>
+  {{ faqList(c.faq) }}
+</div></section>
+
+<section class="sec" aria-labelledby="also-h"><div class="wrap">
+  <h2 id="also-h">Also Check</h2>
+  <ul class="qs also-grid">
+    {%- for o in components %}{% if o.slug != c.slug %}
+    <li class="card"><a href="/{{ o.slug }}/"><p class="tool-h"><span class="tool-logo">{% include "partials/logo.svg.njk" %}<span class="vh">TrailsBI</span></span><span class="tool-bar" aria-hidden="true"></span> <span class="tool-name">{{ o.short }}</span></p><p>{{ o.line }}</p></a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+</div></section>

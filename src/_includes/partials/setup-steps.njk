@@ -1,0 +1,27 @@
+{#- "Setup in 3, 2, 1...": on home with every tool in step 3; on a tool's page `setupTools` is that tool
+    alone. Needs cmd from macros/components.njk. #}
+<section class="sec fit" aria-labelledby="steps-h"><div class="wrap">
+  <h2 id="steps-h">Setup in 3, 2, 1...</h2>
+  <p class="intro wide">You need Power BI Desktop and Python. Nothing else is installed, and nothing is uploaded.</p>
+  {#- Two rows: Steps 1 and 2, then Step 3 across the width with a column per tool, each with its command. #}
+  <ol class="steps setup">
+    <li class="card st-1">
+      <h3>Step 1: Save as a Power BI project</h3>
+      <p>In Power BI Desktop: File, Save as, Power BI project (.pbip).</p>
+    </li>
+    <li class="card st-2">
+      <h3>Step 2: Install TrailsBI</h3>
+      <p>One package from PyPI, with no dependencies.</p>
+      {{ cmd("cmd-step-install", "pip install trailsbi", "uv tool install trailsbi", switch=false) }}
+    </li>
+    <li class="card st-3">
+      <h3>Step 3: Run it on the project</h3>
+      <p>{{ 'It writes' if setupTools else 'Each tool writes' }} one HTML file you can open in any browser or attach to a pull request.</p>
+      <ul class="runs">
+        {%- for c in setupTools or components %}
+        <li>{% if not setupTools %}<h4>{{ c.short }}</h4>{% endif %}{{ cmd("cmd-step-" ~ c.slug, "trailsbi " ~ c.slug ~ ' "Sales.pbip"', wrap=true) }}</li>
+        {%- endfor %}
+      </ul>
+    </li>
+  </ol>
+</div></section>

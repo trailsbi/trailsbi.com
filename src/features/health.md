@@ -10,7 +10,7 @@ extraCss: [pages.css]
 tags: feature
 order: 5
 breadcrumbs:
-  - { name: Features, url: /features/ }
+  - { name: Docs, url: /docs/ }
 figure:
   img: /img/ss-health.jpg
   alt: "TrailsBI Health view on Microsoft's Store Sales sample"

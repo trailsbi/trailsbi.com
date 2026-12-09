@@ -1,0 +1,23 @@
+---
+pagination:
+  data: samples
+  size: 1
+  alias: s
+permalink: "/samples/{{ s.title | slugify }}/"
+eleventyExcludeFromCollections: true
+---
+{#- A sample's old address (the user, 9 Dec 2026): its Lineage page is now /samples/<name>/lineage/. GitHub
+    Pages can't send a 301, so this page points browsers and search engines there and is kept out of the
+    sitemap and the index. -#}
+{%- set to = "/samples/" ~ (s.title | slugify) ~ "/lineage/" -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ s.title }} sample in TrailsBI Lineage</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ site.url }}{{ to }}">
+<meta http-equiv="refresh" content="0; url={{ to }}">
+</head>
+<body><p>This page has moved to <a href="{{ to }}">{{ s.title }} in TrailsBI Lineage</a>.</p></body>
+</html>

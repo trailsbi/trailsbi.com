@@ -7,39 +7,163 @@
 .hero .lede { margin: 0 0 28px; color: var(--ink-2); font-size: var(--fs-lede); line-height: 1.55; max-width: 34em; }
 .hero .install { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .hero .install .cmd { flex: 0 1 auto; }
+/* Home: the headline, the line per tool and the install row centred over a teal glow rising from the
+   bottom edge (the one gradient on the site, spec 2026-12-02-live-site-design.md 4). */
+:is(.home, .tool-page) .hero { position: relative; background: radial-gradient(60% 55% at 50% 100%, color-mix(in srgb, var(--teal) 20%, transparent), transparent 70%); }
+.home .hero > .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.home .hero-text { width: 100%; }
+.home .hero h1 { max-width: 13em; margin-inline: auto; margin-bottom: 24px; }
+.home .hero h1 .nb { white-space: nowrap; }
+.home .hero .lede { max-width: 40em; margin-inline: auto; margin-bottom: 32px; }
+.home .hero .lede strong { color: var(--ink); font-weight: 600; }
+/* Desktop: one line per tool. Phones and tablets keep one running paragraph. */
+@media (min-width: 960px) {
+  .home .hero .lede { max-width: none; }
+  .home .hero .lede .beat { display: block; }
+}
+.home .hero .install { justify-content: center; }
 .meta-line { margin: 16px 0 0; color: var(--muted); font-size: var(--fs-small); }
 .home .fig { margin-bottom: 24px; }
+/* Home: one section per tool (Scan, Lineage, Diff), like its page's hero, as tall as its content. The words take 40% of the
+   row and the tool working 60%, both from the top. The heading is the TrailsBI logo, a divider and the
+   tool's name, at the size of a tool page's headline, or smaller so that it stays on one line in its
+   column. A long command wraps at its spaces instead of scrolling. Phones and tablets stack them. */
+.tool-sec > .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px; align-items: start; }
+/* Scan and Diff: the hero's words on top, centred, the live panel under them (the user, 8 Dec 2026). */
+.tool-page .hero > .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 40px; text-align: center; }
+.tool-page .hero .tool-text { width: 100%; }
+/* The title ("TrailsBI Scan traces ...") as home's hero title (the user, 8 Dec 2026). */
+.tool-page .hero h1 { position: relative; z-index: 0; max-width: none; margin: 0 auto 32px; }
+/* Scan's title: what Scan finds has a 3px teal stroke under it, which rises on hover to fill the word,
+   the word turning dark (the user, 9 Dec 2026: mockup C). */
+.hero h1 .find { position: relative; padding: 0 .12em; margin: 0 -.12em; white-space: nowrap; transition: color .35s ease; }
+.hero h1 .find::before, .hero h1 .find::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: .14em; background: var(--teal); }
+.hero h1 .find::before { top: .24em; transform: scaleY(0); transform-origin: bottom; transition: transform .35s ease; }
+.hero h1 .find::after { height: 3px; }
+.hero h1 .find:hover { color: var(--paper); }
+.hero h1 .find:hover::before { transform: scaleY(1); }
+@media (prefers-reduced-motion: reduce) { .hero h1 .find, .hero h1 .find::before { transition: none; } }
+.tool-page .hero .install { justify-content: center; }
+.tool-page .hero .install .cmd { text-align: left; }
+:is(.tool-page, .home) .hero .hero-note { max-width: 640px; margin: 48px auto 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.6; } /* Offline and private (the user, 8 Dec 2026) */
+.tool-page .hero .tool-h { justify-content: center; }
+.tool-page .sample-frame { display: block; width: 100%; height: 1400px; border: 1px solid var(--line); background: var(--paper); }
+/* The hero fills the screen under the 65px header on every screen, phones too (the user, 8 Dec 2026). */
+.tool-page main > .hero { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 65px); box-sizing: border-box; }
+.tool-page main > .hero > .wrap { width: 100%; }
+.tool-text { min-width: 0; container-type: inline-size; }
+:is(.sec, .hero) .tool-h { display: flex; align-items: center; gap: 0.3em; margin: 0 0 20px; white-space: nowrap; font-size: min(var(--fs-display), 12.5cqi); font-weight: 700; line-height: 1.06; }
+.tool-logo svg { display: block; height: 0.72em; width: auto; }
+.tool-bar { align-self: stretch; width: 2px; margin-block: 0.12em; background: var(--line); }
+/* The tool's name at the size of the logo's TrailsBI (the user, 5 Dec 2026): its capitals as tall as the
+   wordmark's (58% of the logo's height; Outfit's capitals are 0.713em), on the wordmark's baseline. */
+.tool-name { font-size: calc(0.72em * 0.5816 / 0.713); line-height: 1; }
+.tool-sec .lede, .tools-sec .lede { margin: 0 0 28px; color: var(--ink-2); font-size: var(--fs-lede); line-height: 1.55; }
+.tool-sec .install, .tools-sec .install { display: flex; }
+.tool-sec .install .cmd, .tools-sec .install .cmd { flex: 0 1 auto; min-width: 0; }
+.tool-sec .install .cmd code, .tools-sec .install .cmd code { white-space: normal; }
+.cmd code.wraps .w { white-space: nowrap; }
+.tool-sec .actions, .tools-sec .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+/* Home: the Lineage panel is about as tall as the Scan and Diff terminals in the sections around it
+   (the /lineage/ hero keeps the roomier one): a smaller question and tighter gaps, the same diagram. */
+.tools-sec .answer header { padding-bottom: 30px; }
+.tools-sec .answer .q { font-size: 18px; }
+.tools-sec .answer .flow { padding-block: 16px 14px; }
+.tools-sec .answer .up .trail { gap: 12px; }
+.tools-sec .answer .down .trail { gap: 12px; }
+.tools-sec .answer .focus { padding: 12px 0; }
+.tools-sec .answer footer { padding-top: 12px; }
+/* Each tool: the questions it answers, small, between the command and the buttons. */
+.tool-answers { margin-top: 24px; }
+.sec .tool-answers :is(h3, h4) { margin: 0 0 8px; color: var(--ink); font-size: var(--fs-small); font-weight: 600; line-height: 1.4; }
+.tool-answers ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.6; }
+.tool-answers li::marker { color: var(--teal); }
+@media (max-width: 959px) {
+  .tool-sec > .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+/* Home: the three tools in one section (the user, 9 Dec 2026: mockup C). A list on the left, each tool
+   its logo | name in a hairline box; the open one also shows its line, command, questions and docs, with a
+   teal line filling along its bottom (site.js opens the next when it is full). The open one's live panel on
+   the right; the others' are not drawn, so live.js stops them. Without JS every tool is open. */
+.tools-sec { --tools-time: 16s; }
+.tools-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+.tools-list { margin: 0; padding: 0; list-style: none; }
+.tools-list > li { position: relative; padding: 20px 24px; border: 1px solid var(--line); border-bottom: 0; }
+.tools-list > li:last-child { border-bottom: 1px solid var(--line); }
+.tools-sec .tools-list .tool-h { display: block; margin: 0; font-size: 30px; }
+.tool-open { display: flex; align-items: center; gap: 0.3em; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tools-sec.live .tools-list > li:not(.on) .tool-open { color: var(--muted); }
+.tools-sec.live .tools-list > li:not(.on) .tool-open:hover { color: var(--ink); }
+.tool-more { margin-top: 18px; }
+.tools-sec .tool-more .lede { margin-bottom: 20px; font-size: 17px; }
+.tools-sec .tool-answers { margin-top: 20px; }
+.tools-sec.live .tools-list > li:not(.on) .tool-more, .tools-sec.live .tool-panel:not(.on) { display: none; }
+.tools-panels { display: grid; gap: 32px; min-width: 0; }
+.tool-progress { position: absolute; z-index: 1; left: -1px; right: -1px; bottom: -1px; height: 2px; background: var(--teal); transform: scaleX(0); transform-origin: left; }
+.tools-sec:not(.live) .tool-progress { display: none; }
+.tools-sec.live .tools-list > li.on .tool-progress { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .tools-sec.live.playing .tools-list > li.on .tool-progress { animation: tour-fill var(--tools-time) linear both; }
+  .tools-sec.live.paused .tools-list > li.on .tool-progress { animation-play-state: paused; }
+  .tool-open { transition: color .2s ease; }
+}
+/* Laptops: the open panel is as tall as the list, so the section keeps its height as the tools change. */
+@media (min-width: 960px) {
+  .tools-sec.live .tools-grid { align-items: stretch; min-height: 520px; } /* as tall as the tallest tool (Lineage), so all three match */
+  .tools-sec.live .tool-panel.on, .tools-sec.live .tool-panel.on .live-panel { display: flex; flex-direction: column; height: 100%; }
+  .tools-sec.live .tool-panel.on .live-panel { box-sizing: border-box; }
+  .tools-sec.live .tool-panel.on .live-screen { flex: 1; }
+  /* and the list as tall as the panel: the open tool takes the extra height (the user, 9 Dec 2026). */
+  .tools-sec.live .tools-list { display: flex; flex-direction: column; }
+  .tools-sec.live .tools-list > li.on { flex: 1; }
+}
+@media (max-width: 959px) {
+  .tools-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
 
 .sec { padding-top: var(--section); }
 .sec h2, .band h2 { margin: 0 0 8px; font-size: var(--fs-h2); line-height: 1.15; }
 .sec .intro, .band .intro { margin: 0 0 32px; max-width: 40em; }
 .sec .intro.wide, .band .intro.wide { max-width: none; }
-.sec h2 + .bento { margin-top: 32px; } /* no subtitle: the cards sit where a subtitle would end */
+.sec h2 + .qstack { margin-top: 32px; } /* no subtitle: the cards sit where a subtitle would end */
 
 
 
 .band { margin-top: var(--section); padding-block: 64px; background: var(--band); color: var(--on-band); }
 .band h2 { color: var(--on-band-strong); }
-.band .intro { color: var(--on-band-muted); }
+.band .intro { position: relative; z-index: 1; color: var(--on-band-muted); } /* over the trust sheet's shield */
 .band a { color: var(--mint); }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 48px; margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; }
 /* Trust band: the six facts on a review sheet, with a large grey shield behind its top-right corner. */
-.band .intro { position: relative; z-index: 1; }
 .band .sheet-wrap { position: relative; margin-top: 44px; }
 .band .sheet-shield { position: absolute; z-index: 0; right: 36px; top: -166px; width: 240px; height: 240px; fill: none; stroke: var(--band-line); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.band .sheet { position: relative; z-index: 1; padding: 36px 40px; border: 1px solid var(--band-line); background: var(--sheet); }
-.facts dt { margin-bottom: 6px; color: var(--ink); font: 600 18px var(--serif); }
+/* The same shield drawn with dots by live.js (the user, 4 Dec 2026), in its place; the line shield stays for
+   no JavaScript and print. */
+.band .sheet-dots { position: absolute; z-index: 0; right: 36px; top: -166px; width: 240px; height: 240px; pointer-events: none; --dot: var(--on-band-muted); --dot-hi: var(--teal); }
+.band .sheet-wrap.dotted .sheet-shield { visibility: hidden; }
+@media print { .band .sheet-dots { display: none; } .band .sheet-wrap.dotted .sheet-shield { visibility: visible; } }
+/* The six facts: plain boxes like the command boxes (no sheet around them, no plus marks, no lines out
+   to the frame), in the band's colours; the shield peeks out behind the top row. */
+.band .sheet { position: relative; z-index: 1; }
+.band .facts > div { padding: 24px 26px; }
+/* Every card on home turns teal at the edge on hover and keeps its background; live.js adds the dots. */
+.band .facts dt { color: var(--on-band-strong); }
+.band .facts dd { color: var(--on-band-muted); }
+.facts dt { margin-bottom: 6px; color: var(--ink); font: 600 18px var(--sans); }
 .facts dd { margin: 0; color: var(--ink-2); font-size: 15.5px; }
-@media (max-width: 860px) { .band .sheet { padding: 28px 22px 26px; } .band .sheet-shield { display: none; } }
+@media (max-width: 860px) { .band .facts > div { padding: 22px; } .band :is(.sheet-shield, .sheet-dots) { display: none; } }
 
 .visual { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end; }
 .sec .visual .intro { margin-bottom: 12px; }
 .visual .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .visual-steps .small { margin: 12px 0 0; color: var(--muted); font-size: var(--fs-small); }
+/* The embed command wraps between words rather than scroll; on laptops the two columns are equal. */
+.visual .cmd code { white-space: normal; }
+@media (min-width: 1024px) { .visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 @media (max-width: 980px) {
   .hero > .wrap, .visual { grid-template-columns: 1fr; gap: 28px; }
-  .facts { grid-template-columns: 1fr; gap: 28px; }
+  .facts { grid-template-columns: 1fr; gap: 16px; }
   .sec { padding-top: 48px; }
   .band { margin-top: 48px; }
 }
@@ -48,19 +172,17 @@
    line-coloured background), running edge to edge. Cells pad their content by the gutter, so text lines
    up with the page, and tint on hover. Laptops draw the same grids with borders, in their own block. */
 @media (max-width: 1023px) {
-  :is(.bento, .steps, .qs.cards, .fgrid, .sgrid, .views, .routes) { gap: 1px; margin-inline: calc(-1 * var(--gutter)); border-block: 1px solid var(--line); background: var(--line); }
-  :is(.bento, .steps, .qs.cards, .fgrid, .sgrid, .views, .routes) > * { min-width: 0; border: 0; border-radius: 0; background: var(--paper); transition: background-color .15s ease; }
-  :is(.bento, .steps, .qs.cards, .fgrid, .sgrid, .routes) > li:hover, .views > figure:hover { background: var(--paper-2); }
-  .bento .qcard { padding: 22px var(--gutter); border: 0; background: transparent; }
-  main .steps > li { min-height: 0; padding: 24px var(--gutter); }
+  :is(.steps:not(.setup), .qs.cards, .fgrid, .routes) { gap: 1px; margin-inline: calc(-1 * var(--gutter)); border-block: 1px solid var(--line); background: var(--line); }
+  :is(.steps:not(.setup), .qs.cards, .fgrid, .routes) > * { min-width: 0; border: 0; border-radius: 0; background: var(--paper); transition: background-color .15s ease; }
+  :is(.steps:not(.setup), .qs.cards, .fgrid, .routes) > li:hover { background: var(--paper-2); }
+  main .steps:not(.setup) > li { min-height: 0; padding: 24px var(--gutter); }
   .qs.cards .la { padding: 20px var(--gutter) 0; }
   .qs.cards .la, .qs.cards > li:hover .la { background: transparent; }
   .qs.cards .txt { padding: 16px var(--gutter) 24px; }
-  :is(.fcard, .scard) { border: 0; }
-  :is(.fcard, .scard) .shot { padding: 20px var(--gutter) 0; border: 0; background: transparent; }
-  :is(.fcard, .scard) .shot img { border: 1px solid var(--line); }
-  :is(.fcard-txt, .scard-txt) { padding: 16px var(--gutter) 22px; }
-  .views > figure { padding: 20px var(--gutter) 24px; }
+  .fcard { border: 0; }
+  .fcard .shot { padding: 20px var(--gutter) 0; border: 0; background: transparent; }
+  .fcard .shot img { border: 1px solid var(--line); }
+  .fcard-txt { padding: 16px var(--gutter) 22px; }
   .routes li { padding: 22px var(--gutter); }
 }
 
@@ -69,7 +191,7 @@
 @media (max-width: 1023px) {
   .home main > section { margin: 0; }
   .home main > .sec { padding-block: 48px; }
-  .home .demo .fig { margin-bottom: 0; }
+  :is(.home, .component) .demo .fig { margin-bottom: 0; }
   .home .foot { margin-top: 0; }
 }
 
@@ -98,7 +220,7 @@
 .article-side .try { padding: 14px; border: 1px solid var(--line); }
 /* Room for the command in wider system monospace fonts (Linux, macOS) too. */
 .article-side .cmd { gap: 8px; padding-left: 10px; }
-.article-side .cmd .copy { padding: 0 8px; }
+.article-side .cmd .copy { padding: 0; }
 .article-side .try p { margin: 0 0 12px; }
 .article-side .try .small { margin: 10px 0 0; }
 .article-side .cmd code { font-size: 13.5px; }
@@ -111,13 +233,6 @@
   .article-side { position: static; }
 }
 
-/* Hub lists (problems, features, compare) */
-.hub { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.hub > li { padding: 22px 0; border-bottom: 1px solid var(--line); }
-.hub h2 { margin: 0 0 6px; font-size: var(--fs-h3); line-height: 1.25; }
-.hub h2 a { color: var(--ink); text-decoration: none; }
-.hub h2 a:hover { text-decoration: underline; }
-.hub p { margin: 0; max-width: 44em; }
 
 /* Comparison tables */
 .table-wrap { overflow-x: auto; margin: 16px 0 8px; border: 1px solid var(--line); }
@@ -129,10 +244,15 @@
 .compare-table .src { font-size: 13.5px; white-space: nowrap; }
 
 /* Changelog: dates on the left, changes on the right, each with its image on a tinted panel. */
+/* The title, the line and the update command in a card of their own (the user, 9 Dec 2026). */
+.changelog-intro { margin-top: 0; padding: 32px; }
+.prose .changelog-intro h1 { margin-top: 0; }
+.prose .changelog-intro .lede { margin-bottom: 20px; }
 .changelog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .changelog-head > a { color: var(--muted); font-size: 15px; }
 .changelog { margin-top: 32px; }
 .changelog section { padding-block: 32px; border-top: 1px solid var(--line); }
+.changelog section:first-child { border-top: 0; } /* the card above already closes the intro (the user, 9 Dec 2026) */
 .prose .changelog h2 { margin: 0; color: var(--ink-2); font: 600 15px/1.5 var(--sans); letter-spacing: 0; }
 .changelog .when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 16px; }
 .changelog .new { padding: 1px 8px; border: 1px solid var(--teal); border-radius: 4px; color: var(--link); font-size: 13px; font-weight: 600; }
@@ -151,32 +271,29 @@
 }
 
 /* Samples */
-.sample-index ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 8px 0 0; padding: 0; }
 .sample { margin-top: 40px; }
-.sample-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; }
-.sample-head > * { min-width: 0; }
 .sample .kicker { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
 .sample h1 { margin: 0 0 10px; }
 .sample .lede { margin: 0; }
 .stats { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0; }
 .stats div { display: flex; flex-direction: column-reverse; }
 .stats dt { color: var(--muted); font-size: 13px; }
-.stats dd { margin: 0; color: var(--ink); font: 600 20px var(--serif); }
+.stats dd { margin: 0; color: var(--ink); font: 600 20px var(--sans); }
 .sample .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-.found { padding: 20px 22px; background: var(--paper-2); }
-.found h2 { margin: 0 0 10px; font-size: 19px; }
-.found ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.found li { display: grid; gap: 4px; }
-.found p { margin: 0; font-size: 15.5px; }
-.ftag { color: var(--ink); font-size: 13px; font-weight: 600; }
-.views-h { margin: 36px 0 16px; font-size: 20px; }
-.views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-/* An odd last view (the wide exported-diagram pair) spans both columns, so no cell is left empty;
-   its image runs the full width with the caption below. */
-.views > figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.views figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--ink-2); }
-.views figcaption strong { color: var(--ink); }
-@media (max-width: 860px) { .sample-head, .views { grid-template-columns: 1fr; gap: 24px; } }
+/* A sample's Scan, Lineage and Diff pages (the user, 9 Dec 2026): what the sample is, a switch between its
+   three pages, then the views (Lineage) or the report itself in a frame as tall as the report (site.js). */
+.sample-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.sample-switch a { padding: 6px 14px; border: 1px solid var(--line); color: var(--ink-2); font-size: 15px; font-weight: 600; text-decoration: none; }
+.sample-switch a:hover { border-color: var(--teal); color: var(--ink); }
+.sample-switch a[aria-current] { border-color: var(--teal); color: var(--ink); }
+.prose .sample-note { margin: 24px 0 0; color: var(--ink-2); }
+.view-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.view-cards > figure { min-width: 0; margin: 0; padding: 24px; }
+.view-cards > figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.view-cards figcaption { margin-top: 14px; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.55; }
+.view-cards figcaption strong { color: var(--ink); }
+@media (max-width: 859px) { .view-cards { grid-template-columns: minmax(0, 1fr); } }
+.sample-frame { display: block; width: 100%; height: 80vh; margin-top: 24px; border: 1px solid var(--line); background: var(--paper); }
 .vsteps { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15.5px; }
 .vsteps .cmd { margin-top: 8px; }
 .vsteps > li { min-width: 0; }
@@ -214,30 +331,21 @@
   .fgrid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
-/* Home: the live problems' community quotes in a bento grid. The longest quote gets the tall cell,
-   the first and the last question the wide ones. Each card is one link to its problem page. */
-.bento { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(12px, 2.2vh, 20px); grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-areas: "a a b" "c d b" "e f f"; }
-.bento > .b-a { grid-area: a; } .bento > .b-b { grid-area: b; } .bento > .b-c { grid-area: c; }
-.bento > .b-d { grid-area: d; } .bento > .b-e { grid-area: e; } .bento > .b-f { grid-area: f; }
-.qcard { display: flex; height: 100%; box-sizing: border-box; padding: clamp(14px, 2.6vh, 24px) clamp(18px, 2vw, 28px); border: 1px solid var(--line); background: var(--paper-2); color: inherit; text-decoration: none; transition: border-color .15s ease; }
-.qcard:hover { border-color: var(--teal); }
-.qcard .quote { display: flex; flex-direction: column; margin: 0; padding-left: 0; border-left: 0; }
-/* Type follows the window's height as well as its width, so the grid fits one laptop screen. */
-.qcard .quote p { margin: 0; font-size: clamp(14px, min(2.1vh, 1.3vw), 18px); line-height: 1.45; }
-.qcard .quote cite { margin-top: auto; padding-top: clamp(8px, 1.4vh, 14px); font-size: clamp(12px, 1.6vh, 13.5px); }
-.bento > :is(.b-a, .b-b) .quote p { font-size: clamp(16px, min(2.7vh, 1.7vw), 24px); line-height: 1.4; }
-@media (max-width: 900px) {
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "b d" "e f"; }
-}
-@media (min-width: 1024px) and (min-height: 640px) and (max-height: 819px) {
-  .home main > section[aria-labelledby="qs-h"] { padding-block: 32px; }
-}
-@media (max-width: 600px) {
-  .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "c" "d" "e" "f"; }
-  .qcard .quote p, .bento > :is(.b-a, .b-b) .quote p { font-size: 17px; }
-  .qcard { padding: 22px 22px; }
-}
+/* Home: the live problems' community quotes as a stack of cards (live.js stacks and turns them; the
+   stacked look is in live.css). Without it, a list of cards. Each card is one link to its problem page;
+   the words in mark.hl are the ones to put emphasis on, highlighted like a marker would. Each word
+   reaches over the space after it, so a phrase reads as one band (the colour is solid, so overlaps
+   do not show). */
+.qstack { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.qcard { display: block; height: 100%; box-sizing: border-box; padding: clamp(20px, 3.4vh, 34px) clamp(22px, 2.6vw, 38px); color: inherit; text-decoration: none; }
+.qcard:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.qcard .quote { display: flex; flex-direction: column; height: 100%; margin: 0; padding-left: 0; border-left: 0; }
+/* Type follows the window's height as well as its width, so the stack fits one laptop screen. */
+.qcard .quote p { margin: 0; font-size: clamp(18px, min(3.2vh, 2vw), 30px); line-height: 1.4; }
+.qcard .quote cite { margin-top: auto; padding-top: clamp(12px, 2vh, 20px); font-size: 13.5px; }
+.qcard mark.hl { background: none; color: inherit; }
+.qcard mark.hl .w { background: color-mix(in srgb, var(--teal) 30%, var(--paper-2)); padding: 0 .3em 0 0; margin-right: -.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.qcard mark.hl .w:last-child { padding-right: 0; margin-right: 0; }
 /* Problems page: a grid of cards, each the drawing across the top, a divider, then the question and
    its answer. Three across
    on laptops, two on tablets, one on phones. */
@@ -266,6 +374,30 @@
   .steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .steps > li { min-height: 0; }
 }
+/* Home setup: plain boxes like the command boxes, in two rows (no plus marks, no lines out to the
+   frame). Steps 1 and 2 side by side; Step 3 across the width, with a column per tool, its name over
+   its command. Phones and tablets: one column. */
+.steps.setup { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.steps.setup > li { overflow: visible; min-height: 0; padding: 26px 28px; transition: border-color .15s ease, background-color .15s ease; }
+.steps.setup > .st-3 { grid-column: 1 / -1; }
+.steps.setup .runs { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.steps.setup .runs > li { display: flex; flex-direction: column; min-width: 0; }
+.steps.setup .runs > li:only-child { grid-column: 1 / -1; } /* a tool's page: its command alone */
+.steps.setup h4 { margin: 0 0 8px; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.steps.setup .cmd code { white-space: normal; font-size: 14px; }
+/* A tool's page: its three steps in one row (the user, 8 Dec 2026). */
+@media (min-width: 1024px) { /* phones and tablets: one column, as on home */
+  .tool-page .steps.setup { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tool-page .steps.setup > .st-3 { grid-column: auto; }
+  .tool-page .steps.setup .runs { margin-top: auto; }
+}
+@media (max-width: 1023px) {
+  .steps.setup .runs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .steps.setup { grid-template-columns: minmax(0, 1fr); }
+  .steps.setup > li { padding: 22px; }
+}
 
 /* Demo: the Lineage figure in its own band, set apart from the hero. */
 .demo { padding-block: 56px; background: var(--paper-2); border-block: 1px solid var(--line); }
@@ -275,33 +407,9 @@
 .demo .wrap > * { max-width: 880px; margin-inline: auto; }
 .demo + .sec { margin-top: 0; }
 
-/* Samples page: a bento grid. One big card beside two small ones, then mirrored. The heading link
-   covers the whole card, so the card is one click target and one link for screen readers. */
-.sgrid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
-  grid-template-areas: "b1 b1 s1" "b1 b1 s2" "s3 b2 b2" "s4 b2 b2"; }
-.scard { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); }
-.scard:hover { border-color: var(--ink-2); }
-.sgrid .a-b1 { grid-area: b1; } .sgrid .a-b2 { grid-area: b2; } .sgrid .a-s1 { grid-area: s1; } .sgrid .a-s2 { grid-area: s2; } .sgrid .a-s3 { grid-area: s3; } .sgrid .a-s4 { grid-area: s4; }
-.scard .shot { border-bottom: 1px solid var(--line); background: var(--paper); }
-.scard .shot img { display: block; width: 100%; height: auto; }
-.scard.small .shot { max-height: 150px; overflow: hidden; }
-.scard-txt { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px 20px; }
-.prose .scard h2 { margin: 0; font-size: 22px; line-height: 1.2; }
-.scard.big h2 { font-size: 28px; }
-.scard h2 a { color: var(--ink); text-decoration: none; }
-.scard h2 a::after { content: ""; position: absolute; inset: 0; }
-.scard h2 a:focus-visible { outline: none; }
-.scard:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
-.prose .scard p { margin: 0; max-width: none; font-size: 15px; }
-.prose .sgrid > li { max-width: none; }
-@media (max-width: 900px) {
-  .sgrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
-  .sgrid > li[class] { grid-area: auto; }
-  .scard.small .shot { max-height: none; }
-}
 
-/* Home on laptops and desktops: the hero, demo and questions fill the screen; setup, trust and the
-   embed section are as tall as their content. Scrolling snaps from one section to the next. A
+/* Home on laptops and desktops: the hero and demo fill the screen; the tool sections,
+   questions, setup, trust and the embed section are as tall as their content. Scrolling snaps from one section to the next. A
    section taller than the screen still scrolls through before the next snap. Phones, small
    windows and short screens scroll freely. */
 @media (min-width: 1024px) and (min-height: 640px) {
@@ -313,137 +421,46 @@
   .home .foot { margin-top: 0; scroll-snap-align: end; }
   .home .top { scroll-snap-align: start; }
 }
+/* Scan and Diff on laptops: the hero fills the screen under the header, and scrolling snaps from section to
+   section, as on home (the user, 8 Dec 2026). The sample report, taller than the screen, scrolls through. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  html:has(body.tool-page) { scroll-snap-type: y mandatory; }
+  .tool-page main > section { display: flex; flex-direction: column; justify-content: center; margin: 0; padding-block: 56px; scroll-snap-align: start; }
+  .tool-page main > section > .wrap { width: 100%; }
+  .tool-page main > .hero { min-height: calc(100vh - 65px); padding-block: 40px; scroll-snap-align: none; } /* the header above it is the snap point */
+  .tool-page .foot { margin-top: 0; scroll-snap-align: end; }
+  .tool-page .top { scroll-snap-align: start; }
+}
 @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   html:has(body.home) { scroll-behavior: smooth; }
 }
 
-/* Home on laptops: a hairline frame. Lines at the outer edge of the content column through every
-   section, a line between sections, and a small plus where they cross. */
+/* Home on laptops: a line between sections (the user, 8 Dec 2026) but none at the content column's edges
+   (7 Dec 2026); no plus marks (4 Dec 2026). */
 @media (min-width: 1024px) {
   .home main > section { position: relative; }
   .home main > .sec { border-top: 1px solid var(--line); }
   .home main > section > .wrap { position: relative; z-index: 1; }
-  .home main > section::before { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: max(0px, (100% - var(--wrap)) / 2); right: max(0px, (100% - var(--wrap)) / 2); border-inline: 1px solid var(--line); pointer-events: none; }
-  .home main > .band::before { border-color: var(--band-line); }
-  .home main > section:not(.hero)::after { content: ""; position: absolute; z-index: 2; top: -6px; height: 11px; left: calc(max(0px, (100% - var(--wrap)) / 2) - 5px); right: calc(max(0px, (100% - var(--wrap)) / 2) - 5px); background: var(--plus) left center / 11px 11px no-repeat, var(--plus) right center / 11px 11px no-repeat; pointer-events: none; }
-  /* The hero's own lines: one down the middle of the column gap for the section's full height, and a
-     strip around the install row from the frame to that line (1200px and up), with the command box and
-     the button as its cells. A plus marks where the strip meets a cell's edge. The gap is 56px, so its middle is 28px in. */
+  /* The hero: one centred column over the glow, filling the screen under the header. */
   .home main > .hero { padding-block: 0; }
-  /* Two equal columns; the right one, from the centre line to the frame, takes the answer card's colour.
-     Placed in grid column 2 with no end line, the line's box runs to the wrap's padding edge, which is
-     the frame; 1px in leaves the frame line showing. */
-  .home main > .hero > .wrap { flex: 1 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: 56px; align-content: center; align-items: center; }
-  .home main > .hero > .wrap::after { content: ""; position: absolute; z-index: -1; grid-column: 2; top: 0; bottom: 0; left: -28px; right: 1px; border-left: 1px solid var(--line); background: var(--paper-2); pointer-events: none; }
-  .home .hero .answer { border: 0; border-radius: 0; background: transparent; }
+  .home main > .hero > .wrap { flex: 1 0 auto; padding-block: 56px; align-content: center; }
 }
-/* Home demo on laptops: the captions sit in a hairline strip under the video, running from frame to
-   frame, with a divider at each caption's edge that continues the video's sides, and a plus where a
-   divider meets the strip (none at the frame). The demo's wrap is a size container, so 100cqw is its content width: the strip reaches
+/* Demo (home, /lineage/) on laptops: the captions sit in a hairline strip under the video, running from frame to
+   frame, with a divider at each caption's edge that continues the video's sides. The demo's wrap is a size container, so 100cqw is its content width: the strip reaches
    the frame by half the leftover width plus the gutter. */
 @media (min-width: 1024px) {
-  .home .demo > .wrap { container-type: inline-size; }
-  .home .demo .fig .shot { border-bottom: 0; }
-  .home .demo .fig figcaption { margin-top: 0; }
-  .home .demo .fig figcaption ol { position: relative; gap: 0; margin: 0; }
-  .home .demo .fig figcaption ol::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((100% - 100cqw) / 2 - var(--gutter)); right: calc((100% - 100cqw) / 2 - var(--gutter)); border-block: 1px solid var(--line); pointer-events: none; }
-  .home .demo .fig figcaption li { position: relative; padding: 16px 18px; border-left: 1px solid var(--line); }
-  .home .demo .fig figcaption li:last-child { border-right: 1px solid var(--line); }
-  .home .demo .fig figcaption li::after { content: ""; position: absolute; z-index: 2; top: -6px; bottom: -5px; left: -6px; right: -6px; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat; pointer-events: none; }
-  .home .demo .fig figcaption li:last-child::after { background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat, var(--plus) right bottom / 11px 11px no-repeat; }
+  :is(.home, .component) .demo > .wrap { container-type: inline-size; }
+  :is(.home, .component) .demo .fig .shot { border-bottom: 0; }
+  :is(.home, .component) .demo .fig figcaption { margin-top: 0; }
+  :is(.home, .component) .demo .fig figcaption ol { position: relative; gap: 0; margin: 0; }
+  :is(.home, .component) .demo .fig figcaption ol::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; right: 0; border-block: 1px solid var(--line); pointer-events: none; }
+  :is(.home, .component) .demo .fig figcaption li { position: relative; padding: 16px 18px; border-left: 1px solid var(--line); }
+  :is(.home, .component) .demo .fig figcaption li:last-child { border-right: 1px solid var(--line); }
 }
-/* Home bento on laptops: the cards become cells of a hairline grid that reaches the frame on both
-   sides. Each cell draws its right and bottom lines (the frame stands in at the outer edges), and a
-   plus where its lines meet another cell's (none at the frame); the left column's quotes line up with
-   the heading. */
-@media (min-width: 1024px) {
-  .home .bento { gap: 0; margin-inline: calc(-1 * var(--gutter)); border-top: 1px solid var(--line); }
-  .home .bento > li { position: relative; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .home .bento > :is(.b-b, .b-f) { border-right: 0; }
-  .home .bento > :is(.b-b, .b-d, .b-f)::after { content: ""; position: absolute; z-index: 2; top: -6px; bottom: -6px; left: -6px; right: -6px; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat; pointer-events: none; }
-  .home .bento > .b-d::after { background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat; }
-  .home .bento .qcard { padding: clamp(14px, 2.6vh, 26px) clamp(18px, 2.2vw, 30px); border: 0; border-radius: 0; background: transparent; transition: background-color .15s ease; }
-  .home .bento .qcard:hover { background: var(--paper-2); }
-  .home .bento .qcard:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
-  .home .bento > :is(.b-a, .b-c, .b-e) .qcard { padding-left: var(--gutter); }
-  .home .bento > :is(.b-b, .b-f) .qcard { padding-right: var(--gutter); }
-}
-/* Home setup on laptops: the three steps sit in a hairline strip from frame to frame, with a divider
-   between them. A plus marks each of the four places a divider meets a line; the ::after box runs from
-   the first divider to the second, so its corners are those joins (the steps are equal thirds). */
-@media (min-width: 1024px) {
-  .home .steps { gap: 0; }
-  .home .steps::before { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); border-block: 1px solid var(--line); pointer-events: none; }
-  .home .steps::after { content: ""; position: absolute; z-index: 2; top: -6px; bottom: -5px; left: calc(100% / 3 - 5px); width: calc(100% / 3 + 11px); background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat, var(--plus) right bottom / 11px 11px no-repeat; pointer-events: none; }
-  .home .steps > li { overflow: visible; border: 0; border-radius: 0; background: transparent; }
-  .home .steps > li + li, .home .steps > li:first-child { border-left: 1px solid var(--line); }
-  .home .steps > li:last-child { border-right: 1px solid var(--line); }
-  /* Plus marks at the strip's two top corners. */
-  .home .steps > li:first-child::after { content: ""; position: absolute; z-index: 2; top: -5px; left: -6px; width: 11px; height: 11px; background: var(--plus) center / 11px 11px no-repeat; pointer-events: none; }
-  .home .steps > li:last-child::after { content: ""; position: absolute; z-index: 2; top: -5px; right: -6px; width: 11px; height: 11px; background: var(--plus) center / 11px 11px no-repeat; pointer-events: none; }
-  /* The two commands are cells of their own strip: lines above and below from the first divider to the
-     frame (each line reaches its step's edges, 28px out), with a plus at each command's corners. */
-  .home .steps .cmd { position: relative; min-height: 0; padding: 10px 10px 10px 16px; border: 0; border-inline: 1px solid var(--line); border-radius: 0; background: transparent; }
-  .home .steps .cmd::before { content: ""; position: absolute; top: 0; bottom: 0; left: -29px; right: -29px; border-block: 1px solid var(--line); pointer-events: none; }
-  .home .steps > li:last-child .cmd::before { right: calc(-29px - var(--gutter)); }
-  .home .steps .cmd::after { content: ""; position: absolute; z-index: 2; top: -6px; bottom: -6px; left: -6px; right: -6px; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat, var(--plus) right bottom / 11px 11px no-repeat; pointer-events: none; }
-  /* The last command's box reaches the strip's right edge (28px padding + 1px border out), so it also
-     marks where that edge crosses the command strip's lines. */
-  .home .steps > li:last-child .cmd::after { right: -34px; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right 29px top / 11px 11px no-repeat, var(--plus) right 29px bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat, var(--plus) right bottom / 11px 11px no-repeat; }
-}
-/* Home trust band on laptops: the six facts sit in a hairline grid. The lines above and below run from
-   frame to frame; the sheet's edges, the column dividers and the line between the rows stay inside it.
-   Plus marks: the sheet's four corners (on .facts) and where the two dividers meet each line (on the
-   cells of columns 2 and 3). The sheet keeps the band's colour, so the shield peeks over its top only. */
-@media (min-width: 1024px) {
-  .home .band .sheet { padding: 0; border: 0; border-radius: 0; background: var(--band); }
-  .home .band .sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); border-block: 1px solid var(--band-line); pointer-events: none; }
-  .home .band .facts { position: relative; gap: 0; border-inline: 1px solid var(--band-line); }
-  .home .band .facts::after { content: ""; position: absolute; z-index: 2; top: -5px; bottom: -5px; left: -6px; right: -6px; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat, var(--plus) right bottom / 11px 11px no-repeat; pointer-events: none; }
-  .home .band .facts > div { position: relative; padding: 28px 32px; border-left: 0; }
-  .home .band .facts dt { color: var(--on-band-strong); }
-  .home .band .facts dd { color: var(--on-band-muted); }
-  .home .band .facts > div:nth-child(3n + 2), .home .band .facts > div:nth-child(3n) { border-left: 1px solid var(--band-line); }
-  .home .band .facts > div:nth-child(-n + 3) { border-bottom: 1px solid var(--band-line); }
-  .home .band .facts > div:nth-child(2)::after, .home .band .facts > div:nth-child(3)::after { content: ""; position: absolute; z-index: 2; top: -5px; bottom: -5px; left: -6px; width: 11px; background: var(--plus) center top / 11px 11px no-repeat, var(--plus) center bottom / 11px 11px no-repeat; pointer-events: none; }
-  .home .band .facts > div:nth-child(1)::after { content: ""; position: absolute; z-index: 2; bottom: -5px; left: -6px; width: 11px; height: 11px; background: var(--plus) center / 11px 11px no-repeat; pointer-events: none; }
-  .home .band .facts > div:nth-child(3)::before { content: ""; position: absolute; z-index: 2; bottom: -5px; right: -6px; width: 11px; height: 11px; background: var(--plus) center / 11px 11px no-repeat; pointer-events: none; }
-  .home .band .facts > div:nth-child(5)::after, .home .band .facts > div:nth-child(6)::after { content: ""; position: absolute; z-index: 2; bottom: -5px; left: -6px; width: 11px; height: 11px; background: var(--plus) center / 11px 11px no-repeat; pointer-events: none; }
-}
-/* Home embed section on laptops: a line down the middle of the 48px column gap for the section's full
-   height; the buttons sit in a strip from the frame to that line, the command in one from that line to
-   the frame (it starts 20px into its list), each with a plus at its cells' corners. */
-@media (min-width: 1024px) {
-  .home main > #visual { padding-block: 0; }
-  .home main > #visual > .wrap { flex: 1 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: 56px; }
-  .home main > #visual > .wrap::after { content: ""; position: absolute; grid-column: 2; top: 0; bottom: 0; left: -24px; border-left: 1px solid var(--line); pointer-events: none; }
-  .home .visual .actions { position: relative; gap: 0; flex-wrap: nowrap; }
-  .home .visual .actions::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--gutter)); right: -24px; border-block: 1px solid var(--line); pointer-events: none; }
-  .home .visual .actions .btn { position: relative; border: 0; border-right: 1px solid var(--line); border-radius: 0; }
-  .home .visual .actions .btn:first-child { border-left: 1px solid var(--line); }
-  .home .visual .actions .btn::after { content: ""; position: absolute; z-index: 2; top: -6px; bottom: -6px; right: -6px; width: 11px; background: var(--plus) center top / 11px 11px no-repeat, var(--plus) center bottom / 11px 11px no-repeat; pointer-events: none; }
-  .home .visual .actions .btn:first-child::after { left: -6px; width: auto; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat, var(--plus) right bottom / 11px 11px no-repeat; }
-  .home .visual .cmd { position: relative; border: 0; border-inline: 1px solid var(--line); border-radius: 0; background: transparent; }
-  .home .visual .cmd::before { content: ""; position: absolute; top: 0; bottom: 0; left: -45px; right: calc(-1 * var(--gutter)); border-block: 1px solid var(--line); pointer-events: none; }
-  .home .visual .cmd::after { content: ""; position: absolute; z-index: 2; top: -6px; bottom: -6px; left: -6px; right: -6px; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat, var(--plus) right bottom / 11px 11px no-repeat; pointer-events: none; }
-}
-/* The install strip needs the room of a 1200px window; below that the command and button keep their boxes. */
-@media (min-width: 1200px) {
-  .home .hero .install { position: relative; gap: 0; align-items: stretch; flex-wrap: nowrap; }
-  .home .hero .install::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--gutter)); right: -28px; border-block: 1px solid var(--line); pointer-events: none; }
-  .home .hero .install .cmd { position: relative; gap: 8px; min-height: 0; padding: 12px 10px 12px 12px; border: 0; border-inline: 1px solid var(--line); border-radius: 0; background: transparent; }
-  /* Both commands fit, uv's longer one too, in wider system monospace fonts (Linux, macOS). */
-  .home .hero .install .cmd code { font-size: 14px; }
-  .home .hero .install .cmd .copy { padding: 0 8px; }
-  .home .hero .install .cmd::after { content: ""; position: absolute; z-index: 2; top: -6px; bottom: -5px; left: -6px; right: -6px; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat, var(--plus) right bottom / 11px 11px no-repeat; pointer-events: none; }
-  .home .hero .install .btn { position: relative; height: auto; padding-inline: 16px; border: 0; border-right: 1px solid var(--line); border-radius: 0; }
-  .home .hero .install .btn:hover { background: var(--paper-2); }
-  .home .hero .install .btn::after { content: ""; position: absolute; z-index: 2; top: -6px; bottom: -5px; right: -6px; width: 11px; background: var(--plus) center top / 11px 11px no-repeat, var(--plus) center bottom / 11px 11px no-repeat; pointer-events: none; }
-}
-
-/* Home features tour. Phones, small windows and pages without the script: a list, each view's
-   screenshot under its text. Laptops: the list on the left and one screenshot on the right; the
-   section is one screen tall per view and site.js highlights the view whose step is on screen. */
+/* Features tour (/lineage/). Phones, small windows and pages without the script: a list, each view's
+   screenshot under its text. Laptops (the user, 8 Dec 2026): no title on screen; on top the five names
+   in a row and under them one cell with the selected view's text, then its screenshot. It plays by
+   itself: a teal line fills along the top of the selected name and site.js moves on when it is full. */
 .tour-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 40px; }
 .tour-list h3 { margin: 0 0 6px; font-size: var(--fs-h3); }
 .tour-list h3 a { color: inherit; text-decoration: none; }
@@ -452,74 +469,61 @@
 .tour-shot { margin-top: 16px; }
 .tour-shot img, .tour-view img { display: block; width: 100%; height: auto; }
 .tour-shot img { border: 1px solid var(--line); }
-.tour-view, .tour-marks { display: none; }
-/* Screenshots in pairs: the light one in the light theme, the dark one in the dark theme, by the
-   system setting or the theme button. The hidden one is never downloaded (loading="lazy"). */
-:root img.th-dark { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) img.th-light { display: none; }
-  :root:not([data-theme="light"]) img.th-dark { display: block; }
-}
-:root[data-theme="dark"] img.th-light { display: none; }
-:root[data-theme="dark"] img.th-dark { display: block; }
+.tour-view { display: none; }
 
 @media (min-width: 1024px) and (min-height: 640px) {
-  .home main > .tour.live { display: block; box-sizing: content-box; height: calc(var(--tour-steps, 5) * 100vh); min-height: 0; padding: 0; scroll-snap-align: none; }
-  /* The heading, then the screenshot centred and as large as the screen height allows, then the five
-     views in one row with the teal line along the top of the selected one. The panel starts at a
-     fixed distance from the top, so it does not shift when the selected view's text changes height. */
-  .tour.live { --tour-chrome: 360px; }
-  .tour.live .tour-stick { position: sticky; top: 0; height: 100vh; padding-top: 7vh; }
-  .tour.live .tour-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "view" "side"; }
-  .tour.live .tour-grid > h2 { grid-area: h; margin-bottom: 32px; }
-  .tour.live .tour-side { grid-area: side; margin-top: 0; }
-  .tour.live .tour-view { border-bottom: 0; }
-  /* The selected view takes 40% of the row and shows its text; the other four take 15% and show their name. */
-  /* The row is a hairline strip right under the screenshot: lines above and below from frame to frame,
-     a divider at each view's edge, and a plus where a divider meets a line (none at the frame). */
-  .tour.live .tour-list { position: relative; display: flex; gap: 0; margin-top: 0; }
-  .tour.live .tour-list::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); border-block: 1px solid var(--line); pointer-events: none; }
-  .tour.live .tour-list > li { position: relative; flex: 0 0 15%; min-width: 0; box-sizing: border-box; padding: 14px 18px 16px; border-left: 1px solid var(--line); cursor: pointer; }
-  .tour.live .tour-list > li:last-child { border-right: 1px solid var(--line); }
-  .tour.live .tour-list > li::after { content: ""; position: absolute; z-index: 2; top: -6px; bottom: -5px; left: -6px; right: -6px; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat; pointer-events: none; }
-  .tour.live .tour-list > li:last-child::after { background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat, var(--plus) right top / 11px 11px no-repeat, var(--plus) right bottom / 11px 11px no-repeat; }
-  .tour.live .tour-list > li.on { flex-basis: 40%; }
-  .tour.live .tour-list > li:not(.on) p { display: none; }
-  .tour.live .tour-list > li::before { content: ""; position: absolute; z-index: 1; left: -1px; right: 0; top: 0; height: 2px; }
-  .tour.live .tour-list > li.on::before { background: var(--teal); }
-  .tour.live .tour-list h3 { margin-bottom: 4px; color: var(--muted); font-size: 20px; font-weight: 500; }
-  .tour.live .tour-list p { color: var(--muted); font-size: 15px; line-height: 1.5; }
-  .tour.live .tour-list > li.on h3 { color: var(--ink); font-weight: 600; }
-  .tour.live .tour-list > li.on p { color: var(--ink-2); }
+  /* A screen tall, the screenshot right under the text, as large as the rest of the screen allows (the user, 8 Dec 2026). */
+  .tool-page main > .tour.live { min-height: 100vh; box-sizing: border-box; }
+  .tool-page main > .demo { min-height: 100vh; box-sizing: border-box; } /* See it in Action too */
+  .tour.live { --tour-time: 7s; --tour-chrome: 262px; }
+  .tour.live .tour-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "side" "view"; container-type: inline-size; }
+  /* The names and the text: a grid of five columns; each view's name in the first row, the selected
+     view's text across the second. A hairline above and at both sides, the row's width, between the
+     names and under them; none under the text (the user, 8 Dec 2026). */
+  .tour.live .tour-side { grid-area: side; }
+  .tour.live .tour-list { position: relative; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; }
+  .tour.live .tour-list::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--line); border-bottom: 0; pointer-events: none; }
+  .tour.live .tour-list > li { display: contents; }
+  .tour.live .tour-list h3 { position: relative; grid-row: 1; margin: 0; padding: 16px 18px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 20px; font-weight: 500; cursor: pointer; }
+  .tour.live .tour-list > li:first-child h3 { border-left: 0; }
+  .tour.live .tour-list h3 a:hover { text-decoration: none; }
+  .tour.live .tour-list > li.on h3 { color: var(--ink); font-weight: 600; border-bottom-color: transparent; }
+  /* The selected name is an open tab: a thin teal line over its top and down both sides, none under it
+     (the user, 9 Dec 2026). The filling line runs along its open bottom. */
+  .tour.live .tour-list > li.on h3::after { content: ""; position: absolute; top: 0; right: -1px; bottom: -1px; left: -1px; border: 1px solid var(--teal); border-bottom: 0; pointer-events: none; }
+  .tour.live .tour-list > li.on:first-child h3::after { left: 0; }
+  .tour.live .tour-list > li.on:last-child h3::after { right: 0; }
+  .tour.live .tour-list > li:not(.on) h3:hover::after { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 1px solid var(--teal); pointer-events: none; } /* hover: a teal line along the top, no tint (the user, 8 Dec 2026) */
+  .tour.live .tour-list h3::before { content: ""; position: absolute; z-index: 2; bottom: -1px; left: 0; right: 0; height: 2px; /* along the bottom of the tab (the user, 9 Dec 2026) */ transform-origin: left; transform: scaleX(0); }
+  .tour.live .tour-list > li.on h3::before { background: var(--teal); transform: none; }
+  .tour.live .tour-list p { display: none; grid-row: 2; grid-column: 1 / -1; padding: 14px 18px; min-height: 3em; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+  .tour.live .tour-list > li.on p { display: block; }
   .tour.live .tour-shot { display: none; }
-  .tour.live .tour-view { grid-area: view; justify-self: center; width: min(100%, calc((100vh - var(--tour-chrome)) * 16 / 9)); display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 0; background: var(--paper); }
+  /* As wide as the names, so the side lines meet it; 16:9 where the screen is tall enough, else trimmed from the bottom. */
+  .tour.live .tour-view { grid-area: view; width: 100%; height: min(calc(100cqw * 9 / 16), calc(100vh - var(--tour-chrome))); display: block; position: relative; margin-top: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 0; background: var(--paper); }
   .tour.live .tour-view > .tour-pic { position: absolute; inset: 0; opacity: 0; }
   .tour.live .tour-view > .tour-pic.on { opacity: 1; }
   .tour.live .tour-view img { height: 100%; object-fit: cover; object-position: center top; }
-  .tour.live .tour-marks { display: grid; grid-auto-rows: 100vh; position: absolute; inset: 0; pointer-events: none; }
-  .tour.live .tour-marks > div { scroll-snap-align: start; }
 }
 /* Shorter laptop screens: tighter type. */
 @media (min-width: 1024px) and (min-height: 640px) and (max-height: 819px) {
-  .tour.live { --tour-chrome: 310px; }
-  .tour.live .tour-stick { padding-top: 5vh; }
-  .tour.live .tour-list > li { padding-block: 10px 12px; }
-  .tour.live .tour-list h3 { margin-bottom: 2px; font-size: 17px; }
-  .tour.live .tour-list p { font-size: 14px; line-height: 1.45; }
+  .tour.live { --tour-chrome: 232px; }
+  .tour.live .tour-list h3 { padding-block: 12px; font-size: 17px; }
+  .tour.live .tour-list p { padding-block: 10px; font-size: 14px; }
 }
+/* It plays only where motion is welcome; elsewhere the selected name's line is simply full. */
 @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .tour.live.playing .tour-list > li.on h3::before { animation: tour-fill var(--tour-time) linear both; }
+  .tour.live.paused .tour-list > li.on h3::before { animation-play-state: paused; }
   .tour.live .tour-view > .tour-pic { transition: opacity .3s ease; }
   .tour.live .tour-list h3 { transition: color .2s ease; }
-  .tour.live .tour-list > li { transition: flex-basis .4s ease; }
-  .tour.live .tour-list > li.on p { animation: tour-text-in .4s ease both; }
 }
-@keyframes tour-text-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tour-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* ---------------------------------------------------------------------------------------------
    The home page's hairline pattern on the other pages (the frame, square corners and the route
    cells are in components.css, which every page loads). Laptops: lists and grids become cells
-   divided by hairlines that reach the frame, and a plus marks each place two lines meet inside the
-   frame (none on the frame itself). Every cell pads both sides by the gutter, so the outer ones line
+   divided by hairlines that reach the frame, with no plus marks where they meet. Every cell pads both sides by the gutter, so the outer ones line
    up with the page heading. */
 
 @media (min-width: 1024px) {
@@ -528,9 +532,7 @@
   .wrap.article::after { content: ""; position: absolute; top: 0; bottom: 0; right: calc(var(--gutter) + 312px); border-left: 1px solid var(--line); pointer-events: none; }
   .wrap.article { position: relative; }
 
-  /* Lists of rows: blog, hub pages, changelog. */
-  .prose .hub { margin-inline: calc(-1 * var(--gutter)); }
-  .prose .hub > li { padding-inline: var(--gutter); }
+  /* Lists of rows: blog and changelog. */
   .changelog { margin-inline: calc(-1 * var(--gutter)); }
   .changelog section { padding-inline: var(--gutter); }
 
@@ -543,37 +545,120 @@
   .fcard .shot { padding: 24px var(--gutter) 0; border-bottom: 0; background: transparent; }
   .fcard .shot img { border: 1px solid var(--line); }
   .fcard-txt { padding: 18px var(--gutter) 28px; }
-  .fgrid > li:nth-child(even)::before { content: ""; position: absolute; z-index: 2; pointer-events: none; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat; top: -6px; bottom: -6px; left: -6px; width: 11px; }
 
   /* Problems: three columns of cells. */
   .qs.cards { gap: 0; margin-inline: calc(-1 * var(--gutter)); border-top: 1px solid var(--line); }
-  .qs.cards > li { position: relative; overflow: visible; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; }
+  .qs.cards > li { position: relative; overflow: visible; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; transition: background-color .15s ease; }
   .qs.cards > li:nth-child(3n + 1) { border-left: 1px solid var(--line); } /* over the drawing's background, where the frame line runs */
-  .qs.cards > li { transition: background-color .15s ease; }
   .qs.cards > li:hover, .qs.cards > li:hover .la { background: var(--paper-2); }
   .qs.cards > li:hover .la .la-mask { fill: var(--paper-2); }
   .qs.cards .txt { padding-inline: var(--gutter); }
-  .qs.cards > li:not(:nth-child(3n + 1))::after { content: ""; position: absolute; z-index: 2; pointer-events: none; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat; top: -6px; bottom: -6px; left: -6px; width: 11px; }
 
-  /* Samples: the bento as cells. Areas: "b1 b1 s1" "b1 b1 s2" "s3 b2 b2" "s4 b2 b2". */
-  .sgrid { gap: 0; margin-inline: calc(-1 * var(--gutter)); border-top: 1px solid var(--line); }
-  .scard { overflow: visible; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; transition: background-color .15s ease; }
-  .scard:hover { border-color: var(--line); background: var(--paper-2); }
-  /* Each screenshot sits inside its cell, with space above and beside it that matches the text below. */
-  .scard .shot { overflow: hidden; padding: 24px var(--gutter) 0; border-bottom: 0; background: transparent; }
-  .scard-txt { padding-inline: var(--gutter); }
-  .scard .shot img { border: 1px solid var(--line); }
-  .sgrid > :is(.a-b1, .a-s3, .a-s4) { border-left: 1px solid var(--line); } /* over the screenshots, where the frame line runs */
-  .sgrid > :is(.a-s1, .a-s2, .a-b2)::before { content: ""; position: absolute; z-index: 2; pointer-events: none; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat; top: -6px; bottom: -6px; left: -6px; width: 11px; }
-  .sgrid > .a-s3::before { content: ""; position: absolute; z-index: 2; pointer-events: none; background: var(--plus) center / 11px 11px no-repeat; bottom: -6px; right: -6px; width: 11px; height: 11px; }
 
-  /* A sample's views: two columns of figures. */
-  .views { gap: 0; margin-inline: calc(-1 * var(--gutter)); border-top: 1px solid var(--line); }
-  .views > figure { position: relative; padding: 24px 24px 28px; border-bottom: 1px solid var(--line); }
-  .views > figure:nth-child(odd) { padding-left: var(--gutter); }
-  .views > figure:nth-child(even) { padding-right: var(--gutter); border-left: 1px solid var(--line); }
-  .views > figure:last-child:nth-child(odd) { padding-right: var(--gutter); }
-  .views > figure:nth-child(even)::after { content: ""; position: absolute; z-index: 2; pointer-events: none; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat; top: -6px; bottom: -6px; left: -6px; width: 11px; }
 
 
 }
+
+/* Component pages (/lineage/, /scan/, /diff/): the hero's buttons below the command, the questions in two
+   columns, what's in it as a list of names with a line each, and three lists of links at the end. */
+.component .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.component .hero .small { margin: 16px 0 0; color: var(--muted); font-size: var(--fs-small); }
+.component .hero .fig { margin: 0; }
+.answers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.answers-grid h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; }
+.answers-grid p { margin: 0; font-size: 15.5px; }
+/* Also Check (the user, 9 Dec 2026): the other two tools, each card a link with its logo, name and line. */
+.also-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sec #also-h { margin-bottom: 32px; } /* as far as the setup steps under their intro (the user, 9 Dec 2026) */
+.also-grid > li { padding: 0; }
+.also-grid > li > a { display: block; height: 100%; box-sizing: border-box; padding: 28px; color: inherit; text-decoration: none; }
+.also-grid .tool-h { margin: 0 0 14px; font-size: 30px; }
+.also-grid .tool-h + p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; } /* with the dots (live.js), as on home's cards (the user, 8 Dec 2026) */
+.parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.parts li { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-top: 1px solid var(--line); }
+.parts a, .parts strong { color: var(--ink); font: 600 18px/1.3 var(--sans); }
+.parts span { font-size: 15.5px; }
+.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+.more h3 { margin: 0 0 12px; font-size: 18px; }
+.more > * { min-width: 0; }
+@media (max-width: 860px) {
+  .answers-grid, .also-grid, .parts, .more { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Articles (the user, 9 Dec 2026): the latest article on its own, its text on the left and the developer
+   quote it answers on the right; the next four as cards, two to a row; the rest as rows under "More
+   articles": date | question and lede | Read. Hairline boxes like Also Check; the whole box is the link,
+   and hover gives the teal border and the dots (live.js). One column on phones. */
+:is(.articles, .samples-page, .box-page) .prose > .lede { max-width: 40em; margin-bottom: 40px; }
+.post-feature > a, .post-cards > li > a, .post-rows > li > a { color: inherit; text-decoration: none; }
+.prose :is(.post-cards, .post-rows) > li, .prose .post-foot { max-width: none; }
+:is(.articles, .samples-page) .tool-h { display: flex; align-items: center; gap: 0.3em; margin: 0; white-space: nowrap; font-size: 24px; font-weight: 700; line-height: 1.06; }
+:is(.articles, .samples-page, .box-page) .read { color: var(--teal); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.post-feature { margin-bottom: 24px; }
+.post-feature > :is(a, .post-in) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.post-feature.solo > :is(a, .post-in) { grid-template-columns: minmax(0, 1fr); }
+.post-text { padding: 40px; }
+.prose .post-text h2 { margin: 18px 0 12px; font-size: 34px; line-height: 1.15; }
+.prose .post-text .lede { margin: 0 0 24px; font-size: 17px; }
+.post-text .meta-line { margin: 0; }
+/* The hover dots stay in the text part, by the quote, rather than behind the quote (the user, 9 Dec 2026). */
+.post-feature:not(.solo).has-dots > .dots { right: calc(5 / 12 * 100%); width: 36%; }
+.post-q { display: flex; flex-direction: column; justify-content: center; padding: 40px; border-left: 1px solid var(--line); background: var(--paper); }
+.post-q .quote { margin: 0; padding: 0; border: 0; }
+.post-q .quote p { margin: 0; color: var(--ink); font-size: 20px; line-height: 1.45; }
+.post-q .quote mark.hl { background: none; color: var(--teal); }
+.post-q .quote cite { display: block; margin-top: 14px; color: var(--muted); font-size: var(--fs-small); font-style: normal; }
+.post-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.post-cards > li > a { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 28px; }
+.prose .post-cards h2 { margin: 16px 0 10px; font-size: 24px; line-height: 1.25; }
+.post-cards .post-lede { margin: 0 0 24px; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
+.post-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.post-foot .meta-line { margin: 0; }
+.post-more { margin-top: 56px; }
+.prose .post-more h2 { margin: 0 0 16px; font-size: var(--fs-h3); }
+.post-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.post-rows > li > a { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.post-rows .meta-line { margin: 0; }
+.prose .post-rows h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
+.post-rows .post-lede { margin: 0; max-width: 44em; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.post-rows > li > a:hover h3 { color: var(--teal); }
+/* Samples (the user, 9 Dec 2026): every sample in the feature box, its screenshot in place of the quote. */
+.post-shot { display: flex; align-items: center; padding: 32px; border-left: 1px solid var(--line); background: var(--paper); }
+.sample-feature .kicker { margin: 0; color: var(--muted); font-size: 14px; }
+.prose .sample-feature .post-text h2 { margin-top: 8px; }
+.sample-links { justify-content: flex-start; gap: 8px 28px; flex-wrap: wrap; }
+.sample-links .read { font-size: 16px; text-decoration: none; }
+.sample-links .read:hover { text-decoration: underline; }
+.post-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.post-feature > :is(a, .post-in):has(.post-shot) .post-text { display: flex; flex-direction: column; }
+.post-feature > :is(a, .post-in):has(.post-shot) .post-foot { margin-top: auto; }
+/* Feedback and Design partners (the user, 9 Dec 2026): their lists as those cards, three to a row, and the
+   note under them as a box like theirs. */
+.box-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.box-cards > li { display: flex; flex-direction: column; padding: 28px; }
+.prose .box-cards :is(h2, h3) { margin: 0 0 10px; font-size: 22px; line-height: 1.25; }
+.box-cards .post-lede { margin: 0; }
+.box-cards .post-lede:has(+ .post-foot) { margin-bottom: 24px; }
+.box-cards .post-foot:not(:has(.meta-line)) { flex-direction: column; align-items: flex-start; gap: 8px; } /* two links, one under the other */
+.box-cards .read { text-decoration: none; }
+.box-cards .read:hover { text-decoration: underline; }
+.prose .box-cards + h2 { margin-top: 56px; }
+.box-cards.first-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.box-cards.first-wide > li:first-child { grid-column: 1 / -1; }
+.box-cards.first-wide > li:first-child .post-foot { flex-direction: row; justify-content: flex-start; gap: 8px 28px; flex-wrap: wrap; }
+.box-note { margin: 24px 0 0; padding: 28px; }
+@media (max-width: 859px) {
+  .post-feature > :is(a, .post-in), .post-cards, .box-cards, .box-cards.first-wide { grid-template-columns: minmax(0, 1fr); }
+  .post-feature:not(.solo).has-dots > .dots { display: none; }
+  :is(.post-q, .post-shot) { border-left: 0; border-top: 1px solid var(--line); }
+  .post-text, .post-q, .post-shot { padding: 28px; }
+  .prose .post-text h2 { font-size: 28px; }
+  .post-rows > li > a { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+/* Trust (the user, 9 Dec 2026): a few plain lines per section, the exact files and paths under "The details". */
+.more-facts { margin: 4px 0 0; }
+.more-facts summary { cursor: pointer; width: fit-content; color: var(--link); font-size: 15px; font-weight: 600; }
+.more-facts[open] summary { margin-bottom: 8px; }
+.more-facts :is(ul, p) { font-size: 15.5px; }

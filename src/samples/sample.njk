@@ -5,40 +5,24 @@ pagination:
   size: 1
   alias: s
   addAllPagesToCollections: true
-permalink: "/samples/{{ s.title | slugify }}/"
-extraCss: [pages.css]
+permalink: "/samples/{{ s.title | slugify }}/lineage/"
+extraCss: [pages.css, live.css]
+livePage: true
+bodyClass: no-frame
+tool: lineage
 ---
-{#- One page per sample in src/_data/samples.json: the live TrailsBI page, what it found, every view. -#}
-{% from "macros/components.njk" import cmd with context %}
+{#- A sample's Lineage page (the user, 9 Dec 2026): what the sample is, a button to its Lineage report and
+    every view. Its Scan and Diff pages are sample-scan.njk and sample-diff.njk. -#}
 <section class="sample" aria-labelledby="h-{{ s.id }}">
-  <div class="sample-head">
-    <div>
-      <p class="kicker">{{ s.kicker }}</p>
-      <h1 id="h-{{ s.id }}">{{ s.title }}</h1>
-      <p class="lede">{{ s.summary }}</p>
-      <dl class="stats">
-        {%- for st in s.stats %}<div><dt>{{ st.label }}</dt><dd>{{ st.n }}</dd></div>{% endfor %}
-      </dl>
-      <div class="actions">
-        {%- for l in s.links %}
-        <a class="btn{% if not loop.first %} quiet{% endif %}" href="{{ l.href }}">{{ l.text }}</a>
-        {%- endfor %}
-      </div>
-      {{ cmd("cmd-" ~ s.id, s.command) }}
-    </div>
-    <div class="found">
-      <h2>What TrailsBI found</h2>
-      <ul>
-        {%- for f in s.findings %}
-        <li><span class="ftag">{{ f.tag }}</span><p>{{ f.html | safe }}</p></li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </div>
-  <h2 class="views-h">Every view, on this model</h2>
-  <div class="views">
+  {% include "partials/sample-head.njk" %}
+  <dl class="stats">
+    {%- for st in s.stats %}<div><dt>{{ st.label }}</dt><dd>{{ st.n }}</dd></div>{% endfor %}
+  </dl>
+  <div class="actions"><a class="btn" href="{{ s.links[0].href }}">Open the Lineage report</a></div>
+  {#- The views as Articles' cards, two to a row, with the hover dots (the user, 9 Dec 2026). -#}
+  <div class="view-cards">
     {%- for v in s.views %}
-    <figure class="fig">
+    <figure class="card fig">
       <div class="shot"><a href="{{ v.img }}"><img src="{{ v.img }}" alt="{{ s.title }} in TrailsBI: {{ v.label }}" width="1600" height="900" loading="lazy" decoding="async"></a></div>
       <figcaption><strong>{{ v.label }}</strong>. {{ v.sub }}. {{ v.caption | safe }}</figcaption>
     </figure>

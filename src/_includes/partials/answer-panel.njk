@@ -1,6 +1,8 @@
-{#- The home page's answer panel, from src/_data/answer.json (real lineage from a sample report).
+{#- The answer panel in the /lineage/ hero, from src/_data/answer.json (real lineage from a sample report).
     A tree, top to bottom: one layer per kind of object, the measure in the middle. site.js draws the
-    lines from data-edges once the chips are laid out; without JavaScript the layers still read in order. -#}
+    lines from data-edges once the chips are laid out; without JavaScript the layers still read in order.
+    The lines are smooth curves, as in the TrailsBI report; live.js runs glowing dots along them, and
+    the diagram itself stays still, so there is no Pause. -#}
 {% from "macros/components.njk" import chip with context %}
 {% macro layers(list) -%}
 <dl class="trail">
@@ -9,18 +11,18 @@
   {%- endfor %}
 </dl>
 {%- endmacro %}
-<article class="answer" aria-labelledby="answer-q">
+<article class="answer live-panel" data-live="lineage-full" aria-labelledby="answer-q">
   <header>
     <p class="q" id="answer-q">Where is <span class="tag">{{ answer.measure.label }}</span> used?</p>
   </header>
   <div class="tree" data-edges='{{ answer.edges | dump }}'>
     <section class="flow up" aria-labelledby="answer-up">
-      <h2 class="flow-h" id="answer-up">Upstream <span>what the measure reads</span></h2>
+      <{{ flowTag or "h2" }} class="flow-h" id="answer-up">Upstream <span>what the measure reads</span></{{ flowTag or "h2" }}>
       {{ layers(answer.upstream) }}
     </section>
     <div class="focus">{{ chip(answer.measure.kind, answer.measure.icon, answer.measure.label, null, "focus") }}</div>
     <section class="flow down" aria-labelledby="answer-down">
-      <h2 class="flow-h" id="answer-down">Downstream <span>what uses the measure</span></h2>
+      <{{ flowTag or "h2" }} class="flow-h" id="answer-down">Downstream <span>what uses the measure</span></{{ flowTag or "h2" }}>
       {{ layers(answer.downstream) }}
     </section>
   </div>

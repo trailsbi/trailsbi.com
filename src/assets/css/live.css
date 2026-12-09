@@ -1,0 +1,118 @@
+/* The moving parts of home, /scan/, /lineage/ and /diff/ (spec: 2026-12-02-live-site-design.md).
+   Every starting state sits under html.motion, which init.js sets only when JavaScript runs and the
+   reader has not asked for reduced motion. Without it, everything shows finished. */
+
+/* Live panels: a tool's real output in a terminal card. The text is all there without JavaScript;
+   live.js adds .play to run it line by line and .done when it has finished. */
+.live-panel { margin: 0; min-width: 0; border: 1px solid var(--line); background: var(--paper-2); color: var(--ink-2); }
+.live-pause { display: none; height: 26px; padding: 0 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink-2); font: 500 13px var(--sans); cursor: pointer; }
+.live-pause:hover { border-color: var(--ink); color: var(--ink); }
+html.motion.live-on .live-pause { display: inline-block; }
+.live-term { margin: 0; padding: 16px; overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; font: 13.5px/1.6 var(--mono); background: transparent; }
+.live-term .ln { display: block; min-height: 1.6em; padding-left: 4ch; text-indent: -4ch; }
+.live-term .k-cmd { color: var(--ink); }
+.live-term .k-cmd::before { content: "$ "; color: var(--teal); }
+.live-term .k-sum { color: var(--ink); font-weight: 600; }
+.live-term .k-find, .live-term .k-break { color: var(--bad); }
+
+/* The dot field behind the home hero: drawn by live.js only while it is on screen and motion is
+   wanted. Without it the canvas stays empty and the CSS glow alone remains. */
+.hero .field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero:has(.field) > .wrap { position: relative; z-index: 1; }
+
+/* Playing: lines and layers wait unseen until live.js marks them .on; the command types itself.
+   Only under html.motion, so without JavaScript or with reduced motion the panel shows in full. */
+html.motion .live-panel.play :is(.ln, .grp, .focus):not(.on) { opacity: 0; }
+html.motion .live-panel.play :is(.ln, .grp, .focus) { transition: opacity .25s ease; }
+html.motion .live-panel.play .k-cmd.on { animation: live-type calc(var(--n, 30) * 35ms) steps(var(--n, 30), end) both; }
+@keyframes live-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Scan and Diff: after the run, the screen fades to a picture of the page the run wrote (live.js adds
+   .html to the panel for 3 s). Only under html.motion: without JavaScript, with reduced motion or in
+   print the terminal stays. */
+.live-screen { position: relative; }
+.live-html { display: none; }
+html.motion.live-on .live-html { display: block; position: absolute; inset: 0; z-index: 1; overflow: hidden; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; }
+html.motion.live-on .live-panel.html .live-html { opacity: 1; visibility: visible; transition: opacity .4s ease; }
+/* The picture is the whole page, as wide as the screen; live.js scrolls it up from its top to its bottom. */
+.live-html img { display: block; width: 100%; height: auto; transform: translateY(var(--scroll-y, 0px)); }
+.live-panel.scrolling .live-html img { transition: transform var(--scroll-ms, 0ms) linear; will-change: transform; }
+/* Lineage: the lineage map fills the screen's height and pans sideways (live.js). The screen is tall
+   enough for the map to read. */
+.live-lineage .live-screen { min-height: 460px; }
+.live-lineage .live-html img { width: auto; max-width: none; height: 100%; transform: translateX(var(--scroll-x, 0px)); }
+/* Under a live panel: where the run comes from, and a link to the page it wrote (like the answer panel's footer). */
+.live-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 4px 16px; font-size: 12px; }
+.live-acts { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.live-foot .src { color: var(--muted); font-size: 11px; }
+
+/* Lineage panels: the glowing dots that run along the lines (live.js). */
+.tree .dots { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tree .dots circle { fill: var(--teal); }
+
+/* Tool page heroes and home's tool sections. */
+.answer.live-panel header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+:is(.hero, .tool-sec, .tools-sec) .live-panel { align-self: start; }
+
+/* "How it works": a teal line along the top of each step, drawn in turn once the steps are in view. */
+[data-steps] > li::before { content: ""; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 2px; background: var(--teal); transform-origin: left; }
+html.motion.live-on [data-steps] > li::before { transform: scaleX(0); transition: transform .6s ease; }
+html.motion.live-on [data-steps] > li.in::before { transform: scaleX(1); }
+
+/* Home questions: a stack of cards (live.js adds .stacked, and s0 to the top card, which rises into
+   place from the edges below). The other cards wait unseen exactly under the top card, so no part of
+   their links sticks out; the card that leaves (.out) rises and fades. The two edges peeking out below
+   are drawn by the stack, not by cards, so no link shows only a sliver. All share one grid cell, so every card is as tall as the tallest and the stack never jumps.
+   The top card's highlight is marked word by word (.on). Without .stacked (no JavaScript, reduced
+   motion, print) the cards are a list and the phrases simply highlighted. */
+html.motion .qstack.stacked { position: relative; gap: 0; padding-bottom: 28px; }
+html.motion .qstack.stacked::before, html.motion .qstack.stacked::after { content: ""; position: absolute; height: 40px; border: 1px solid var(--line); border-top: 0; background: color-mix(in srgb, var(--paper-2) 60%, var(--paper)); pointer-events: none; }
+html.motion .qstack.stacked::before { z-index: 2; left: 14px; right: 14px; bottom: 14px; }
+html.motion .qstack.stacked::after { z-index: 1; left: 28px; right: 28px; bottom: 0; }
+html.motion .qstack.stacked > li { position: relative; grid-area: 1 / 1; z-index: 0; opacity: 0; pointer-events: none; transform-origin: 50% 100%; }
+html.motion .qstack.stacked > li.s0 { z-index: 3; opacity: 1; pointer-events: auto; }
+html.motion .qstack.stacked > li.s0.in { animation: qs-in .5s ease both; }
+@keyframes qs-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+html.motion .qstack.stacked > li.out { z-index: 4; opacity: 0; transform: translateY(-18px); transition: transform .4s ease, opacity .3s ease; }
+/* The new top card's quote fades in once the old card has gone, so two quotes never overlap. */
+html.motion .qstack.stacked .quote { transition: opacity .3s ease .3s; }
+html.motion .qstack.stacked > li:not(.s0) .quote { opacity: 0; transition-delay: 0s; }
+html.motion .qstack.stacked mark.hl .w:not(.on) { background-color: transparent; }
+html.motion .qstack.stacked mark.hl .w { transition: background-color .3s ease; }
+/* Carousel dots under the stack: the top card's dot in teal, the others muted. Each is a 24px button
+   with the 8px dot drawn inside; shown only with the stack. */
+.q-dots { display: none; justify-content: center; gap: 2px; margin-top: 10px; }
+html.motion.live-on .qstack.stacked + .q-dots { display: flex; }
+.q-dots button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.q-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); transition: background-color .2s ease; }
+.q-dots button:hover::before { background: var(--ink-2); }
+.q-dots button[aria-current="true"]::before { background: var(--teal); }
+.q-dots button:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+
+/* Printed, every live page shows its finished state. */
+@media print {
+  html.motion.live-on main h2:not(.vh):not(.flow-h) { opacity: 1; filter: none; transition: none; }
+  html.motion .live-panel.play :is(.ln, .grp, .focus):not(.on), html.motion .live-panel.play .tree .links, html.motion .live-panel.play .k-cmd.on { opacity: 1; animation: none; clip-path: none; }
+  html.motion.live-on [data-steps] > li::before { transform: none; transition: none; }
+  html.motion .qstack.stacked { gap: 12px; padding-bottom: 0; }
+  html.motion .qstack.stacked::before, html.motion .qstack.stacked::after { content: none; }
+  html.motion .qstack.stacked > li { grid-area: auto; opacity: 1; transform: none; transition: none; }
+  html.motion .qstack.stacked > li .quote { opacity: 1; }
+  html.motion .qstack.stacked mark.hl .w:not(.on) { background-color: color-mix(in srgb, var(--teal) 30%, var(--paper-2)); }
+  .live-pause, .live-html, .hero .field, .q-dots { display: none; }
+}
+
+/* Question, setup and security cards on home: the field of small dots that fades in on hover, drawn by
+   live.js in the theme's muted grey and teal. The card's own content sits above it. Every rule is
+   scoped to .has-dots: the Lineage diagram's dot layer is also .dots and must stay visible. */
+.has-dots { position: relative; }
+.has-dots > :not(.dots, .vh) { position: relative; z-index: 1; }
+.has-dots > .dots {
+  position: absolute; right: 0; bottom: 0; z-index: 0; width: 62%; height: 78%;
+  pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  --dot: var(--muted); --dot-hi: var(--teal);
+}
+.band .has-dots > .dots { --dot: var(--on-band-muted); }
+.has-dots:hover > .dots { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .has-dots > .dots { transition: none; } }
+@media print { .dots { display: none; } }

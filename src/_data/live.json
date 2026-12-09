@@ -1,0 +1,169 @@
+{
+  "_source": "Every line is copied from tests/fixtures/live-output.json, which tools/live-output.py captures from the real tool. tests/live-panels.test.mjs checks them.",
+  "scan": {
+    "name": "TrailsBI Scan",
+    "sample": "Store Sales with planted secrets",
+    "from": "Microsoft's Store Sales sample",
+    "report": "/samples/live/ss-scan.html",
+    "screen": "/img/live/scan.jpg",
+    "command": "trailsbi scan \"Store Sales\"",
+    "lines": [
+      {
+        "text": "Scan of Store Sales",
+        "kind": "plain"
+      },
+      {
+        "text": "  3 secrets found in 55 files",
+        "kind": "sum"
+      },
+      {
+        "text": "  Typed rows: 3",
+        "kind": "sum"
+      },
+      {
+        "text": "  Picked values: 2",
+        "kind": "sum"
+      },
+      {
+        "text": "Secrets",
+        "kind": "plain"
+      },
+      {
+        "text": "  Key in an address  query SalesApi           Store Sales.SemanticModel/definition/expressions.tmdl:1       3f*****",
+        "kind": "find"
+      },
+      {
+        "text": "  Password           query of table District  Store Sales.SemanticModel/definition/tables/District.tmdl:88  Ex*****",
+        "kind": "find"
+      },
+      {
+        "text": "  JSON web token     query of table Targets   Store Sales.SemanticModel/definition/tables/Targets.tmdl:14   ey*****",
+        "kind": "find"
+      },
+      {
+        "text": "Wrote scan.html",
+        "kind": "plain"
+      }
+    ]
+  },
+  "diff": {
+    "name": "TrailsBI Diff",
+    "sample": "Store Sales",
+    "from": "Microsoft's Store Sales sample",
+    "report": "/samples/live/ss-diff.html",
+    "screen": "/img/live/diff.jpg",
+    "command": "trailsbi diff \"Store Sales 1\" \"Store Sales\"",
+    "lines": [
+      {
+        "text": "  3 visuals and 2 pages break",
+        "kind": "break"
+      },
+      {
+        "text": "  4 changes: 1 added, 1 removed, 1 renamed, 1 rewritten",
+        "kind": "sum"
+      },
+      {
+        "text": "  5 visuals touched, on 3 pages in 1 report",
+        "kind": "plain"
+      },
+      {
+        "text": "  Health: 2 new errors, 5 new warnings, 1 new info",
+        "kind": "plain"
+      },
+      {
+        "text": "Broken by this change",
+        "kind": "plain"
+      },
+      {
+        "text": "  Renaming column Chain to Store Chain in Store breaks:",
+        "kind": "plain"
+      },
+      {
+        "text": "    Page District Monthly Sales filters by it",
+        "kind": "break"
+      },
+      {
+        "text": "    Page New Stores filters by it",
+        "kind": "break"
+      },
+      {
+        "text": "    Page New Stores: Sales analysis",
+        "kind": "break"
+      },
+      {
+        "text": "    Page Store Sales Overview: Donut chart",
+        "kind": "break"
+      },
+      {
+        "text": "  Removing measure New stores target in Store breaks:",
+        "kind": "plain"
+      },
+      {
+        "text": "    Page New Stores: Store Sales Report",
+        "kind": "break"
+      },
+      {
+        "text": "What changed",
+        "kind": "plain"
+      },
+      {
+        "text": "  Renamed   column Chain to Store Chain in Store: breaks 2 pages and 2 visuals",
+        "kind": "change"
+      },
+      {
+        "text": "  Removed   measure New stores target in Store: breaks 1 visual",
+        "kind": "change"
+      },
+      {
+        "text": "  Rewritten measure New stores in Store: 3 visuals may show different numbers",
+        "kind": "change"
+      },
+      {
+        "text": "  Added     measure Sales per Store in Sales",
+        "kind": "change"
+      }
+    ]
+  },
+  "lineage": {
+    "name": "TrailsBI Lineage",
+    "sample": "Competitive Marketing Analysis",
+    "from": "Microsoft's Competitive Marketing Analysis sample",
+    "report": "/samples/live/cma-lineage.html",
+    "screen": "/img/live/lineage.jpg",
+    "command": "trailsbi lineage \"Competitive Marketing Analysis\"",
+    "lines": [
+      {
+        "text": "Scanning: Competitive Marketing Analysis",
+        "kind": "plain"
+      },
+      {
+        "text": "  Semantic model: Competitive Marketing Analysis.SemanticModel",
+        "kind": "plain"
+      },
+      {
+        "text": "  Report:         Competitive Marketing Analysis.Report",
+        "kind": "plain"
+      },
+      {
+        "text": "  1 semantic model, 1 report, 2 data sources, 0 queries/parameters, 9 tables, 52 columns, 23 measures, 20 visuals, 5 pages",
+        "kind": "sum"
+      },
+      {
+        "text": "  256 dependencies",
+        "kind": "sum"
+      },
+      {
+        "text": "  Health: 24 of 79 rules have findings · 6 errors, 102 warnings, 20 info",
+        "kind": "plain"
+      },
+      {
+        "text": "  Fields missing from the semantic model: 1",
+        "kind": "plain"
+      },
+      {
+        "text": "Wrote Competitive Marketing Analysis.html",
+        "kind": "plain"
+      }
+    ]
+  }
+}

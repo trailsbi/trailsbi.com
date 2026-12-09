@@ -1,12 +1,12 @@
 ---
 layout: layouts/page.njk
 permalink: /features/
-title: TrailsBI features
-description: The views TrailsBI builds from a Power BI project, Lineage, Workspace, Model, Reports, Health and AI Readiness, and the visual that shows them inside Power BI.
+title: What's in TrailsBI Lineage
+description: The six views of TrailsBI Lineage, Lineage, Workspace, Model, Reports, Health and AI Readiness, and the visual that shows them inside Power BI.
 extraCss: [pages.css]
 ---
-<h1>Features</h1>
-<p class="lede wide">TrailsBI builds one page from your Power BI project with a view for each question. Click an item in one view to see it in the others; search finds a name across all of them.</p>
+<h1>What's in TrailsBI Lineage</h1>
+<p class="lede wide"><a href="/lineage/">TrailsBI Lineage</a> builds one page from your Power BI project with a view for each question. Click an item in one view to see it in the others; search finds a name across all of them.</p>
 <ul class="fgrid">
   {%- for item in collections.feature | sort(false, false, "data.order") %}
   {%- set shot = item.data.card or item.data.figure %}

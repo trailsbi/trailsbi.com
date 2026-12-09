@@ -3,19 +3,29 @@ layout: layouts/page.njk
 permalink: /samples/
 title: Sample reports from Microsoft, analysed with TrailsBI
 description: TrailsBI pages built from Microsoft's public Power BI sample reports. Open each one in your browser, with every view and what TrailsBI found in it.
-extraCss: [pages.css]
+extraCss: [pages.css, live.css]
+livePage: true
+bodyClass: samples-page no-frame
 breadcrumbs: [{ name: Samples, url: /samples/ }]
 ---
+{#- The samples, laid out like the latest article on Articles (the user, 9 Dec 2026): each sample in its own
+    wide box, its text on the left and its first screenshot on the right, with the hover dots (live.js).
+    Its footer links to its Scan, Lineage and Diff pages, each on its own (Multiple Workspaces has no Diff);
+    the screenshot links to Lineage. -#}
+{%- macro feature(s) -%}
+{%- set base = "/samples/" ~ (s.title | slugify) ~ "/" %}
+<div class="card post-feature sample-feature a-{{ s.area }}"><div class="post-in">
+  <div class="post-text">
+    <p class="kicker">{{ s.kicker }}</p>
+    <h2>{{ s.title }}</h2>
+    <p class="lede">{{ s.summary }}</p>
+    <p class="post-foot sample-links"><a class="read" href="{{ base }}scan/">Scan →</a><a class="read" href="{{ base }}lineage/">Lineage →</a>{% if s.diff %}<a class="read" href="{{ base }}diff/">Diff →</a>{% endif %}</p>
+  </div>
+  <a class="post-shot" href="{{ base }}lineage/" tabindex="-1" aria-hidden="true"><img src="{{ s.views[0].img }}" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
+</div></div>
+{%- endmacro -%}
 <h1>Sample reports</h1>
-<p class="lede wide">TrailsBI pages built from Microsoft's public Power BI samples.</p>
-
-<ul class="sgrid">
-  {%- for s in samples %}
-  <li class="scard {{ 'big' if s.area.startsWith('b') else 'small' }} a-{{ s.area }}">
-    <div class="shot"><img src="{{ s.views[0].img }}" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
-    <div class="scard-txt">
-      <h2><a href="/samples/{{ s.title | slugify }}/">{{ s.title }}</a></h2>
-    </div>
-  </li>
-  {%- endfor %}
-</ul>
+<p class="lede">TrailsBI pages built from Microsoft's public Power BI samples.</p>
+{%- for s in samples %}
+{{ feature(s) }}
+{%- endfor %}

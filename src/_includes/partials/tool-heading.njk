@@ -1,0 +1,4 @@
+{#- A tool's heading: the TrailsBI logo, a divider and its name; it reads "TrailsBI Scan". `level` is 1 or 2;
+    `tag` "p" draws it above a page's own title instead, without the id. #}
+{%- set tg = tag or ("h" ~ (level or 2)) %}
+<{{ tg }} class="tool-h"{% if tg != "p" %} id="{{ c.slug }}-h"{% endif %}><span class="tool-logo">{% include "partials/logo.svg.njk" %}<span class="vh">TrailsBI</span></span><span class="tool-bar" aria-hidden="true"></span> <span class="tool-name">{{ c.short }}</span></{{ tg }}>

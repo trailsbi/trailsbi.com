@@ -1,6 +1,5 @@
 {% extends "layouts/base.njk" %}
 {#- A page that the docs' menu lists, such as Install, keeps that menu beside it. -#}
-{% block head %}{% if page.url in docs.linked %}<link rel="stylesheet" href="/assets/css/docs.css">{% endif %}{% endblock %}
 {% block content %}
 {%- if page.url in docs.linked %}
 <div class="wrap docs docs-page">

@@ -1,0 +1,13 @@
+{#- The top of a sample's Scan, Lineage and Diff pages (the user, 9 Dec 2026): what the sample is, and a
+    switch between its three pages. Expects s (a sample of samples.json) and tool ("scan", "lineage", "diff"). -#}
+{%- set base = "/samples/" ~ (s.title | slugify) ~ "/" %}
+<div class="sample-intro">
+  <p class="kicker">{{ s.kicker }}</p>
+  <h1 id="h-{{ s.id }}">{{ s.title }}</h1>
+  <p class="lede">{{ s.summary }}</p>
+  <nav class="sample-switch" aria-label="This sample in each tool">
+    {%- for t in [["scan", "Scan", base ~ "scan/"], ["lineage", "Lineage", base ~ "lineage/"], ["diff", "Diff", base ~ "diff/"]] %}
+    {%- if t[0] != "diff" or s.diff %}<a href="{{ t[2] }}"{% if t[0] == tool %} aria-current="page"{% endif %}>{{ t[1] }}</a>{% endif %}
+    {%- endfor %}
+  </nav>
+</div>

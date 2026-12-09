@@ -220,7 +220,7 @@ test("a page of the site that the menu lists has the menu too, with the page mar
   assert.equal(r.status, 0, r.stderr);
   const setup = parse(read("setup/index.html"));
   assert.equal(setup.querySelector(".docs-nav a[aria-current=page]").getAttribute("href"), "/setup/");
-  assert.ok(setup.querySelector('link[href="/assets/css/docs.css"]') && setup.querySelector('script[src="/assets/js/docs.js"]'));
+  assert.ok(setup.querySelector('link[href="/assets/css/site-pages-docs.css"]') && setup.querySelector('script[src="/assets/js/docs.js"]'));
   assert.equal(setup.querySelectorAll("h1").length, 1);
   for (const f of ["support/index.html", "feedback/index.html", "404.html"]) assert.equal(parse(read(f)).querySelector(".docs-nav"), null, f);
   rmSync(out, { recursive: true });
