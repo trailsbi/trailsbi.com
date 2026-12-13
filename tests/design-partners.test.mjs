@@ -60,5 +60,8 @@ test("the privacy policy says what is kept of a design partner, and no longer th
   assert.match(t, /delete them when you ask/);
   assert.doesNotMatch(t, /because we hold none|collects nothing about you/);
   assert.doesNotMatch(page("/trust/").querySelector("main").text, /collects nothing about you/);
+  assert.match(t, /If you book a call with us, you book it on Cal\.com/);
+  assert.ok(page("/privacy/").querySelector('main a[href="https://cal.com/privacy"]'), "no link to Cal.com's privacy policy");
+  assert.match(t, /we delete the booking from Cal\.com too/);
 
 });

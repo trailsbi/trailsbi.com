@@ -8,7 +8,7 @@ breadcrumbs: [{ name: Privacy, url: /privacy/ }]
 ---
 <h1>Privacy policy</h1>
 <p class="lede">The TrailsBI tool, visual and website collect nothing about you or your reports. The tool and the visual run on your computer and inside Power BI, and send nothing to us or anyone else.</p>
-<p class="meta-line">Effective 1 December 2026. Questions: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+<p class="meta-line">Effective 13 December 2026. Questions: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
 
 <p>This policy covers the <strong>trailsbi</strong> command line tool, the <strong>TrailsBI visual</strong> for Power BI and this website, <strong>trailsbi.com</strong>.</p>
 
@@ -44,9 +44,10 @@ breadcrumbs: [{ name: Privacy, url: /privacy/ }]
 <h2>When you contact us</h2>
 <p>If you email us or open a GitHub issue, we use what you send only to answer you. GitHub issues are public, so never include a client's names, files or screenshots.</p>
 <p>If you write to us as a <a href="/design-partners/">design partner</a>, at <a href="mailto:{{ site.partnerEmail }}">{{ site.partnerEmail }}</a>, we keep your email and our notes from it and from our conversations: your name, company, role and what you told us. We use them only to work with design partners, share them with nobody, and delete them when you ask.</p>
+<p>If you book a call with us, you book it on <a href="https://cal.com">Cal.com</a>. It keeps what you enter when you book (your name, email and answers to its questions) and the time of the call, to schedule it and send reminders, and adds a video link from the service you pick. <a href="https://cal.com/privacy">Cal.com's privacy policy</a> applies to the booking, and the video service's policy to the call. We use what you enter only to prepare the call and keep it with our design partner notes, as above. When you ask us to delete your data, we delete the booking from Cal.com too.</p>
 
 <h2>What we never do</h2>
-<p>We do not sell or share personal data. The only personal data we hold is what people write to us. There are no accounts to sign in to.</p>
+<p>We do not sell or share personal data. The only personal data we hold is what people write to us or enter when they book a call. There are no accounts to sign in to.</p>
 
 <h2>Changes</h2>
-<p>If this policy changes, this page shows the new effective date. Material changes are also noted in the release notes on GitHub. The 16 November 2026 update added the saved pip or uv choice on this website; the 17 November 2026 update added the demo video; the 1 December 2026 update adds saved runs, <code>diff</code> and <code>scan</code>, says that passwords typed into a project are shown, and adds what we keep when you write to us as a design partner.</p>
+<p>If this policy changes, this page shows the new effective date. Material changes are also noted in the release notes on GitHub. The 16 November 2026 update added the saved pip or uv choice on this website; the 17 November 2026 update added the demo video; the 1 December 2026 update adds saved runs, <code>diff</code> and <code>scan</code>, says that passwords typed into a project are shown, and adds what we keep when you write to us as a design partner; the 13 December 2026 update adds booking a call through Cal.com.</p>
