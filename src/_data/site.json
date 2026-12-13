@@ -9,6 +9,7 @@
   "marketplace": "https://marketplace.microsoft.com/en-us/product/trailsbi.trailsbi",
   "email": "contact@trailsbi.com",
   "partnerEmail": "partner@trailsbi.com",
+  "partnerBooking": "https://cal.com/trailsbi/design-partner",
   "demo": "https://www.youtube.com/watch?v=HQTlUTrLqag",
   "discussions": "",
   "license": "Apache-2.0",

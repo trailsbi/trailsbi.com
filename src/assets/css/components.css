@@ -37,8 +37,11 @@
 .routes a { display: block; margin-top: 4px; }
 .routes p a { display: inline; margin: 0; } /* a link inside a sentence stays in the sentence */
 @media (max-width: 860px) { .routes { grid-template-columns: 1fr; } }
-/* Design partners: the email button and the address to copy. */
+/* Design partners: the booking and email buttons and the address to copy (also home's ask). */
 .write { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+
+/* The docs' last line: the design partner ask, quiet. */
+.docs-ask { margin: 48px 0 0; color: var(--muted); font-size: var(--fs-small); }
 
 /* Plain note box */
 .note { margin: 24px 0; padding: 20px 22px; background: var(--paper-2); }

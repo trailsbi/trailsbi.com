@@ -4,12 +4,13 @@ import { page, pages } from "./helpers.mjs";
 
 const MAIL = "partner@trailsbi.com";
 const main = () => page("/design-partners/").querySelector("main");
+const mailBtn = () => main().querySelector('a.btn[href^="mailto:"]');
 
 test("the design partners page opens an email with its subject and optional questions", () => {
-  const url = new URL(main().querySelector("a.btn").getAttribute("href").replace(/&amp;/g, "&"));
+  const url = new URL(mailBtn().getAttribute("href").replace(/&amp;/g, "&"));
   assert.equal(url.protocol, "mailto:");
   assert.equal(url.pathname, MAIL);
-  const href = main().querySelector("a.btn").getAttribute("href");
+  const href = mailBtn().getAttribute("href");
   assert.ok(!href.includes("+") && href.length < 1500, "a mail app would show plus signs, or cut it");
   assert.equal(url.searchParams.get("subject"), "TrailsBI - Design Partner Opportunity");
   assert.deepEqual(url.searchParams.get("body").split("\r\n").filter(Boolean), [
@@ -64,4 +65,32 @@ test("the privacy policy says what is kept of a design partner, and no longer th
   assert.ok(page("/privacy/").querySelector('main a[href="https://cal.com/privacy"]'), "no link to Cal.com's privacy policy");
   assert.match(t, /we delete the booking from Cal\.com too/);
 
+});
+
+// The ask in more places (the user, 13 Dec 2026): booking first, and the ask on home, articles, docs and samples.
+const BOOK = "https://cal.com/trailsbi/design-partner";
+
+test("the design partners page books a call first, then offers email", () => {
+  const btns = main().querySelectorAll(".write a.btn");
+  assert.equal(btns[0].getAttribute("href"), BOOK);
+  assert.equal(btns[0].text, "Book 30 minutes");
+  assert.ok(btns[1].getAttribute("href").startsWith("mailto:"));
+});
+
+test("home ends with the ask: a call to book and the design partners page", () => {
+  const sec = page("/").querySelector("main").querySelectorAll("section").at(-1);
+  assert.equal(sec.querySelector("h2").text, "Help shape what TrailsBI does next");
+  assert.ok(sec.querySelector(`a.btn[href="${BOOK}"]`));
+  assert.ok(sec.querySelector('a[href="/design-partners/"]'));
+});
+
+test("every article, doc and the samples page link to the design partners page, without a number", () => {
+  const want = pages().filter((u) => /^\/(blog|docs|problems)\/./.test(u) || u === "/samples/");
+  const missing = want.filter((u) => {
+    const doc = page(u);
+    const isPage = doc.querySelector(".article-side, .docs-main") || u === "/samples/";
+    return isPage && !doc.querySelector('main a[href="/design-partners/"]');
+  });
+  assert.deepEqual(missing, []);
+  for (const u of want) assert.doesNotMatch(page(u).querySelector("main")?.text ?? "", /\b(five|5) (teams|design partners|partners)\b/i, u);
 });

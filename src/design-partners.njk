@@ -31,7 +31,8 @@ mail:
 <p class="lede">We at TrailsBI are on a mission to 10x your productivity by rethinking how teams work with Power BI today. We are on the lookout for design partners to shape what comes next.</p>
 
 <div class="write">
-  <a class="btn" href="mailto:{{ site.partnerEmail }}?subject={{ mail.subject | urlencode }}&amp;body={{ mail.body | replace("\n", "\r\n") | urlencode }}">Email us</a>
+  <a class="btn" href="{{ site.partnerBooking }}">Book 30 minutes</a>
+  <a class="btn quiet" href="mailto:{{ site.partnerEmail }}?subject={{ mail.subject | urlencode }}&amp;body={{ mail.body | replace("\n", "\r\n") | urlencode }}">Email us</a>
   {{ cmd("partner-email", site.partnerEmail) }}
 </div>
 

@@ -137,9 +137,9 @@ test("the Copilot card appears on the Problems page only in drafts builds, after
 
 // Home order (the user, 3 Dec 2026): the tools, the questions, the security band, then setup last
 // before the footer. The embed section moved to /lineage/ until it works for every tool.
-test("home: the tools, the questions, the security band, then the setup steps last; the embed section is on /lineage/", () => {
+test("home: the tools, the questions, the security band, the setup steps, then the design partner ask; the embed section is on /lineage/", () => {
   assert.deepEqual(home().querySelectorAll("main > section").map((s) => s.getAttribute("aria-labelledby") ?? s.getAttribute("class")),
-    ["hero", "tools-h", "qs-h", "band-h", "steps-h"]);
+    ["hero", "tools-h", "qs-h", "band-h", "steps-h", "dp-h"]);
   assert.equal(home().querySelectorAll(".steps > li").length, 3);
   assert.ok(home().querySelector(".band a[href='/trust/']"));
   assert.equal(home().querySelector("#visual"), null, "the embed section is still on home");
