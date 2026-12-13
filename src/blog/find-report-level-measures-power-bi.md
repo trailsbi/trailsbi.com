@@ -22,7 +22,7 @@ sources:
 related:
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
   - { title: "Document a Power BI model", url: "/document-power-bi-model/" }
-  - { title: "The Health view", url: "/features/health/" }
+  - { title: "The Health view", url: "/lineage/health/" }
 ---
 A thin report is a report connected live to a shared semantic model. You can't change the model from it, but you can add report measures: Microsoft lists them among the few things a live-connected report can create.<sup><a href="#r1">1</a></sup> It's a quick way to try an idea. Months later, nobody remembers which reports have their own measures.
 
