@@ -22,7 +22,7 @@ sources:
 related:
   - { title: "What breaks if I rename or delete a field?", url: "/power-bi-impact-analysis-rename-delete/" }
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
-  - { title: "The Health view", url: "/features/health/" }
+  - { title: "The Health view", url: "/lineage/health/" }
 ---
 You open a report and a visual that worked yesterday shows "Something's wrong with one or more fields". Select **See details** and Power BI lists the fields that need to be fixed, for that one visual.<sup><a href="#r1">1</a></sup> If the model has many reports, you only find the rest when someone opens them.
 
