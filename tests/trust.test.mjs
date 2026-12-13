@@ -125,7 +125,7 @@ test("wherever the site says that the page or the TrailsBI table holds names and
     for (const m of text(u).matchAll(/holds[^.]*names, DAX[^.]*\./g)) found.push([u, m[0]]);
   }
   assert.deepEqual([...new Set(found.map(([u]) => u))].sort(),
-    [...(exists("/docs/embed/") ? ["/docs/embed/"] : []), "/document-power-bi-model/", "/features/power-bi-visual/", "/inherited-power-bi-model/"]); // /lineage/'s embed section is hidden (the user, 8 Dec 2026)
+    [...(exists("/docs/embed/") ? ["/docs/embed/"] : []), "/document-power-bi-model/", "/inherited-power-bi-model/", "/lineage/power-bi-visual/"]); // /lineage/'s embed section is hidden (the user, 8 Dec 2026)
   for (const [u, s] of found) assert.match(s, /typed into the project, such as a password/, u);
 });
 
@@ -136,5 +136,5 @@ test("the inherited model page says that a run is saved, and not that the page i
 });
 
 test("the visual's page names scan before you embed", () => {
-  assert.match(text("/features/power-bi-visual/"), /trailsbi scan/);
+  assert.match(text("/lineage/power-bi-visual/"), /trailsbi scan/);
 });

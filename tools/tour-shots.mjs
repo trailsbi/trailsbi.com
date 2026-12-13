@@ -1,4 +1,4 @@
-// Screenshots for the features tour (on /lineage/), in the dark theme the site uses, from the live
+// Screenshots for the views tour (on /lineage/), in the dark theme the site uses, from the live
 // Competitive Marketing Analysis sample. Needs the site built and served:
 //   node tools/serve.mjs 8080   then   node tools/tour-shots.mjs
 // Writes src/img/tour/<view>-<theme>.jpg at 1600x900 (the report drawn at 1920x1080).

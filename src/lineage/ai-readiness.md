@@ -1,13 +1,13 @@
 ---
-layout: layouts/feature.njk
-permalink: /features/ai-readiness/
+layout: layouts/lineage-view.njk
+permalink: /lineage/ai-readiness/
 title: "AI Readiness view: how well Copilot will understand your model"
 heading: "AI Readiness"
 description: "The TrailsBI AI Readiness view checks a Power BI semantic model against the structural foundations Microsoft recommends for Copilot, with a score."
 lede: "A structural readiness score for Copilot, from the foundations Microsoft recommends to naming and AI instructions, with the items each finding is about."
 updated: 2026-11-16
 extraCss: [pages.css]
-tags: feature
+tags: lineageView
 order: 6
 breadcrumbs:
   - { name: Docs, url: /docs/ }
@@ -25,12 +25,12 @@ answers:
   - { title: "Is my semantic model ready for Copilot?", url: "/power-bi-copilot-readiness-check/", draft: true }
   - { title: "What breaks if I rename or delete this field?", url: "/power-bi-impact-analysis-rename-delete/" }
 related:
-  - { title: "The Lineage view", url: "/features/lineage/" }
-  - { title: "The Workspace view", url: "/features/workspace/" }
-  - { title: "The Model view", url: "/features/model/" }
-  - { title: "The Reports view", url: "/features/reports/" }
-  - { title: "The Health view", url: "/features/health/" }
-  - { title: "The TrailsBI visual in Power BI", url: "/features/power-bi-visual/" }
+  - { title: "The Lineage view", url: "/lineage/graph/" }
+  - { title: "The Workspace view", url: "/lineage/workspace/" }
+  - { title: "The Model view", url: "/lineage/model/" }
+  - { title: "The Reports view", url: "/lineage/reports/" }
+  - { title: "The Health view", url: "/lineage/health/" }
+  - { title: "The TrailsBI visual in Power BI", url: "/lineage/power-bi-visual/" }
 ---
 ## What it shows
 

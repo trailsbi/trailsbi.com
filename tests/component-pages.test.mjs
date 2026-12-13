@@ -80,7 +80,8 @@ test("each page has its own share image, 1200 x 630", () => {
 test("Lineage links its views' pages from the tour", () => {
   const links = hrefs(page("/lineage/"));
   for (const f of ["lineage", "model", "reports", "health", "ai-readiness"]) {
-    assert.ok(links.includes(`/features/${f}/`), `no link to /features/${f}/`);
+    const url = `/lineage/${f === "lineage" ? "graph" : f}/`;
+    assert.ok(links.includes(url), `no link to ${url}`);
   }
 });
 
@@ -178,13 +179,6 @@ test("each tool's page ends with Also Check: a card for each of the other two to
   }
 });
 
-test("the features hub is what's in TrailsBI Lineage, and links back to it", () => {
-  const doc = page("/features/");
-  assert.equal(doc.querySelector("h1").text.trim(), "What's in TrailsBI Lineage");
-  assert.match(doc.querySelector("title").text, /^What's in TrailsBI Lineage/);
-  assert.ok(hrefs(doc).includes("/lineage/"), "no link to /lineage/");
-});
-
 test("each live problem page links to the component that answers it", () => {
   const owners = {};
   for (const c of components()) for (const p of c.problems) (owners[p] ??= []).push(`/${c.slug}/`);
@@ -195,10 +189,14 @@ test("each live problem page links to the component that answers it", () => {
   }
 });
 
-test("nothing moved: every address in the sitemap of 2 December 2026 is still there", () => {
+// Features was retired with no redirects (the user, 10 Dec 2026): its pages are now under /lineage/.
+test("nothing else moved: every address in the sitemap of 2 December 2026 is still there, but Features", () => {
   const before = readFileSync(new URL("./fixtures/sitemap-2026-12-02.txt", import.meta.url), "utf8").split(/\r?\n/).filter(Boolean);
   assert.equal(before.length, 48);
-  for (const url of before) assert.ok(exists(url), `${url} is gone`);
+  for (const url of before) {
+    if (url.startsWith("/features/")) assert.ok(!exists(url), `${url} is still built`);
+    else assert.ok(exists(url), `${url} is gone`);
+  }
 });
 
 test("the sitemap and llms.txt list the component pages", () => {

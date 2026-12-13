@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { page, pages } from "./helpers.mjs";
 
-const LIVE = ["/", "/scan/", "/lineage/", "/diff/", "/blog/", "/samples/", "/feedback/", "/design-partners/", "/support/", "/changelog/"]; // Articles, Samples and a sample's Lineage views, Feedback, Design partners, Support and Changelog: hover dots (the user, 9 Dec 2026)
+const LIVE = ["/", "/scan/", "/lineage/", "/diff/", "/blog/", "/samples/", "/feedback/", "/design-partners/", "/support/", "/changelog/", "/problems/"]; // Problems (the user, 10 Dec 2026), Articles, Samples and a sample's Lineage views, Feedback, Design partners, Support and Changelog: hover dots (the user, 9 Dec 2026)
 
 test("live.js and init.js load only on the live pages", () => {
   for (const u of pages()) {

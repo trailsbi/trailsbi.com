@@ -7,7 +7,7 @@ question: How do I get column-level lineage in Power BI?
 description: Trace any Power BI column or measure from its data source through tables and measures to every visual and page, offline, with no admin rights or Purview setup.
 lede: How to trace a column or measure from its data source, through the tables and measures that use it, to every visual and page, without admin rights, a catalog or the Power BI service.
 updated: 2026-11-16
-appliesTo: Applies to TrailsBI 1.6 and Power BI projects (PBIP)
+appliesTo: Applies to TrailsBI 1.9 and Power BI projects (PBIP)
 jsonld: article
 extraCss: [pages.css]
 tags: problem
@@ -41,8 +41,8 @@ sources:
   - { text: "Microsoft Learn: Semantic model impact analysis", url: "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-dataset-impact-analysis" }
 related:
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
-  - { title: "The Lineage view", url: "/features/lineage/" }
-  - { title: "The Workspace view", url: "/features/workspace/" }
+  - { title: "The Lineage view", url: "/lineage/graph/" }
+  - { title: "The Workspace view", url: "/lineage/workspace/" }
   - { title: "Power BI lineage view vs field-level lineage", url: "/compare/power-bi-lineage-view/" }
 ---
 {% from "macros/components.njk" import cmd with context %}
@@ -62,7 +62,7 @@ TrailsBI reads the Power Query, DAX and report files in a Power BI project and b
 
 1. Save the model and its reports as Power BI projects, or use the Git folders your workspaces sync to.
 2. Run TrailsBI on the folder:
-   {{ cmd("cmd-lineage", 'trailsbi "D:\\Git\\Sales workspace"') | safe }}
+   {{ cmd("cmd-lineage", 'trailsbi lineage "D:\\Git\\Sales workspace"') | safe }}
 3. In the Lineage view, select any column or measure. What it depends on is shown before it, everything built on it after it. Switch to Graph to see the whole model as one network.
 
 Point at a DAX or Power Query function in any code block to see what it does, with a link to Microsoft Learn.

@@ -7,7 +7,7 @@ question: Inherited a Power BI model?
 description: Understand an inherited Power BI model before you change it. See every table, measure, relationship and report that depends on it in one offline page.
 lede: How to understand a semantic model and its reports that someone else built, before the first change request arrives, without breaking anything along the way.
 updated: 2026-11-16
-appliesTo: Applies to TrailsBI 1.6 and Power BI projects (PBIP)
+appliesTo: Applies to TrailsBI 1.9 and Power BI projects (PBIP)
 jsonld: article
 extraCss: [pages.css]
 tags: problem
@@ -38,8 +38,8 @@ sources:
 related:
   - { title: "Document a Power BI model", url: "/document-power-bi-model/" }
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
-  - { title: "The Model view", url: "/features/model/" }
-  - { title: "The Health view", url: "/features/health/" }
+  - { title: "The Model view", url: "/lineage/model/" }
+  - { title: "The Health view", url: "/lineage/health/" }
 ---
 {% from "macros/components.njk" import cmd with context %}
 ## Where to start
@@ -60,6 +60,6 @@ Run TrailsBI on the model and its reports and you get one page with five views o
 - **Health:** Microsoft's Best Practice Analyzer rules plus checks such as fields nothing in your reports uses and visuals with missing fields.
 - **AI Readiness:** the structural checks Microsoft recommends before rolling out Copilot.
 
-{{ cmd("cmd-inherited", 'trailsbi "D:\\Reports\\Sales" --open') | safe }}
+{{ cmd("cmd-inherited", 'trailsbi lineage "D:\\Reports\\Sales" --open') | safe }}
 
 Start with the Health view to see what needs attention, then use Lineage before each change to see what it touches.

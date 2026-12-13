@@ -1,4 +1,4 @@
-/* Page-level layouts: home, articles, features, comparisons. */
+/* Page-level layouts: home, articles, comparisons. */
 
 /* Home */
 .hero { padding-block: 64px 48px; }
@@ -172,17 +172,10 @@
    line-coloured background), running edge to edge. Cells pad their content by the gutter, so text lines
    up with the page, and tint on hover. Laptops draw the same grids with borders, in their own block. */
 @media (max-width: 1023px) {
-  :is(.steps:not(.setup), .qs.cards, .fgrid, .routes) { gap: 1px; margin-inline: calc(-1 * var(--gutter)); border-block: 1px solid var(--line); background: var(--line); }
-  :is(.steps:not(.setup), .qs.cards, .fgrid, .routes) > * { min-width: 0; border: 0; border-radius: 0; background: var(--paper); transition: background-color .15s ease; }
-  :is(.steps:not(.setup), .qs.cards, .fgrid, .routes) > li:hover { background: var(--paper-2); }
+  :is(.steps:not(.setup), .routes) { gap: 1px; margin-inline: calc(-1 * var(--gutter)); border-block: 1px solid var(--line); background: var(--line); }
+  :is(.steps:not(.setup), .routes) > * { min-width: 0; border: 0; border-radius: 0; background: var(--paper); transition: background-color .15s ease; }
+  :is(.steps:not(.setup), .routes) > li:hover { background: var(--paper-2); }
   main .steps:not(.setup) > li { min-height: 0; padding: 24px var(--gutter); }
-  .qs.cards .la { padding: 20px var(--gutter) 0; }
-  .qs.cards .la, .qs.cards > li:hover .la { background: transparent; }
-  .qs.cards .txt { padding: 16px var(--gutter) 24px; }
-  .fcard { border: 0; }
-  .fcard .shot { padding: 20px var(--gutter) 0; border: 0; background: transparent; }
-  .fcard .shot img { border: 1px solid var(--line); }
-  .fcard-txt { padding: 16px var(--gutter) 22px; }
   .routes li { padding: 22px var(--gutter); }
 }
 
@@ -198,7 +191,7 @@
 /* Grid items may shrink below their content (long commands scroll inside their box). */
 .hero > .wrap > *, .qs > li > *, .visual > *, .steps > li, .facts > div { min-width: 0; }
 
-/* Article pages (problems, features, comparisons, posts) */
+/* Article pages (problems, Lineage\'s views, comparisons, posts) */
 .article { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 64px; padding-top: 28px; }
 .article-main { min-width: 0; }
 .crumbs { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
@@ -299,8 +292,7 @@
 .vsteps > li { min-width: 0; }
 
 /* Question cards (src/_data/questions.json): the question, a line drawing of the lineage it answers
-   (lib/lineage-art.js), the answer and a community quote. The Problems page shows them as small cards
-   without the quote (.qs.cards). */
+   (lib/lineage-art.js), the answer and a community quote. */
 .qs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .qs > li { border: 1px solid var(--line); background: var(--paper-2); padding: 26px 28px; }
 .qs h2, .qs h3 { margin: 0 0 10px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.18; }
@@ -312,24 +304,6 @@
 .qs .quote { margin: 0; padding-left: 16px; border-left-width: 2px; }
 .qs .quote p { font-size: 16px; line-height: 1.5; }
 .qs .quote cite { font-size: 13px; }
-/* Features page: a grid of cards, each a screenshot above the view's name and description. Two columns
-   from 720px, the last card across both when the count is odd. The name's link covers the card. */
-.fgrid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.prose .fgrid > li { max-width: none; }
-.fcard { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); background: var(--paper-2); transition: background-color .15s ease; }
-.fcard .shot { border-bottom: 1px solid var(--line); background: var(--paper); }
-.fcard .shot img { display: block; width: 100%; height: auto; }
-.fcard-txt { padding: 18px 22px 22px; }
-.prose .fcard h2 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; }
-.fcard h2 a { color: var(--ink); text-decoration: none; }
-.fcard h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.fcard h2 a:focus-visible { outline: none; }
-.fcard:focus-within { outline: 2px solid var(--teal); outline-offset: -2px; }
-.prose .fcard p { margin: 0; max-width: none; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
-@media (min-width: 720px) {
-  .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fgrid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-}
 
 /* Home: the live problems' community quotes as a stack of cards (live.js stacks and turns them; the
    stacked look is in live.css). Without it, a list of cards. Each card is one link to its problem page;
@@ -346,20 +320,6 @@
 .qcard mark.hl { background: none; color: inherit; }
 .qcard mark.hl .w { background: color-mix(in srgb, var(--teal) 30%, var(--paper-2)); padding: 0 .3em 0 0; margin-right: -.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .qcard mark.hl .w:last-child { padding-right: 0; margin-right: 0; }
-/* Problems page: a grid of cards, each the drawing across the top, a divider, then the question and
-   its answer. Three across
-   on laptops, two on tablets, one on phones. */
-.qs.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: none; margin-top: 32px; }
-.qs.cards > li { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 0; }
-/* The question's link covers the whole card, so the drawing opens the page too. */
-.qs.cards h2 a::before { content: ""; position: absolute; inset: 0; z-index: 1; }
-.qs.cards h2 a:focus-visible { outline: none; }
-.qs.cards > li:focus-within { outline: 2px solid var(--teal); outline-offset: -2px; }
-.qs.cards .la { order: -1; aspect-ratio: 3 / 2; padding: 22px; border: 0; border-radius: 0; }
-.qs.cards .txt { padding: 22px 28px 28px; }
-.qs.cards h2, .prose .qs.cards h2 { font-size: 23px; line-height: 1.22; }
-@media (max-width: 1000px) { .qs.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .qs.cards { grid-template-columns: minmax(0, 1fr); } }
 .prose .qs > li, .prose .qs p { max-width: none; }
 .prose .qs h2 { margin: 0 0 10px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.18; }
 .prose .lede.wide { max-width: none; }
@@ -536,23 +496,6 @@
   .changelog { margin-inline: calc(-1 * var(--gutter)); }
   .changelog section { padding-inline: var(--gutter); }
 
-  /* Features: two columns of cells. Screenshots sit inside their cell, lined up with the text below;
-     every cell pads both sides by the gutter, so the outer ones line up with the page heading. */
-  .fgrid { gap: 0; margin-inline: calc(-1 * var(--gutter)); border-top: 1px solid var(--line); }
-  .fcard { border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; }
-  .fcard:hover { background: var(--paper-2); }
-  .fgrid > li:nth-child(odd) { border-left: 1px solid var(--line); } /* over the hover tint, where the frame line runs */
-  .fcard .shot { padding: 24px var(--gutter) 0; border-bottom: 0; background: transparent; }
-  .fcard .shot img { border: 1px solid var(--line); }
-  .fcard-txt { padding: 18px var(--gutter) 28px; }
-
-  /* Problems: three columns of cells. */
-  .qs.cards { gap: 0; margin-inline: calc(-1 * var(--gutter)); border-top: 1px solid var(--line); }
-  .qs.cards > li { position: relative; overflow: visible; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; transition: background-color .15s ease; }
-  .qs.cards > li:nth-child(3n + 1) { border-left: 1px solid var(--line); } /* over the drawing's background, where the frame line runs */
-  .qs.cards > li:hover, .qs.cards > li:hover .la { background: var(--paper-2); }
-  .qs.cards > li:hover .la .la-mask { fill: var(--paper-2); }
-  .qs.cards .txt { padding-inline: var(--gutter); }
 
 
 
@@ -627,6 +570,8 @@
 .post-shot { display: flex; align-items: center; padding: 32px; border-left: 1px solid var(--line); background: var(--paper); }
 .sample-feature .kicker { margin: 0; color: var(--muted); font-size: 14px; }
 .prose .sample-feature .post-text h2 { margin-top: 8px; }
+.problem-feature h2 a { color: var(--ink); text-decoration: none; } /* the question, like a sample's title; the link is for keyboards and readers */
+.problem-feature h2 a:hover { text-decoration: underline; }
 .sample-links { justify-content: flex-start; gap: 8px 28px; flex-wrap: wrap; }
 .sample-links .read { font-size: 16px; text-decoration: none; }
 .sample-links .read:hover { text-decoration: underline; }

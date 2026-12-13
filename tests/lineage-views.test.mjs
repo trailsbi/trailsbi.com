@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { page, exists, draftsSite } from "./helpers.mjs";
+import { page, pages, exists, draftsSite } from "./helpers.mjs";
 
 const site = JSON.parse(readFileSync(new URL("../src/_data/site.json", import.meta.url), "utf8"));
-const LIVE = ["/features/lineage/", "/features/workspace/", "/features/model/", "/features/reports/", "/features/health/", "/features/ai-readiness/", "/features/power-bi-visual/"];
+const LIVE = ["/lineage/graph/", "/lineage/workspace/", "/lineage/model/", "/lineage/reports/", "/lineage/health/", "/lineage/ai-readiness/", "/lineage/power-bi-visual/"];
 const PROBLEMS = ["/power-bi-where-used/", "/find-unused-columns-measures-power-bi/", "/power-bi-impact-analysis-rename-delete/",
   "/power-bi-column-level-lineage/", "/inherited-power-bi-model/", "/document-power-bi-model/"];
 
@@ -25,9 +25,9 @@ for (const url of LIVE) {
 }
 
 // The views' pages are in the docs, in its Lineage section (the user, 8 Dec 2026): the docs' menu beside
-// them, the page marked in it, and "Docs / Lineage" above the title. Their addresses stay.
-const VIEWS = { "/features/lineage/": "Lineage view", "/features/workspace/": "Workspace view", "/features/model/": "Model view",
-  "/features/reports/": "Reports view", "/features/health/": "Health view", "/features/ai-readiness/": "AI Readiness view" };
+// them, the page marked in it, and "Docs / Lineage" above the title. They live at /lineage/<view>/ (the user, 10 Dec 2026).
+const VIEWS = { "/lineage/graph/": "Lineage view", "/lineage/workspace/": "Workspace view", "/lineage/model/": "Model view",
+  "/lineage/reports/": "Reports view", "/lineage/health/": "Health view", "/lineage/ai-readiness/": "AI Readiness view" };
 for (const [url, title] of Object.entries(VIEWS)) {
   test(`${url} is in the docs' Lineage section, with the docs' menu beside it`, () => {
     const p = page(url), nav = p.querySelector(".docs-nav");
@@ -43,35 +43,29 @@ for (const [url, title] of Object.entries(VIEWS)) {
   });
 }
 
+// Features was retired with no redirects (the user, 10 Dec 2026): nothing of it is left.
+test("there is no /features/ page, and no page links to one", () => {
+  assert.ok(!exists("/features/"), "/features/ is still built");
+  for (const url of pages()) {
+    const bad = page(url).querySelectorAll("a").map((a) => a.getAttribute("href") ?? "").filter((h) => h.includes("/features/"));
+    assert.deepEqual(bad, [], `${url} links to Features`);
+  }
+});
+
+test("the visual's page is under Lineage, with Lineage in its crumbs", () => {
+  const crumbs = page("/lineage/power-bi-visual/").querySelector(".article-main .crumbs");
+  assert.equal(crumbs.querySelector("a").getAttribute("href"), "/lineage/");
+  assert.match(crumbs.text.replace(/\s+/g, " ").trim(), /^Lineage \/ The TrailsBI visual$/);
+});
+
 test("workspace page explains --split", () => {
-  assert.ok(page("/features/workspace/").text.includes("--split"));
+  assert.ok(page("/lineage/workspace/").text.includes("--split"));
 });
 
 test("visual page links to the Marketplace listing and the visual's releases", () => {
-  const hrefs = page("/features/power-bi-visual/").querySelectorAll("a").map((a) => a.getAttribute("href"));
+  const hrefs = page("/lineage/power-bi-visual/").querySelectorAll("a").map((a) => a.getAttribute("href"));
   assert.ok(hrefs.includes(site.marketplace));
   assert.ok(hrefs.includes(site.visualRepo + "/releases/latest"));
-});
-
-test("features hub is a grid of cards: a real screenshot, then the view's name and description", () => {
-  const cards = page("/features/").querySelectorAll("main .fgrid > li.fcard");
-  assert.deepEqual(cards.map((c) => c.querySelector("h2 a").getAttribute("href")), ["/features/workspace/", "/features/lineage/", ...LIVE.slice(2)], "Workspace first, then Lineage");
-  const shapes = cards.map((c) => {
-    assert.ok(c.querySelector(".fcard-txt p").text.trim().length > 40, "no description");
-    assert.equal(c.querySelector("svg.la"), null, "line drawing instead of a screenshot");
-    const img = c.querySelector(".shot img");
-    assert.ok(img, `${c.querySelector("h2").text.trim()}: no screenshot`);
-    for (const a of ["alt", "width", "height"]) assert.ok(img.getAttribute(a), `screenshot ${a}`);
-    return img.getAttribute("src");
-  });
-  assert.equal(new Set(shapes).size, shapes.length, "two features share a screenshot");
-  assert.equal(shapes[1], "/samples/img/cma-lineage.jpg", "the Lineage card does not show the compact one-screen view");
-});
-
-test("features hub links every live feature page, AI Readiness included", () => {
-  const hrefs = page("/features/").querySelectorAll("main a").map((a) => a.getAttribute("href"));
-  for (const u of LIVE) assert.ok(hrefs.includes(u), `hub misses ${u}`);
-  assert.ok(page("/features/ai-readiness/").querySelector("h1"), "AI Readiness page is not live");
 });
 
 // The docs home's Lineage section shows the six views as cards, each with its own drawing (the user, 9 Dec
@@ -79,5 +73,5 @@ test("features hub links every live feature page, AI Readiness included", () => 
 test("docs home: the Lineage section is the six views' cards, each with its own drawing", () => {
   const sec = page("/docs/").querySelectorAll(".docs-main section").find((s) => s.querySelector("h2")?.text.trim() === "Lineage");
   const cards = sec.querySelectorAll(".docs-cards > li").map((c) => [c.querySelector("h3 a").getAttribute("href"), c.querySelector("svg")?.getAttribute("class")]);
-  assert.deepEqual(cards, ["lineage", "workspace", "model", "reports", "health", "ai-readiness"].map((v) => [`/features/${v}/`, `da da-view-${v}`]));
+  assert.deepEqual(cards, ["lineage", "workspace", "model", "reports", "health", "ai-readiness"].map((v) => [`/lineage/${v === "lineage" ? "graph" : v}/`, `da da-view-${v}`]));
 });

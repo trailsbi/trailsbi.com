@@ -1,4 +1,4 @@
-// /lineage/: the demo and the features tour, which moved here from home (live-site plan, Task 5). The
+// /lineage/: the demo and the views tour, which moved here from home (live-site plan, Task 5). The
 // demo's caption strip runs between the page's frame lines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -25,7 +25,7 @@ test("/lineage/ demo: nothing loads from YouTube until play, then the player rep
 });
 
 {
-  test("features tour has the same background as the demo section", async () => {
+  test("views tour has the same background as the demo section", async () => {
     const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
     const r = await page.evaluate(() => ["section.tour", "section.demo"].map((q) => getComputedStyle(document.querySelector(q)).backgroundColor));
     assert.equal(r[0], r[1]);
@@ -55,7 +55,7 @@ const toTour = (page) => page.evaluate(async () => {
 const fast = (page) => page.evaluate(() => document.querySelector("section.tour").style.setProperty("--tour-time", "500ms"));
 
 for (const [w, h] of [[1024, 640], [1280, 720], [1440, 900]]) {
-  test(`features tour at ${w}x${h}: the names in a row on top, the text under them, then the screenshot right under them, filling the screen`, async () => {
+  test(`views tour at ${w}x${h}: the names in a row on top, the text under them, then the screenshot right under them, filling the screen`, async () => {
     const { page, context } = await open("/lineage/", { viewport: { width: w, height: h } });
     await toTour(page);
     const r = await page.evaluate(() => {
@@ -96,7 +96,7 @@ for (const [w, h] of [[1024, 640], [1280, 720], [1440, 900]]) {
   });
 }
 
-test("features tour plays by itself, one view after another, and starts again after the last", async () => {
+test("views tour plays by itself, one view after another, and starts again after the last", async () => {
   const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
   await fast(page);
   await toTour(page);
@@ -110,7 +110,7 @@ test("features tour plays by itself, one view after another, and starts again af
   await context.close();
 });
 
-test("features tour keeps playing with the mouse over it", async () => {
+test("views tour keeps playing with the mouse over it", async () => {
   // The user, 8 Dec 2026: no pause on hover.
   const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
   await fast(page);
@@ -122,7 +122,7 @@ test("features tour keeps playing with the mouse over it", async () => {
   await context.close();
 });
 
-test("features tour: a teal line fills along the bottom of the selected name while it plays", async () => {
+test("views tour: a teal line fills along the bottom of the selected name while it plays", async () => {
   const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
   await toTour(page);
   await page.waitForTimeout(1500);
@@ -141,7 +141,7 @@ test("features tour: a teal line fills along the bottom of the selected name whi
 });
 
 // The user, 8 Dec 2026: hovering a name shows the same teal line along its top as the selected one, no tint.
-test("features tour: hovering a name draws the teal line along its top, with no tint", async () => {
+test("views tour: hovering a name draws the teal line along its top, with no tint", async () => {
   const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
   await toTour(page);
   const sel = "section.tour .tour-list > li:nth-child(4) h3";
@@ -164,7 +164,7 @@ test("features tour: hovering a name draws the teal line along its top, with no 
 
 // The user, 9 Dec 2026: the selected name looks like an open tab: a thin teal line over its top and down
 // both sides, and no line under it, so it opens into the text.
-test("features tour: the selected name is an open tab, outlined in teal with no line under it", async () => {
+test("views tour: the selected name is an open tab, outlined in teal with no line under it", async () => {
   const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
   await toTour(page);
   for (const k of [1, 3, 5]) {
@@ -186,7 +186,7 @@ test("features tour: the selected name is an open tab, outlined in teal with no 
   await context.close();
 });
 
-test("features tour: clicking a name shows that view at once", async () => {
+test("views tour: clicking a name shows that view at once", async () => {
   const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
   await toTour(page);
   await page.click("section.tour .tour-list > li:nth-child(3) h3", { position: { x: 6, y: 6 } });
@@ -198,7 +198,7 @@ test("features tour: clicking a name shows that view at once", async () => {
   await context.close();
 });
 
-test("features tour does not play by itself for people who ask for less motion", async () => {
+test("views tour does not play by itself for people who ask for less motion", async () => {
   const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   await fast(page);
   await toTour(page);
@@ -207,7 +207,7 @@ test("features tour does not play by itself for people who ask for less motion",
   await context.close();
 });
 
-test("/lineage/ on a laptop: the features tour shows each screenshot's full width, trimmed from the bottom at most", async () => {
+test("/lineage/ on a laptop: the views tour shows each screenshot's full width, trimmed from the bottom at most", async () => {
   const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
   await toTour(page);
   const r = await page.evaluate(async () => {
@@ -227,7 +227,7 @@ test("/lineage/ on a laptop: the features tour shows each screenshot's full widt
 });
 
 for (const scheme of ["light", "dark"]) {
-  test(`features tour screenshots are the dark ones, whatever the system theme (${scheme})`, async () => {
+  test(`views tour screenshots are the dark ones, whatever the system theme (${scheme})`, async () => {
     const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 }, colorScheme: scheme });
     await toTour(page);
     const shown = await page.evaluate(() => [...document.querySelectorAll(".tour img")].filter((i) => getComputedStyle(i).display !== "none").map((i) => i.getAttribute("src")));
@@ -237,7 +237,7 @@ for (const scheme of ["light", "dark"]) {
   });
 }
 
-test("features tour on a laptop: square screenshot corners, and the names and text framed on top and at the sides, as wide as the row", async () => {
+test("views tour on a laptop: square screenshot corners, and the names and text framed on top and at the sides, as wide as the row", async () => {
   const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
   await toTour(page);
   const r = await page.evaluate(() => {
@@ -261,7 +261,7 @@ test("features tour on a laptop: square screenshot corners, and the names and te
   await context.close();
 });
 
-test("/lineage/ on a phone: the features tour is a plain list with each screenshot under its text", async () => {
+test("/lineage/ on a phone: the views tour is a plain list with each screenshot under its text", async () => {
   const { page, context } = await open("/lineage/", { viewport: { width: 390, height: 844 } });
   const r = await page.evaluate(() => {
     const t = document.querySelector("section.tour");

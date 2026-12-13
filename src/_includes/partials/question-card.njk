@@ -1,9 +1,0 @@
-{#- One question card (src/_data/questions.json): question, answer, line drawing, community quote.
-    Set `size` for the card's class, `hlevel` for the heading level and `noquote` to leave the quote
-    out (the Problems page: small cards, h2 headings under its h1, no quotes). -#}
-<li class="{{ size or 'card' }}">
-  {%- set hl = hlevel or 3 %}
-  <div class="txt"><h{{ hl }}><a href="{{ item.url }}">{{ item.q }}</a></h{{ hl }}><p>{{ item.a }}</p></div>
-  {% lineageArt item.art %}
-  {% if not noquote %}{% quote item.quote, true %}{% endif %}
-</li>

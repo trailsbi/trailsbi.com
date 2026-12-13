@@ -1,13 +1,13 @@
 ---
-layout: layouts/feature.njk
-permalink: /features/reports/
+layout: layouts/lineage-view.njk
+permalink: /lineage/reports/
 title: "Reports view: what each Power BI page and visual uses"
 heading: "Reports"
 description: "The TrailsBI Reports view draws each Power BI report page, lists the fields every visual uses by role, and flags fields the model no longer has."
 lede: "Every page drawn as a canvas preview, with the fields each visual uses, the filters at every level, and the fields the model no longer has."
 updated: 2026-11-16
 extraCss: [pages.css]
-tags: feature
+tags: lineageView
 order: 4
 breadcrumbs:
   - { name: Docs, url: /docs/ }
@@ -25,11 +25,11 @@ answers:
   - { title: "What breaks if I rename or delete this field?", url: "/power-bi-impact-analysis-rename-delete/" }
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
 related:
-  - { title: "The Lineage view", url: "/features/lineage/" }
-  - { title: "The Workspace view", url: "/features/workspace/" }
-  - { title: "The Model view", url: "/features/model/" }
-  - { title: "The Health view", url: "/features/health/" }
-  - { title: "The TrailsBI visual in Power BI", url: "/features/power-bi-visual/" }
+  - { title: "The Lineage view", url: "/lineage/graph/" }
+  - { title: "The Workspace view", url: "/lineage/workspace/" }
+  - { title: "The Model view", url: "/lineage/model/" }
+  - { title: "The Health view", url: "/lineage/health/" }
+  - { title: "The TrailsBI visual in Power BI", url: "/lineage/power-bi-visual/" }
 ---
 ## What it shows
 

@@ -6,7 +6,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.0"
+    "version": "1.9.1"
    },
    "project": "Competitive Marketing Analysis",
    "files": 85,
@@ -171,7 +171,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.0"
+    "version": "1.9.1"
    },
    "old": {
     "kind": "folder",
@@ -904,7 +904,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.0"
+    "version": "1.9.1"
    },
    "project": "Human Resources Sample",
    "files": 72,
@@ -1045,7 +1045,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.0"
+    "version": "1.9.1"
    },
    "old": {
     "kind": "folder",
@@ -1795,7 +1795,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.0"
+    "version": "1.9.1"
    },
    "project": "Regional Sales Sample",
    "files": 980,
@@ -2144,7 +2144,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.0"
+    "version": "1.9.1"
    },
    "old": {
     "kind": "folder",
@@ -3563,7 +3563,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.0"
+    "version": "1.9.1"
    },
    "project": "Retail Analysis Sample",
    "files": 52,
@@ -3624,7 +3624,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.0"
+    "version": "1.9.1"
    },
    "old": {
     "kind": "folder",
@@ -4172,7 +4172,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.0"
+    "version": "1.9.1"
    },
    "project": "Multiple Workspaces",
    "files": 1374,

@@ -1,35 +1,35 @@
 [
   {
     "name": "Lineage",
-    "url": "/features/lineage/",
+    "url": "/lineage/graph/",
     "text": "Pick any column or measure and see what it depends on, and everything built on it, from source to visuals and pages.",
     "alt": "TrailsBI Lineage view with compact cards, from the data sources to the visuals and pages, on Microsoft's Competitive Marketing Analysis sample",
     "shot": "lineage"
   },
   {
     "name": "Model",
-    "url": "/features/model/",
+    "url": "/lineage/model/",
     "text": "Every table, column, measure and relationship in one searchable list, with the DAX and Power Query one click away.",
     "alt": "TrailsBI Model view on Microsoft's Competitive Marketing Analysis sample: the details list of tables and columns above the relationship diagram",
     "shot": "model"
   },
   {
     "name": "Reports",
-    "url": "/features/reports/",
+    "url": "/lineage/reports/",
     "text": "Every page drawn as a canvas, with the fields each visual uses and the filters at every level.",
     "alt": "TrailsBI Reports view showing the Executive Overview page of Microsoft's Competitive Marketing Analysis sample",
     "shot": "reports"
   },
   {
     "name": "Health",
-    "url": "/features/health/",
+    "url": "/lineage/health/",
     "text": "Microsoft's Best Practice Analyzer rules, run straight from the project files, with lineage checks for missing and unused fields.",
     "alt": "TrailsBI Health view with errors, warnings and passed rules on Microsoft's Competitive Marketing Analysis sample",
     "shot": "health"
   },
   {
     "name": "AI Readiness",
-    "url": "/features/ai-readiness/",
+    "url": "/lineage/ai-readiness/",
     "text": "A structural readiness score for Copilot, from the foundations Microsoft recommends to naming and AI instructions.",
     "alt": "TrailsBI AI Readiness view with a readiness score on Microsoft's Competitive Marketing Analysis sample",
     "shot": "ai"

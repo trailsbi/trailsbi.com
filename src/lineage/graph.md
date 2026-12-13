@@ -1,6 +1,6 @@
 ---
-layout: layouts/feature.njk
-permalink: /features/lineage/
+layout: layouts/lineage-view.njk
+permalink: /lineage/graph/
 card: { img: /samples/img/cma-lineage.jpg, width: 1600, height: 900, alt: "TrailsBI Lineage compact view showing the whole model on one screen, from data sources to visuals and pages, on Microsoft's Competitive Marketing Analysis sample" }
 title: "Lineage view: follow any Power BI field from source to visual"
 heading: "Lineage"
@@ -8,7 +8,7 @@ description: "The TrailsBI Lineage view follows any Power BI column or measure f
 lede: "Pick any column or measure and see everything it depends on, back to the data source, and everything built on it, down to the visuals and pages."
 updated: 2026-11-16
 extraCss: [pages.css]
-tags: feature
+tags: lineageView
 order: 2
 breadcrumbs:
   - { name: Docs, url: /docs/ }
@@ -27,11 +27,11 @@ answers:
   - { title: "How do I get column-level lineage?", url: "/power-bi-column-level-lineage/" }
   - { title: "What breaks if I rename or delete this field?", url: "/power-bi-impact-analysis-rename-delete/" }
 related:
-  - { title: "The Workspace view", url: "/features/workspace/" }
-  - { title: "The Model view", url: "/features/model/" }
-  - { title: "The Reports view", url: "/features/reports/" }
-  - { title: "The Health view", url: "/features/health/" }
-  - { title: "The TrailsBI visual in Power BI", url: "/features/power-bi-visual/" }
+  - { title: "The Workspace view", url: "/lineage/workspace/" }
+  - { title: "The Model view", url: "/lineage/model/" }
+  - { title: "The Reports view", url: "/lineage/reports/" }
+  - { title: "The Health view", url: "/lineage/health/" }
+  - { title: "The TrailsBI visual in Power BI", url: "/lineage/power-bi-visual/" }
 ---
 ## What it shows
 

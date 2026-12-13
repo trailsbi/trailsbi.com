@@ -15,7 +15,7 @@ test("header links follow nav.json and include Install", () => {
   const links = header.querySelectorAll("nav a").map((a) => a.getAttribute("href"));
   assert.deepEqual(links, nav.filter((n) => !n.right && (!n.docs || DOCS)).map((n) => n.href));
   assert.deepEqual(links, ["/scan/", "/lineage/", "/diff/"], "the three components, and no Samples (they are Lineage samples, linked from the footer and /lineage/)");
-  for (const gone of ["/problems/", "/features/"]) assert.ok(!header.querySelectorAll("a").some((a) => a.getAttribute("href") === gone), `${gone} is still in the header`);
+  for (const gone of ["/problems/"]) assert.ok(!header.querySelectorAll("a").some((a) => a.getAttribute("href") === gone), `${gone} is still in the header`);
   const install = header.querySelectorAll("a").find((a) => a.text.trim() === "Install");
   assert.equal(install?.getAttribute("href"), "/setup/");
 });

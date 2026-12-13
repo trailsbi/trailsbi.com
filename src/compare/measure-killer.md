@@ -25,7 +25,7 @@ sources:
 related:
   - { title: "Find columns and measures no report uses", url: "/find-unused-columns-measures-power-bi/" }
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
-  - { title: "The Health view", url: "/features/health/" }
+  - { title: "The Health view", url: "/lineage/health/" }
   - { title: "Power BI lineage view vs field-level lineage", url: "/compare/power-bi-lineage-view/" }
 ---
 {% from "macros/components.njk" import compareTable with context %}

@@ -7,7 +7,7 @@ question: Is my semantic model ready for Copilot?
 description: Check a Power BI semantic model against the structural checks Microsoft recommends for Copilot, scored, with the tables, columns and measures each finding is about.
 lede: How to check a semantic model against the structural foundations Microsoft recommends for Copilot, before rollout, and what a static check can and can't tell you.
 updated: 2026-11-16
-appliesTo: Applies to TrailsBI 1.6 and Power BI projects (PBIP)
+appliesTo: Applies to TrailsBI 1.9 and Power BI projects (PBIP)
 jsonld: article
 extraCss: [pages.css]
 tags: problem
@@ -37,8 +37,8 @@ sources:
   - { text: "Microsoft Learn training: Validate AI readiness", url: "https://learn.microsoft.com/en-gb/training/modules/fabric-prepare-semantic-layer/6-validate-readiness" }
 related:
   - { title: "What breaks if I rename or delete a field?", url: "/power-bi-impact-analysis-rename-delete/" }
-  - { title: "The AI Readiness view", url: "/features/ai-readiness/", draft: true }
-  - { title: "The Health view", url: "/features/health/" }
+  - { title: "The AI Readiness view", url: "/lineage/ai-readiness/", draft: true }
+  - { title: "The Health view", url: "/lineage/health/" }
   - { title: "Copilot doesn't read your descriptions when users ask questions", url: "/blog/copilot-descriptions-semantic-model/", draft: true }
 ---
 {% from "macros/components.njk" import cmd with context %}
@@ -54,6 +54,6 @@ That complaint has a documented explanation: Copilot uses field descriptions for
 
 TrailsBI's AI Readiness view checks the foundations Copilot relies on, as written in the project files: Q&A switched on, explicit measures, a star schema, a marked date table, then naming and AI instructions. It gives one score from 0 to 100% for structural readiness, and each finding lists the tables, columns and measures it is about.
 
-{{ cmd("cmd-copilot", 'trailsbi "D:\\Reports\\Sales" --open') | safe }}
+{{ cmd("cmd-copilot", 'trailsbi lineage "D:\\Reports\\Sales" --open') | safe }}
 
 Fix the findings in order, then test the model with the questions your users will actually ask.

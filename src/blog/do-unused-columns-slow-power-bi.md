@@ -21,7 +21,7 @@ sources:
   - { text: "Fabric Ideas: Identify unused tables/columns", url: "https://community.fabric.microsoft.com/idea/fbc_ideas/identify-unused-tables-columns/4451260" }
 related:
   - { title: "Find columns and measures no report uses", url: "/find-unused-columns-measures-power-bi/" }
-  - { title: "The Health view", url: "/features/health/" }
+  - { title: "The Health view", url: "/lineage/health/" }
   - { title: "TrailsBI and Measure Killer", url: "/alternatives/measure-killer/" }
 ---
 Ask on any Power BI forum how to speed up a slow report and someone will suggest removing unused columns. Microsoft's own guidance lists removing unnecessary columns as the first data reduction technique for Import models.<sup><a href="#r1">1</a></sup> The idea is sound. The expected payoff is often overstated.

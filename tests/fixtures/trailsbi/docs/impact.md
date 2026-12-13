@@ -1,6 +1,6 @@
 # trailsbi diff
 
-`trailsbi diff` compares two versions. See [scan](scan.md#the-json), [security](../SECURITY.md), [the schema](schemas/a.schema.json), [below](#two-folders) and [the site](https://trailsbi.com/features/).
+`trailsbi diff` compares two versions. See [scan](scan.md#the-json), [security](../SECURITY.md), [the schema](schemas/a.schema.json), [below](#two-folders) and [the site](https://trailsbi.com/lineage/).
 
 ```
 trailsbi diff "D:\Reports\Sales"                the project, with its last saved run

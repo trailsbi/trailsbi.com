@@ -1,4 +1,4 @@
-// /lineage/: the demo and the features tour, which moved here from home
+// /lineage/: the demo and the views tour, which moved here from home
 // (spec: 2026-12-02-live-site-design.md, 4 and 5).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -75,7 +75,7 @@ test("the tour's title is for screen readers only, and its names are where it st
   assert.equal(lineage().querySelector("section.tour .tour-marks"), null, "the scroll steps are still there");
 });
 
-test("features tour: the five report views in order, each with its text and a screenshot", () => {
+test("views tour: the five report views in order, each with its text and a screenshot", () => {
   const tour = lineage().querySelector("section.tour");
   const items = tour.querySelectorAll(".tour-list > li");
   assert.deepEqual(items.map((li) => li.querySelector("h3").text.trim()), ["Lineage", "Model", "Reports", "Health", "AI Readiness"]);
@@ -95,9 +95,9 @@ test("features tour: the five report views in order, each with its text and a sc
   assert.ok(tour.querySelector(".tour-view > .tour-pic.on"), "the first screenshot starts shown");
 });
 
-test("features tour links each view to its page", () => {
+test("views tour links each view to its page", () => {
   const links = lineage().querySelectorAll("section.tour .tour-list > li").map((li) => li.querySelector("h3 a")?.getAttribute("href") ?? null);
-  assert.deepEqual(links, ["/features/lineage/", "/features/model/", "/features/reports/", "/features/health/", "/features/ai-readiness/"]);
+  assert.deepEqual(links, ["/lineage/graph/", "/lineage/model/", "/lineage/reports/", "/lineage/health/", "/lineage/ai-readiness/"]);
 });
 
 test("the page policy allows frames only from YouTube's privacy-enhanced player", () => {

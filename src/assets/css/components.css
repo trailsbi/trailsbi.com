@@ -186,7 +186,7 @@
   body:not(.home) main::before { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: max(0px, (100% - var(--wrap)) / 2); right: max(0px, (100% - var(--wrap)) / 2); border-inline: 1px solid var(--line); pointer-events: none; }
   body:not(.home) main > * { position: relative; z-index: 1; }
   body.tool-page main::before { content: none; } /* no side lines on Scan and Diff, as on home (the user, 8 Dec 2026) */
-  body:is(.no-frame, :has(main .docs)) main::before { content: none; } /* nor on the docs, the pages with their menu, and the articles (the user, 9 Dec 2026) */
+  body:is(.no-frame, :has(main :is(.docs, .article))) main::before { content: none; } /* nor on the docs, the pages with their menu, and the articles (the user, 9 and 10 Dec 2026) */
   /* Feedback: the three ways to reach us. */
   .routes { gap: 0; margin-inline: calc(-1 * var(--gutter)); border-block: 1px solid var(--line); }
   .routes li { position: relative; padding: 24px; border: 0; }

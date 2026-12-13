@@ -120,7 +120,7 @@
       {
         "q": "Is the model ready for Copilot?",
         "a": "A structural readiness score from the foundations Microsoft recommends, with the items each finding is about.",
-        "href": "/features/ai-readiness/"
+        "href": "/lineage/ai-readiness/"
       }
     ],
     "steps": [
@@ -132,27 +132,27 @@
     "parts": [
       {
         "text": "Lineage: where a field comes from, and everything built on it",
-        "href": "/features/lineage/"
+        "href": "/lineage/graph/"
       },
       {
         "text": "Workspace: every report and model of a folder, and how they connect",
-        "href": "/features/workspace/"
+        "href": "/lineage/workspace/"
       },
       {
         "text": "Model: every table, column, measure and relationship, with its code",
-        "href": "/features/model/"
+        "href": "/lineage/model/"
       },
       {
         "text": "Reports: what each page and visual uses",
-        "href": "/features/reports/"
+        "href": "/lineage/reports/"
       },
       {
         "text": "Health: Best Practice Analyzer rules, unused and missing fields",
-        "href": "/features/health/"
+        "href": "/lineage/health/"
       },
       {
         "text": "AI Readiness: whether the model is set up the way Copilot needs",
-        "href": "/features/ai-readiness/"
+        "href": "/lineage/ai-readiness/"
       }
     ],
     "faq": [

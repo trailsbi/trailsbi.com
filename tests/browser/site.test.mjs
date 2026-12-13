@@ -30,7 +30,7 @@ test("every page: no overflow at 320px, nothing past the content edge at 1440px"
         // The Lineage panel's map pans inside its screen, which clips it.
         if (el.closest(".live-html")) continue;
         // Hairline grids and lists reach the frame on purpose; what is inside their cells is still checked.
-        const GRIDS = ".changelog, .fgrid, .qs.cards, .routes";
+        const GRIDS = ".changelog, .qs.cards, .routes";
         if (el.matches(`${GRIDS}, :is(${GRIDS}) > *, .qcard`)) continue;
         if (el.closest(`:is(${GRIDS}) > *`) && el.closest(".la, .shot")) continue; // drawings and screenshots fill their cell
         const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
@@ -57,7 +57,7 @@ test("every page on a laptop: frame lines at the content edges, and no rounded b
     await p.goto(ctx.base + u);
     // No side lines on home and the tool pages (the user, 7 and 8 Dec 2026), nor on the docs, the pages
     // with the docs' menu, Articles and the articles (the user, 9 Dec 2026).
-    const bare = ["/", "/scan/", "/diff/", "/lineage/"].includes(u) || u.startsWith("/blog/") || await p.evaluate(() => !!document.querySelector("main .docs") || document.body.classList.contains("no-frame")); // pages that drop the frame lines on purpose (Samples, Feedback, Design partners; the user, 9 Dec 2026)
+    const bare = ["/", "/scan/", "/diff/", "/lineage/"].includes(u) || u.startsWith("/blog/") || await p.evaluate(() => !!document.querySelector("main :is(.docs, .article)") || document.body.classList.contains("no-frame")); // pages that drop the frame lines on purpose (Samples, Feedback, Design partners; the user, 9 Dec 2026)
     if (bare) {
       if (await p.evaluate(() => getComputedStyle(document.querySelector("main"), "::before").content !== "none")) problems.push(`${u}: side lines`);
       continue;
@@ -89,8 +89,7 @@ test("every page on a laptop: frame lines at the content edges, and no rounded b
 test("inner pages on a laptop: grids and lists are hairline cells from frame to frame, with no gaps", async () => {
   const context = await ctx.browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await context.newPage();
-  const GRIDS = { "/features/": ".fgrid", "/problems/": ".qs.cards", 
-    "/changelog/": ".changelog" }; // Articles, Samples, sample views, Feedback and Design partners are cards (live-cards.test.mjs)
+  const GRIDS = { "/changelog/": ".changelog" }; // Articles, Samples, sample views, Feedback and Design partners are cards (live-cards.test.mjs)
   const problems = [];
   for (const [u, sel] of Object.entries(GRIDS)) {
     await p.goto(ctx.base + u);
@@ -108,10 +107,9 @@ test("inner pages on a laptop: grids and lists are hairline cells from frame to 
 });
 
 // Every card on the site tints when the pointer is over it, except home's question, security and setup
-// cards, and the boxes of Articles, Samples, sample views, Feedback, Design partners and Support: those keep their background
+// cards, and the boxes of Problems, Articles, Samples, sample views, Feedback, Design partners and Support: those keep their background
 // and turn teal at the edge, with dots (live-cards.test.mjs).
 const CARDS = [ // the Lineage tour's names draw a teal line instead (lineage.test.mjs)
-  ["/problems/", ".qs.cards > li"], ["/features/", ".fcard"],
   ...(ALL.includes("/docs/") ? [["/docs/", ".docs-cards > li"]] : [])];
 for (const scheme of ["dark"]) {
   test(`every card tints on hover on a laptop`, async () => {
@@ -135,26 +133,6 @@ for (const scheme of ["dark"]) {
   });
 }
 
-test("hub grids on a laptop: every cell's text and screenshot have the same space on the left and right", async () => {
-  const context = await ctx.browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const p = await context.newPage();
-  const problems = [];
-  for (const [u, cell, parts] of [["/features/", ".fcard", ".shot img, .fcard-txt h2"], ["/problems/", ".qs.cards > li", ".txt h2"]]) {
-    await p.goto(ctx.base + u);
-    const r = await p.evaluate(([cell, parts]) => [...document.querySelectorAll(`main ${cell}`)].flatMap((c, i) => {
-      const b = c.getBoundingClientRect();
-      return [...c.querySelectorAll(parts)].map((el) => {
-        const e = el.getBoundingClientRect(), range = document.createRange();
-        range.selectNodeContents(el.closest(".fcard-txt, .txt") ?? el);
-        const box = el.matches("img") ? e : (() => { const t = el.parentElement, ts = getComputedStyle(t), tb = t.getBoundingClientRect(); return { left: tb.left + parseFloat(ts.paddingLeft), right: tb.right - parseFloat(ts.paddingRight) }; })();
-        return { i, what: el.tagName.toLowerCase(), left: Math.round(box.left - b.left), right: Math.round(b.right - box.right) };
-      });
-    }), [cell, parts]);
-    for (const x of r) if (Math.abs(x.left - x.right) > 2) problems.push(`${u} cell ${x.i} ${x.what}: ${x.left}px left, ${x.right}px right`);
-  }
-  await context.close();
-  assert.deepEqual(problems, []);
-});
 
 // Articles (the user, 9 Dec 2026): the latest article, each card and each row is one link.
 test("articles: clicking anywhere in the latest article or a card opens its page; on a laptop the cards are two to a row and on a phone one", async () => {
@@ -195,29 +173,6 @@ test("dark mode: the site uses the report's background, panel, line and text col
     { page: report["--ground"], panel: report["--paper"], line: report["--card-line"], ink: report["--ink"], muted: report["--muted"], teal: report["--brand-ink"] });
 });
 
-// Phones and tablets: card grids are cells divided by hairlines that run edge to edge, like laptops.
-for (const w of [390, 820]) {
-  test(`card grids at ${w}px are edge-to-edge hairline cells`, async () => {
-    const context = await ctx.browser.newContext({ viewport: { width: w, height: 900 } });
-    const p = await context.newPage();
-    const problems = [];
-    for (const [u, grid] of [["/problems/", ".qs.cards"], ["/features/", ".fgrid"]]) {
-      await p.goto(ctx.base + u);
-      const r = await p.evaluate((grid) => {
-        const g = document.querySelector(`main ${grid}`), gb = g.getBoundingClientRect(), cs = getComputedStyle(g), vw = document.documentElement.clientWidth;
-        const cells = [...g.children].map((c) => { const s = getComputedStyle(c); return { radius: parseFloat(s.borderTopLeftRadius), border: s.borderTopWidth }; });
-        const short = Math.round(gb.right - Math.max(...[...g.children].map((c) => c.getBoundingClientRect().right)));
-        return { short, left: Math.round(gb.left), right: Math.round(vw - gb.right), gap: cs.rowGap, rounded: cells.filter((c) => c.radius > 0).length, bordered: cells.filter((c) => c.border !== "0px").length };
-      }, grid);
-      if (r.left !== 0 || r.right !== 0) problems.push(`${u} ${grid}: ${r.left}px / ${r.right}px from the screen edges`);
-      if (r.short > 1) problems.push(`${u} ${grid}: the cells end ${r.short}px before the grid`);
-      if (r.gap !== "1px") problems.push(`${u} ${grid}: gap ${r.gap}`);
-      if (r.rounded || r.bordered) problems.push(`${u} ${grid}: ${r.rounded} rounded, ${r.bordered} bordered cells`);
-    }
-    await context.close();
-    assert.deepEqual(problems, []);
-  });
-}
 
 // Phones and tablets use the same square, hairline look as laptops: no rounded boxes on any page.
 test("every page on a phone: no rounded boxes", async () => {

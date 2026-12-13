@@ -7,7 +7,7 @@ question: Which columns and measures can I safely remove?
 description: Find the columns, measures and tables that no visual, filter or used measure depends on, across every report on a Power BI semantic model.
 lede: How to find the columns, measures and tables that nothing in your reports depends on, across every report built on a semantic model, so you can clean up the model without breaking a visual.
 updated: 2026-11-16
-appliesTo: Applies to TrailsBI 1.6 and Power BI projects (PBIP)
+appliesTo: Applies to TrailsBI 1.9 and Power BI projects (PBIP)
 jsonld: article
 extraCss: [pages.css]
 tags: problem
@@ -41,7 +41,7 @@ sources:
 related:
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
   - { title: "What breaks if I rename or delete a field?", url: "/power-bi-impact-analysis-rename-delete/" }
-  - { title: "The Health view", url: "/features/health/" }
+  - { title: "The Health view", url: "/lineage/health/" }
   - { title: "TrailsBI and Measure Killer", url: "/alternatives/measure-killer/" }
 ---
 {% from "macros/components.njk" import cmd with context %}
@@ -59,7 +59,7 @@ TrailsBI reads the model and every report you give it, then marks every column, 
 
 1. Put the semantic model and the reports that use it in one folder, or point TrailsBI at several workspace folders.
 2. Run TrailsBI on the folder:
-   {{ cmd("cmd-unused", 'trailsbi "D:\\Git\\Sales workspace" --model "Sales" --with-reports') | safe }}
+   {{ cmd("cmd-unused", 'trailsbi lineage "D:\\Git\\Sales workspace" --model "Sales" --with-reports') | safe }}
 3. Open the Health view. Each finding lists the fields it is about; select one to see it in the Lineage view and confirm nothing depends on it.
 
 Calculated columns are marked, so you can see which ones cost refresh time, and relationship keys carry a note so you don't remove a key a relationship still needs.

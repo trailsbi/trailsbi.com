@@ -7,7 +7,7 @@ question: Where is this measure used?
 description: Find every visual, page and report that uses a Power BI column or measure, across all the reports on a semantic model, before you change or delete it.
 lede: How to find every visual, page and report that uses a column or measure, across all the reports built on a semantic model, before you change or delete it.
 updated: 2026-11-16
-appliesTo: Applies to TrailsBI 1.6 and Power BI projects (PBIP)
+appliesTo: Applies to TrailsBI 1.9 and Power BI projects (PBIP)
 jsonld: article
 extraCss: [pages.css]
 tags: problem
@@ -45,8 +45,8 @@ sources:
 related:
   - { title: "Find columns and measures no report uses", url: "/find-unused-columns-measures-power-bi/" }
   - { title: "What breaks if I rename or delete a field?", url: "/power-bi-impact-analysis-rename-delete/" }
-  - { title: "The Workspace view", url: "/features/workspace/" }
-  - { title: "The Lineage view", url: "/features/lineage/" }
+  - { title: "The Workspace view", url: "/lineage/workspace/" }
+  - { title: "The Lineage view", url: "/lineage/graph/" }
   - { title: "Power BI lineage view vs field-level lineage", url: "/compare/power-bi-lineage-view/" }
 ---
 {% from "macros/components.njk" import cmd with context %}
@@ -68,9 +68,9 @@ TrailsBI reads the Power BI project files themselves (TMDL for the model, PBIR f
 
 1. Save the model and its reports as Power BI projects (File, Save as, Power BI project), or use the Git folders your workspaces sync to.
 2. Point TrailsBI at the folder that holds them. It writes one HTML page.
-   {{ cmd("cmd-where", 'trailsbi "D:\\Git\\Sales workspace"') | safe }}
+   {{ cmd("cmd-where", 'trailsbi lineage "D:\\Git\\Sales workspace"') | safe }}
 3. Search for the column or measure and select it. The Lineage view shows what it depends on, then every visual and page that uses it.
 
 For a big folder, list what it holds and build only the model you care about, with every report that uses it:
 
-{{ cmd("cmd-where-model", 'trailsbi "D:\\Git\\Sales workspace" --model "Sales*" --with-reports') | safe }}
+{{ cmd("cmd-where-model", 'trailsbi lineage "D:\\Git\\Sales workspace" --model "Sales*" --with-reports') | safe }}

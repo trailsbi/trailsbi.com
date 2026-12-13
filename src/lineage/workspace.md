@@ -1,13 +1,13 @@
 ---
-layout: layouts/feature.njk
-permalink: /features/workspace/
+layout: layouts/lineage-view.njk
+permalink: /lineage/workspace/
 title: "Workspace view: lineage across Power BI reports and models"
 heading: "Workspace"
 description: "The TrailsBI Workspace view maps every data source, semantic model and report in one or more workspace folders, and can write a page per model."
 lede: "Point TrailsBI at a workspace folder, or several, and see every data source, semantic model and report in one map, with reports joined to the models they use."
 updated: 2026-11-16
 extraCss: [pages.css]
-tags: feature
+tags: lineageView
 order: 1
 breadcrumbs:
   - { name: Docs, url: /docs/ }
@@ -25,11 +25,11 @@ answers:
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
   - { title: "How do I document a Power BI model?", url: "/document-power-bi-model/" }
 related:
-  - { title: "The Lineage view", url: "/features/lineage/" }
-  - { title: "The Model view", url: "/features/model/" }
-  - { title: "The Reports view", url: "/features/reports/" }
-  - { title: "The Health view", url: "/features/health/" }
-  - { title: "The TrailsBI visual in Power BI", url: "/features/power-bi-visual/" }
+  - { title: "The Lineage view", url: "/lineage/graph/" }
+  - { title: "The Model view", url: "/lineage/model/" }
+  - { title: "The Reports view", url: "/lineage/reports/" }
+  - { title: "The Health view", url: "/lineage/health/" }
+  - { title: "The TrailsBI visual in Power BI", url: "/lineage/power-bi-visual/" }
 ---
 {% from "macros/components.njk" import cmd with context %}
 ## What it shows

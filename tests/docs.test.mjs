@@ -64,7 +64,7 @@ test("links go to the page on the site, to GitHub at this release, or where they
     security: "https://github.com/trailsbi/trailsbi/blob/v2.0.0/SECURITY.md",
     "the schema": "https://github.com/trailsbi/trailsbi/blob/v2.0.0/docs/schemas/a.schema.json",
     below: "#two-folders",
-    "the site": "/features/",
+    "the site": "/lineage/",
   });
   assert.equal(html("scan").querySelector("a").getAttribute("href"), "https://example.com/x");
 });

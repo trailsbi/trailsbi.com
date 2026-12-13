@@ -130,7 +130,7 @@ test("question card quotes show the source only: no date, no thread link", () =>
 test("the Copilot card appears on the Problems page only in drafts builds, after the six", () => {
   const live = ["/power-bi-where-used/", "/power-bi-impact-analysis-rename-delete/", "/find-unused-columns-measures-power-bi/",
     "/power-bi-column-level-lineage/", "/inherited-power-bi-model/", "/document-power-bi-model/"];
-  const rows = draftsSite().page("/problems/").querySelectorAll(".qs > li").map((r) => r.querySelector("h2 a").getAttribute("href"));
+  const rows = draftsSite().page("/problems/").querySelectorAll(".problem-feature").map((r) => r.querySelector("h2 a").getAttribute("href"));
   assert.deepEqual(rows, [...live, "/power-bi-copilot-readiness-check/"]);
   assert.equal(draftsSite().page("/").querySelectorAll(".qstack > li").length, 6, "home stays at the six live problems in drafts builds");
 });

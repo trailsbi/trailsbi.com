@@ -69,8 +69,8 @@ test("while the Copilot pages are drafts, hub and feed descriptions don't promis
 // the visual's page, which has the manual steps.
 test("the #visual links the tool writes lead to the visual's manual steps", () => {
   const init = readFileSync(new URL("../src/assets/js/init.js", import.meta.url), "utf8");
-  assert.match(init, /\/features\/power-bi-visual\/#get-the-visual/);
-  const steps = page("/features/power-bi-visual/").querySelector("main").text;
+  assert.match(init, /\/lineage\/power-bi-visual\/#get-the-visual/);
+  const steps = page("/lineage/power-bi-visual/").querySelector("main").text;
   assert.match(steps, /TrailsBI\.pbiviz/);
   assert.match(steps, /Visualizations pane/);
 });

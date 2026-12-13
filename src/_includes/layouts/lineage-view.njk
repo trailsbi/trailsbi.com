@@ -1,5 +1,5 @@
 {% extends "layouts/base.njk" %}
-{#- Feature pages (spec 7.3). Front matter: heading, lede, figure, sample { href, name, view },
+{#- TrailsBI Lineage's view pages, at /lineage/<view>/ (the user, 10 Dec 2026). Front matter: heading, lede, figure, sample { href, name, view },
     answers [{ title, url, draft? }], related. -#}
 {% from "macros/components.njk" import cmd, figure as fig, related as relatedList with context %}
 {% block content %}
@@ -16,7 +16,7 @@
 {%- else %}
 <div class="wrap article">
   <article class="article-main">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/features/">Features</a> / <span aria-current="page">{{ heading }}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/lineage/">Lineage</a> / <span aria-current="page">{{ heading }}</span></nav>
 {%- endif %}
     <h1>{{ heading }}</h1>
     <p class="lede">{{ lede | safe }}</p>

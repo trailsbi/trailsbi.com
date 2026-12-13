@@ -129,20 +129,21 @@ test("home security intro fits on one line at 1440px", async () => {
   await context.close();
 });
 
-for (const [w, cols] of [[1440, 3], [900, 2], [390, 1]]) {
-  test(`problems page at ${w}px: ${cols} card${cols > 1 ? "s" : ""} per row, each drawing above its question`, async () => {
+// Problems is laid out like the Samples page (the user, 10 Dec 2026).
+for (const [w, side] of [[1440, true], [390, false]]) {
+  test(`problems page at ${w}px: each question's text ${side ? "beside" : "above"} its screenshot, and the screenshot opens its page`, async () => {
     const { page, context } = await open("/problems/", { viewport: { width: w, height: 900 } });
-    const cards = await page.evaluate(() => [...document.querySelectorAll("main .qs > li")].map((li) => {
-      const art = li.querySelector(".la").getBoundingClientRect(), h = li.querySelector("h2").getBoundingClientRect(), card = li.getBoundingClientRect();
-      return { top: Math.round(card.top), artAbove: art.bottom <= h.top, artFull: art.width >= card.width - 2 && art.top - card.top <= 1, divider: getComputedStyle(li.querySelector(".la")).borderBottomWidth };
+    const boxes = await page.evaluate(() => [...document.querySelectorAll("main .problem-feature")].map((b) => {
+      const t = b.querySelector(".post-text").getBoundingClientRect(), s = b.querySelector(".post-shot img").getBoundingClientRect();
+      return { beside: s.left >= t.right - 1, below: s.top >= t.bottom - 1 };
     }));
-    const firstRow = cards.filter((c) => c.top === cards[0].top).length;
-    assert.equal(firstRow, cols, `${firstRow} cards in the first row`);
-    for (const c of cards) {
-      assert.ok(c.artAbove, "drawing is not above the question");
-      assert.ok(c.artFull, "drawing does not fill the top of the card");
-      assert.equal(c.divider, "0px", "a line still divides the drawing from the text");
-    }
+    assert.equal(boxes.length, 6);
+    for (const b of boxes) assert.ok(side ? b.beside : b.below, JSON.stringify(b));
+    const shot = page.locator("main .problem-feature:nth-of-type(2) .post-shot img");
+    await shot.scrollIntoViewIfNeeded();
+    const box = await shot.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForURL("**/power-bi-impact-analysis-rename-delete/");
     await context.close();
   });
 }
@@ -429,35 +430,6 @@ for (const [w, h] of [[1440, 900], [1280, 720], [1024, 640], [820, 1100], [390, 
   });
 }
 
-test("problems on a laptop: cells at the left edge draw the frame line over their drawings", async () => {
-  const { page, context } = await open("/problems/", { viewport: { width: 1440, height: 900 } });
-  const left = (sel) => page.evaluate((sel) => [...document.querySelectorAll(sel)].map((el) => getComputedStyle(el).borderLeftWidth), sel);
-  assert.deepEqual(await left("main .qs.cards > li:nth-child(3n + 1)"), ["1px", "1px"], "problems: no line at the left edge");
-  await context.close();
-});
-
-test("problems page on a laptop: hovering a card tints the whole cell, drawing included", async () => {
-  const { page, context } = await open("/problems/", { viewport: { width: 1440, height: 900 } });
-  const bg = () => page.evaluate(() => { const li = document.querySelector("main .qs.cards > li"); return [getComputedStyle(li).backgroundColor, getComputedStyle(li.querySelector(".la")).backgroundColor]; });
-  const [cellBefore, artBefore] = await bg();
-  await page.hover("main .qs.cards > li:first-child h2");
-  await page.waitForTimeout(250);
-  const [cellAfter, artAfter] = await bg();
-  assert.notEqual(cellAfter, cellBefore, "the cell does not change on hover");
-  assert.equal(artAfter, cellAfter, "the drawing panel does not take the hover tint");
-  await context.close();
-});
-
-for (const w of [1440, 390]) {
-  test(`problems page at ${w}px: clicking a card's drawing opens its page`, async () => {
-    const { page, context } = await open("/problems/", { viewport: { width: w, height: 900 } });
-    const box = await page.locator("main .qs.cards > li:nth-child(2) svg.la").boundingBox();
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2); // the card's link covers the drawing
-    await page.waitForURL("**/power-bi-impact-analysis-rename-delete/");
-    await context.close();
-  });
-}
-
 for (const [w, h, size] of [[1440, 900, 68], [1280, 800, 64], [390, 844, 34]]) {
   test(`home hero at ${w}x${h}: the headline is ${size}px and the install row is still on screen`, async () => {
     const { page, context } = await open("/", { viewport: { width: w, height: h } });
@@ -468,40 +440,7 @@ for (const [w, h, size] of [[1440, 900, 68], [1280, 800, 64], [390, 844, 34]]) {
   });
 }
 
-test("features page on a laptop: two columns of cells, the last one across both, screenshots inset and lined up with the text", async () => {
-  const { page, context } = await open("/features/", { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => {
-    const grid = document.querySelector("main .fgrid").getBoundingClientRect();
-    return [...document.querySelectorAll("main .fcard")].map((c) => {
-      const b = c.getBoundingClientRect(), img = c.querySelector(".shot img").getBoundingClientRect(), t = c.querySelector(".fcard-txt"), ts = getComputedStyle(t), tb = t.getBoundingClientRect();
-      return { w: b.width / grid.width, top: Math.round(img.top - b.top), left: Math.round(img.left - b.left), textLeft: Math.round(tb.left + parseFloat(ts.paddingLeft) - b.left),
-        plus: (getComputedStyle(c, "::before").backgroundImage.match(/svg\+xml/g) || []).length };
-    });
-  });
-  assert.equal(r.length, 7);
-  r.slice(0, 6).forEach((c, i) => assert.ok(Math.abs(c.w - 0.5) < 0.01, `card ${i} is ${(c.w * 100).toFixed(1)}% wide`));
-  assert.ok(Math.abs(r[6].w - 1) < 0.01, "the last card does not span both columns");
-  for (const c of r) {
-    assert.ok(c.top >= 16, `only ${c.top}px above a screenshot`);
-    assert.ok(Math.abs(c.left - c.textLeft) <= 1, `screenshot starts at ${c.left}px, text at ${c.textLeft}px`);
-  }
-  assert.deepEqual(r.map((c) => c.plus), [0, 0, 0, 0, 0, 0, 0], "plus marks are still drawn (none on the site since 4 Dec 2026)");
-  await context.close();
-});
-
-test("features page: clicking a card's screenshot opens its page, and hovering tints the card", async () => {
-  const { page, context } = await open("/features/", { viewport: { width: 1440, height: 900 } });
-  const before = await page.evaluate(() => getComputedStyle(document.querySelectorAll("main .fcard")[1]).backgroundColor);
-  await page.hover("main .fcard:nth-child(2) h2");
-  await page.waitForTimeout(250);
-  assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelectorAll("main .fcard")[1]).backgroundColor), before, "no hover tint");
-  const box = await page.locator("main .fcard:nth-child(2) .shot img").boundingBox();
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForURL("**/features/lineage/");
-  await context.close();
-});
-
-for (const u of ["/blog/impact-analysis-which-visuals-break/", "/power-bi-where-used/", "/features/power-bi-visual/"]) { // the views' pages are in the docs now
+for (const u of ["/blog/impact-analysis-which-visuals-break/", "/power-bi-where-used/", "/lineage/power-bi-visual/"]) { // the views' pages are in the docs now
   test(`${u}: the side box shows the pip command, even after a reader picked uv elsewhere`, async () => {
     for (const [font, init] of [["default", ""], ["wide", WIDE_MONO]]) {
       const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } }, `${init} try { localStorage.setItem("trailsbi-installer", "uv"); } catch (e) {}`);
@@ -675,7 +614,7 @@ test("Scan and Diff on a laptop snap from section to section, as home does", asy
 test("old #visual links open the visual's page at its setup", async () => {
   for (const u of ["/#visual", "/lineage/#visual"]) {
     const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } });
-    await page.waitForURL("**/features/power-bi-visual/#get-the-visual", { timeout: 5000 });
+    await page.waitForURL("**/lineage/power-bi-visual/#get-the-visual", { timeout: 5000 });
     assert.ok(await page.evaluate(() => document.querySelector("#get-the-visual")), `${u}: no setup heading`);
     await context.close();
   }

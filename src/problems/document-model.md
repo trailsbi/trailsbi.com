@@ -7,7 +7,7 @@ question: How do I document a Power BI model?
 description: Document a Power BI semantic model in one offline HTML page, with every table, column, measure and its DAX, the relationships, and the reports that use them.
 lede: How to produce one page that documents a semantic model and its reports, with every table, column and measure, the DAX and Power Query behind them, and the relationships, that you can hand over or attach to a pull request.
 updated: 2026-11-16
-appliesTo: Applies to TrailsBI 1.6 and Power BI projects (PBIP)
+appliesTo: Applies to TrailsBI 1.9 and Power BI projects (PBIP)
 jsonld: article
 extraCss: [pages.css]
 tags: problem
@@ -39,8 +39,8 @@ sources:
   - { text: "Chris Webb: Documenting Power BI semantic models with Fabric data agents", url: "https://blog.crossjoin.co.uk/2025/05/04/documenting-power-bi-semantic-models-with-fabric-data-agents/" }
 related:
   - { title: "Inherited a Power BI model?", url: "/inherited-power-bi-model/" }
-  - { title: "The Model view", url: "/features/model/" }
-  - { title: "The Workspace view and --split", url: "/features/workspace/" }
+  - { title: "The Model view", url: "/lineage/model/" }
+  - { title: "The Workspace view and --split", url: "/lineage/workspace/" }
   - { title: "Column-level lineage from source to visual", url: "/power-bi-column-level-lineage/" }
 ---
 {% from "macros/components.njk" import cmd with context %}
@@ -65,8 +65,8 @@ TrailsBI reads the project files and writes one self-contained HTML page:
 - each report page with the fields each visual uses;
 - the lineage from every data source to every visual.
 
-{{ cmd("cmd-document", 'trailsbi "D:\\Reports\\Sales" -o "Sales model.html"') | safe }}
+{{ cmd("cmd-document", 'trailsbi lineage "D:\\Reports\\Sales" -o "Sales model.html"') | safe }}
 
 For a workspace with several models, write one page per model, each with the reports that use it:
 
-{{ cmd("cmd-split", 'trailsbi "D:\\Git\\Sales workspace" --split -o "D:\\Model pages"') | safe }}
+{{ cmd("cmd-split", 'trailsbi lineage "D:\\Git\\Sales workspace" --split -o "D:\\Model pages"') | safe }}

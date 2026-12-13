@@ -1,16 +1,16 @@
 ---
-layout: layouts/feature.njk
-permalink: /features/power-bi-visual/
+layout: layouts/lineage-view.njk
+permalink: /lineage/power-bi-visual/
 title: "The TrailsBI visual: lineage and model health inside Power BI"
 heading: "The TrailsBI visual"
 description: "The TrailsBI custom visual shows the Lineage, Model, Reports, Health and AI Readiness views inside a Power BI report, set up with one command."
 lede: "The same views as the HTML page, inside a Power BI report. One command adds a hidden TrailsBI table to the model and a TrailsBI page with the visual already on it."
 updated: 2026-11-16
 extraCss: [pages.css]
-tags: feature
+tags: lineageView
 order: 7
 breadcrumbs:
-  - { name: Features, url: /features/ }
+  - { name: Lineage, url: /lineage/ }
 figure:
   img: /img/hero-lineage.jpg
   alt: "The TrailsBI Lineage view, which the visual shows inside a Power BI report"
@@ -25,11 +25,11 @@ answers:
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
   - { title: "Inherited a Power BI model?", url: "/inherited-power-bi-model/" }
 related:
-  - { title: "The Lineage view", url: "/features/lineage/" }
-  - { title: "The Workspace view", url: "/features/workspace/" }
-  - { title: "The Model view", url: "/features/model/" }
-  - { title: "The Reports view", url: "/features/reports/" }
-  - { title: "The Health view", url: "/features/health/" }
+  - { title: "The Lineage view", url: "/lineage/graph/" }
+  - { title: "The Workspace view", url: "/lineage/workspace/" }
+  - { title: "The Model view", url: "/lineage/model/" }
+  - { title: "The Reports view", url: "/lineage/reports/" }
+  - { title: "The Health view", url: "/lineage/health/" }
 ---
 {% from "macros/components.njk" import cmd with context %}
 ## Set it up
