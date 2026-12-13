@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { page, raw, exists, draftsSite } from "./helpers.mjs";
 
-const LIVE = ["/blog/impact-analysis-which-visuals-break/", "/blog/do-unused-columns-slow-power-bi/"];
+const LIVE = ["/blog/impact-analysis-which-visuals-break/", "/blog/do-unused-columns-slow-power-bi/", "/blog/somethings-wrong-with-one-or-more-fields/", "/blog/find-report-level-measures-power-bi/"]; // the last two published 13 Dec 2026
 const DRAFT = "/blog/copilot-descriptions-semantic-model/";
 const PROBLEMS = /^\/(power-bi-|find-unused|inherited|document)/;
 

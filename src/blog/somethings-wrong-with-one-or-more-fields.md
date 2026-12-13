@@ -1,17 +1,17 @@
 ---
-draft: true
 layout: layouts/article.njk
 permalink: /blog/somethings-wrong-with-one-or-more-fields/
 title: "Something's wrong with one or more fields: find every broken visual at once"
 question: Why do my visuals say "Something's wrong with one or more fields"?
-description: Power BI shows this error when a visual refers to a field the semantic model no longer has. Why it happens after a rename, and how to list every broken visual across your reports at once.
+description: Power BI shows this error when a visual refers to a field the model no longer has. Why a rename causes it, and how to list every broken visual at once.
 lede: The error means a visual asks for a column or measure the semantic model doesn't have any more, usually after a rename or a delete. Power BI shows it one visual at a time. Here is why it happens and how to find all of them before your users do.
-date: 2026-12-01
-published: 2026-12-01
-updated: 2026-12-01
+date: 2026-12-13
+published: 2026-12-13
+updated: 2026-12-13
 jsonld: post
 extraCss: [pages.css]
 tags: post
+tool: lineage
 breadcrumbs:
   - { name: Articles, url: /blog/ }
 sources:
@@ -49,7 +49,7 @@ That leaves two common routes: open every report and click through every page, o
 If the model and its reports are saved as Power BI projects (PBIP), each report's visuals and the fields they use are stored as plain text files.<sup><a href="#r4">4</a></sup> TrailsBI reads those files for the model and the reports you point it at, and checks every field reference against the model:
 
 1. Save the model and its reports as Power BI projects, or use the Git folders your workspaces sync to.
-2. Run TrailsBI on the folder: `trailsbi "D:\Git\Sales workspace" --model "Sales" --with-reports`
+2. Run TrailsBI on the folder: `trailsbi lineage "D:\Git\Sales workspace" --model "Sales" --with-reports`
 3. Open **Health** and look at **Fields missing from the semantic model**. It lists every field that a visual or filter refers to but the model doesn't have, and which visuals use it.
 4. Open **Reports** to see each broken visual on its page.
 

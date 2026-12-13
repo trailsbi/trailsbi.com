@@ -1,17 +1,17 @@
 ---
-draft: true
 layout: layouts/article.njk
 permalink: /blog/find-report-level-measures-power-bi/
 title: "Report-level measures: find the measures that live in your thin reports"
 question: How do I find report-level measures in thin reports?
-description: Measures created in a live-connected Power BI report live in that report, not in the semantic model, so model tools don't see them. How to list them all and move them into the model.
+description: Measures made in a live-connected report live in that report, not the model, so model tools miss them. How to list them all and move them into the model.
 lede: A report connected live to a shared semantic model can add measures of its own. They live in that report only, so Tabular Editor, DAX Studio and other reports never see them. Here is how to find every one and move the useful ones into the model.
-date: 2026-12-03
-published: 2026-12-03
-updated: 2026-12-03
+date: 2026-12-13
+published: 2026-12-13
+updated: 2026-12-13
 jsonld: post
 extraCss: [pages.css]
 tags: post
+tool: lineage
 breadcrumbs:
   - { name: Articles, url: /blog/ }
 sources:
@@ -47,7 +47,7 @@ Save the report as a Power BI project and its report measures are stored as text
 TrailsBI reads those files for every report you give it, next to the semantic model they connect to:
 
 1. Save the reports and their model as Power BI projects, or use the Git folders your workspaces sync to.
-2. Run TrailsBI on the folder: `trailsbi "D:\Git\Sales workspace"`
+2. Run TrailsBI on the folder: `trailsbi lineage "D:\Git\Sales workspace"`
 3. In **Lineage**, report measures show apart from the model's own measures. Each one says which report it is defined in, shows its DAX, and shows which visuals use it.
 4. In **Health**, **Keep measures in the model** lists every report measure with the report it lives in. In a workspace folder, **The same report measure in several reports** finds copies of a measure with the same name in more than one report.
 5. **AI Readiness** flags them too, under **Measures defined only in reports**, because Copilot works from the semantic model.
