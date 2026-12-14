@@ -13,6 +13,7 @@ import release from "./src/_data/release.js";
 import { bundleName, bundles } from "./lib/css-bundles.js";
 import { externalLinks } from "./lib/external-links.js";
 import { phoneImages } from "./lib/phone-images.js";
+import { llmsSections } from "./lib/llms.js";
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -126,6 +127,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("listed", (items) =>
     items.filter((i) => i.url && !i.data.draft && !i.data.eleventyExcludeFromCollections && i.url !== "/404.html"),
   );
+  eleventyConfig.addFilter("llmsSections", llmsSections);
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

@@ -2,6 +2,20 @@
 permalink: /robots.txt
 eleventyExcludeFromCollections: true
 ---
+# Search engines and AI agents are welcome. The AI crawlers are named so it is clear they may read
+# everything: OAI-SearchBot and GPTBot (OpenAI), ClaudeBot, Claude-SearchBot and Claude-User (Anthropic),
+# PerplexityBot and Perplexity-User. A summary for agents is at {{ site.url }}/llms.txt.
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: {{ site.url }}/sitemap.xml

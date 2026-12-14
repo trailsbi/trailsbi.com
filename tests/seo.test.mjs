@@ -47,6 +47,33 @@ test("llms.txt lists the new pages", () => {
   for (const u of newPages()) assert.ok(txt.includes("https://trailsbi.com" + u), `llms.txt misses ${u}`);
 });
 
+test("llms.txt lists every sitemap page once, in sections, samples last under Optional", () => {
+  const txt = raw("/llms.txt").toString();
+  const sections = [...txt.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  for (const s of ["Tools", "Power BI questions", "Docs", "Design partners", "Articles", "Optional", "Source"])
+    assert.ok(sections.includes(s), `llms.txt has no ${s} section`);
+  assert.equal(sections.at(-2), "Optional");
+  const listed = [...txt.matchAll(/^- \[[^\]]+\]\(https:\/\/trailsbi\.com([^)]*)\)/gm)].map((m) => m[1]);
+  const xml = raw("/sitemap.xml").toString();
+  const locs = [...xml.matchAll(/<loc>https:\/\/trailsbi\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual([...listed].sort(), [...locs].sort());
+  assert.ok(!/\| TrailsBI\]/.test(txt), "a link title still ends in | TrailsBI");
+  assert.match(txt, /cal\.com\/trailsbi\/design-partner/);
+});
+
+test("robots.txt names the AI crawlers and allows them", () => {
+  const txt = raw("/robots.txt").toString();
+  for (const bot of ["OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot"])
+    assert.match(txt, new RegExp(`^User-agent: ${bot}$`, "m"), `robots.txt does not name ${bot}`);
+  assert.ok(!/^Disallow:\s*\S/m.test(txt), "robots.txt disallows something");
+});
+
+test("the IndexNow key file holds the key", () => {
+  const key = JSON.parse(readFileSync(new URL("../src/_data/site.json", import.meta.url), "utf8")).indexnowKey;
+  assert.match(key, /^[a-f0-9]{32}$/);
+  assert.equal(raw(`/${key}.txt`).toString().trim(), key);
+});
+
 test("drafts never reach the production build", () => {
   assert.ok(!exists("/_draft-check/"));
   for (const f of ["/sitemap.xml", "/llms.txt"]) assert.ok(!raw(f).toString().includes("_draft-check"), `${f} lists the draft`);

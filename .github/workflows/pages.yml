@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow-urls: ${{ steps.indexnow.outputs.urls }}
     steps:
       - uses: actions/checkout@v4
 
@@ -68,6 +70,13 @@ jobs:
         env:
           TRAILSBI_DIR: trailsbi
 
+      # The pages that differ from the live site, for the IndexNow ping after deploy.
+      - name: List changed pages for IndexNow
+        id: indexnow
+        # A failure here (the live site unreachable) must not stop the deploy; the ping is skipped instead.
+        continue-on-error: true
+        run: node tools/indexnow.mjs changed _site
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -85,3 +94,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing and the other IndexNow engines which pages changed, so they recrawl within hours.
+  # Bing also feeds ChatGPT search and Copilot. Runs only after a successful deploy.
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.indexnow-urls != '[]' && needs.build.outputs.indexnow-urls != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Ping IndexNow
+        run: node tools/indexnow.mjs submit
+        env:
+          URLS: ${{ needs.build.outputs.indexnow-urls }}

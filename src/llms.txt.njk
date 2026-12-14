@@ -6,11 +6,18 @@ eleventyExcludeFromCollections: true
 
 > {{ site.tagline }}. Free, open source, and it runs on your machine. TrailsBI reads Power BI projects saved as PBIP (TMDL and PBIR) and writes one self-contained HTML page: lineage from data source to visual, the model, the reports, Best Practice Analyzer health checks and AI readiness. Install with `pip install trailsbi`. Current version {{ release.version }}.
 
-## Pages
-{% for item in collections.all | listed %}
-- [{{ (item.data.question or item.data.title) | safe }}]({{ site.url }}{{ item.url }}): {{ item.data.description | safe }}
-{%- endfor %}
+TrailsBI has three tools. Lineage maps every field from data source to visual, finds unused columns and measures, and checks model health and AI readiness. Scan finds passwords, keys and tokens in a Power BI project. Diff compares two versions of a project and says which visuals a change breaks. Nothing is uploaded: the tools read files on disk and need no Power BI sign-in. A custom visual shows the same views inside Power BI.
 
+TrailsBI is looking for design partners: Power BI teams who try it on their own models and shape what comes next. Book a call at {{ site.partnerBooking }} or write to {{ site.partnerEmail }}.
+{% for section in collections.all | listed | llmsSections %}
+## {{ section.name }}
+{% for p in section.pages %}
+- [{{ p.title | safe }}]({{ site.url }}{{ p.url }}){% if p.description %}: {{ p.description | safe }}{% endif %}
+{%- endfor %}
+{% endfor %}
 ## Source
+
 - GitHub: {{ site.github }}
 - PyPI: {{ site.pypi }}
+- Power BI visual: {{ site.marketplace }}
+- Contact: {{ site.email }}
