@@ -2,13 +2,13 @@
 layout: layouts/page.njk
 permalink: /privacy/
 title: Privacy policy | TrailsBI
-description: The TrailsBI tool, visual and website collect nothing about you or your reports. How each handles data, and what we keep when you write to us.
+description: The TrailsBI tool and visual collect nothing about you or your reports, and the website counts visits without cookies. What we keep when you write to us.
 extraCss: [pages.css]
 breadcrumbs: [{ name: Privacy, url: /privacy/ }]
 ---
 <h1>Privacy policy</h1>
-<p class="lede">The TrailsBI tool, visual and website collect nothing about you or your reports. The tool and the visual run on your computer and inside Power BI, and send nothing to us or anyone else.</p>
-<p class="meta-line">Effective 13 December 2026. Questions: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+<p class="lede">The TrailsBI tool and visual collect nothing about you or your reports. They run on your computer and inside Power BI, and send nothing to us or anyone else. This website counts visits without cookies and without keeping anything that identifies you.</p>
+<p class="meta-line">Effective 14 December 2026. Questions: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
 
 <p>This policy covers the <strong>trailsbi</strong> command line tool, the <strong>TrailsBI visual</strong> for Power BI and this website, <strong>trailsbi.com</strong>.</p>
 
@@ -32,7 +32,8 @@ breadcrumbs: [{ name: Privacy, url: /privacy/ }]
 
 <h2>This website</h2>
 <ul>
-  <li>No cookies, analytics, advertising or tracking scripts. Fonts and images are served from this site.</li>
+  <li>No cookies, advertising or tracking across sites. Fonts, images and scripts are served from this site.</li>
+  <li>We count visits with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies or anything stored in your browser. For each page you open it receives the page's address and title, the page or site you came from, any campaign tags in the link (such as <code>utm_source</code>), your browser and its version, operating system, language and screen width, and your country, worked out from your IP address. It does not store your IP address or full browser details, and keeps only totals, such as how many visits a page had from LinkedIn. To tell one visit from several page views it keeps a random number for up to eight hours, in memory only. GoatCounter stores its data in Finland and Germany; <a href="https://www.goatcounter.com/help/privacy">GoatCounter's privacy policy</a> applies to it. If you block the counting script, the site works the same.</li>
   <li>The demo video on the home page loads from YouTube's privacy-enhanced player (youtube-nocookie.com) only when you press play. Until then nothing is requested from YouTube; once it plays, <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies to the video.</li>
   <li>If you switch between light and dark mode, or between pip and uv in the install commands, that choice is saved in your browser's local storage, on your device only.</li>
   <li>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security purposes; see <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</li>
@@ -50,4 +51,4 @@ breadcrumbs: [{ name: Privacy, url: /privacy/ }]
 <p>We do not sell or share personal data. The only personal data we hold is what people write to us or enter when they book a call. There are no accounts to sign in to.</p>
 
 <h2>Changes</h2>
-<p>If this policy changes, this page shows the new effective date. Material changes are also noted in the release notes on GitHub. The 16 November 2026 update added the saved pip or uv choice on this website; the 17 November 2026 update added the demo video; the 1 December 2026 update adds saved runs, <code>diff</code> and <code>scan</code>, says that passwords typed into a project are shown, and adds what we keep when you write to us as a design partner; the 13 December 2026 update adds booking a call through Cal.com.</p>
+<p>If this policy changes, this page shows the new effective date. Material changes are also noted in the release notes on GitHub. The 16 November 2026 update added the saved pip or uv choice on this website; the 17 November 2026 update added the demo video; the 1 December 2026 update adds saved runs, <code>diff</code> and <code>scan</code>, says that passwords typed into a project are shown, and adds what we keep when you write to us as a design partner; the 13 December 2026 update adds booking a call through Cal.com; the 14 December 2026 update adds counting visits to this website with GoatCounter.</p>

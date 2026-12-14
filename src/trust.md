@@ -91,4 +91,4 @@ breadcrumbs: [{ name: Trust, url: /trust/ }]
 <p>Privately, through <a href="{{ site.github }}/security/advisories/new">GitHub's vulnerability reporting</a>. Please don't open a public issue.</p>
 
 <h2>Privacy</h2>
-<p>The tool, the visual and this website collect nothing about you or your reports. See the <a href="/privacy/">privacy policy</a>.</p>
+<p>The tool and the visual collect nothing about you or your reports, and this website counts visits without cookies. See the <a href="/privacy/">privacy policy</a>.</p>

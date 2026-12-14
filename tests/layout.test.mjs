@@ -5,7 +5,7 @@ import { exists, page } from "./helpers.mjs";
 
 const nav = JSON.parse(readFileSync(new URL("../src/_data/nav.json", import.meta.url), "utf8"));
 const site = JSON.parse(readFileSync(new URL("../src/_data/site.json", import.meta.url), "utf8"));
-const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; frame-src 'self' https://www.youtube-nocookie.com";
+const CSP = "default-src 'self'; img-src 'self' data: https://trailsbi.goatcounter.com; style-src 'self'; script-src 'self'; connect-src 'self' https://trailsbi.goatcounter.com; base-uri 'self'; form-action 'none'; frame-src 'self' https://www.youtube-nocookie.com";
 const DOCS = exists("/docs/"); // the release may have no docs yet
 const TRADEMARK = "Power BI is a trademark of Microsoft. TrailsBI is not affiliated with or endorsed by Microsoft.";
 
