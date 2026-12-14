@@ -9,7 +9,8 @@
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.url }}{{ ogImage or '/og.jpg' }}">
+{#- ?v= makes LinkedIn and others fetch the images again after a redesign; raise it when they change (the user, 14 Dec 2026). #}
+<meta property="og:image" content="{{ site.url }}{{ ogImage or '/og.jpg' }}?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E151E">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

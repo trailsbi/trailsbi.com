@@ -26,7 +26,7 @@ test("drawings use ids unique to each drawing", () => {
 test("each live problem page has its own 1200x630 social image", () => {
   for (const q of live) {
     const og = page(q.url).querySelector('meta[property="og:image"]').getAttribute("content");
-    assert.equal(og, `https://trailsbi.com/img/og/${q.slug}.png`, q.url);
+    assert.equal(og, `https://trailsbi.com/img/og/${q.slug}.png?v=2`, q.url);
     const file = new URL(`../src/img/og/${q.slug}.png`, import.meta.url);
     assert.ok(existsSync(file), `missing ${q.slug}.png: run npm run og`);
     const png = readFileSync(file);

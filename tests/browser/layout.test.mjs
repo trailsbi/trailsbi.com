@@ -213,7 +213,7 @@ test("home on a laptop: the hero and the tools section fill the screen, the rest
     })),
   }));
   assert.match(r.snap, /y mandatory/);
-  assert.deepEqual(r.sections.map((s) => s.label), ["hero", "tools-h", "qs-h", "band-h", "steps-h"]);
+  assert.deepEqual(r.sections.map((s) => s.label), ["hero", "tools-h", "qs-h", "band-h", "steps-h", "dp-h"]); // dp-h: the design partner ask (the user, 13 Dec 2026)
   const full = ["hero", "tools-h"]; // the tools section is full height (the user, 9 Dec 2026); questions, setup and trust fit their content
   r.sections.forEach((s, i) => {
     if (s.label === "hero") {

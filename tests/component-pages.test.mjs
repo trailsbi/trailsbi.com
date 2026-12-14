@@ -70,7 +70,7 @@ test("structured data names each one, free, with its FAQ and a breadcrumb", () =
 test("each page has its own share image, 1200 x 630", () => {
   for (const c of components()) {
     const og = page(`/${c.slug}/`).querySelector('meta[property="og:image"]').getAttribute("content");
-    assert.equal(og, `https://trailsbi.com/img/og/${c.slug}.png`);
+    assert.equal(og, `https://trailsbi.com/img/og/${c.slug}.png?v=2`);
     const png = readFileSync(fileFor(`/img/og/${c.slug}.png`));
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], `${c.slug}.png`);
   }
