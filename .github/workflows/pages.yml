@@ -9,6 +9,11 @@ on:
     # Daily, so a new trailsbi release shows up on the site within a day.
     - cron: "17 5 * * *"
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: "Send every page to IndexNow, not only the changed ones"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -76,6 +81,8 @@ jobs:
         # A failure here (the live site unreachable) must not stop the deploy; the ping is skipped instead.
         continue-on-error: true
         run: node tools/indexnow.mjs changed _site
+        env:
+          INDEXNOW_ALL: ${{ inputs.indexnow_all }}
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

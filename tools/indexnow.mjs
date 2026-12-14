@@ -2,7 +2,8 @@
 // so they recrawl them in hours instead of days. Run by .github/workflows/pages.yml:
 //
 //   node tools/indexnow.mjs changed [_site]   before deploy: the pages whose built HTML differs from the live
-//                                             site, new pages, and pages gone from the sitemap. Prints them,
+//                                             site, new pages, and pages gone from the sitemap (every page when
+//                                             INDEXNOW_ALL=true). Prints them,
 //                                             and writes urls=<json> to $GITHUB_OUTPUT when it is set.
 //   URLS='[...]' node tools/indexnow.mjs submit
 //                                             after deploy: waits until the key file is live, then pings.
@@ -37,6 +38,8 @@ function built(dir, url) {
 
 async function changed(dir) {
   const now = locs(readFileSync(join(dir, "sitemap.xml"), "utf8"));
+  // INDEXNOW_ALL=true (the workflow's "Send every page to IndexNow" box): every page, changed or not.
+  if (process.env.INDEXNOW_ALL === "true") return [...now].sort();
   const live = await get(`${site.url}/sitemap.xml`);
   const before = live.body ? locs(live.body.toString("utf8")) : [];
   const out = before.filter((u) => !now.includes(u)); // gone: engines should drop them
