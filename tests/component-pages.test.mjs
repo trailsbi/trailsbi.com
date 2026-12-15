@@ -73,6 +73,9 @@ test("each page has its own share image, 1200 x 630 at 2x", () => {
     const og = page(`/${c.slug}/`).querySelector('meta[property="og:image"]').getAttribute("content");
     assert.equal(og, `https://trailsbi.com/img/og/${c.slug}.jpg?v=3`);
     assert.deepEqual(jpegSize(readFileSync(fileFor(`/img/og/${c.slug}.jpg`))), [2400, 1260], `${c.slug}.jpg`);
+    // LinkedIn makes the large card only when it knows the size; without it, /scan/ got a blurred 160 px thumbnail.
+    const meta = (p) => page(`/${c.slug}/`).querySelector(`meta[property="og:image:${p}"]`)?.getAttribute("content");
+    assert.deepEqual([meta("width"), meta("height"), meta("type")], ["2400", "1260", "image/jpeg"], `${c.slug}: og:image size`);
   }
 });
 

@@ -12,6 +12,12 @@
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 {#- ?v= makes LinkedIn and others fetch the images again after a redesign; raise it when they change (the user, 14 Dec 2026; 3 for the sharper 2x JPEGs, 15 Dec 2026). #}
 <meta property="og:image" content="{{ site.url }}{{ ogImage or '/og.jpg' }}?v=3">
+{#- The size and type, so LinkedIn makes its large card and not the blurred 160 px thumbnail (Adnaan, 15 Dec 2026):
+    the pages' own images (tools/og-images.mjs) are 1200 x 630 drawn at 2x, /og.jpg is 1200 x 630. #}
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="{{ 2400 if ogImage else 1200 }}">
+<meta property="og:image:height" content="{{ 1260 if ogImage else 630 }}">
+<meta property="og:image:alt" content="{{ title }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E151E">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
