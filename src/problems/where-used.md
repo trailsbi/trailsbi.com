@@ -1,7 +1,7 @@
 ---
 layout: layouts/article.njk
 permalink: /power-bi-where-used/
-ogImage: /img/og/where-used.png
+ogImage: /img/og/where-used.jpg
 title: "Where is this measure used? Find every visual that uses a Power BI field"
 question: Where is this measure used?
 description: Find every visual, page and report that uses a Power BI column or measure, across all the reports on a semantic model, before you change or delete it.

@@ -116,3 +116,14 @@ export function assertArticle(urlPath, bodySections) {
 
 /** The stylesheets a built page links to. */
 export const sheetsOf = (url) => page(url).querySelectorAll('link[rel="stylesheet"]').map((l) => l.getAttribute("href"));
+
+// Width and height of a JPEG, from its first frame header (SOF0 to SOF15, not DHT, JPG or DAC).
+export function jpegSize(buf) {
+  assert.equal(buf.readUInt16BE(0), 0xffd8, "not a JPEG");
+  for (let i = 2; i < buf.length; ) {
+    const marker = buf[i + 1], len = buf.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)];
+    i += 2 + len;
+  }
+  throw new Error("no frame header in JPEG");
+}

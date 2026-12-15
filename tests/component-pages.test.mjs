@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { exists, fileFor, page } from "./helpers.mjs";
+import { exists, fileFor, jpegSize, page } from "./helpers.mjs";
 const live = JSON.parse(readFileSync(new URL("../src/_data/live.json", import.meta.url), "utf8"));
 const screens = JSON.parse(readFileSync(new URL("../src/_data/liveScreens.json", import.meta.url), "utf8"));
 
@@ -67,12 +67,12 @@ test("structured data names each one, free, with its FAQ and a breadcrumb", () =
   }
 });
 
-test("each page has its own share image, 1200 x 630", () => {
+// 1200 x 630 drawn at 2x, as a JPEG: LinkedIn blurred the 1x PNGs (Adnaan, 15 Dec 2026).
+test("each page has its own share image, 1200 x 630 at 2x", () => {
   for (const c of components()) {
     const og = page(`/${c.slug}/`).querySelector('meta[property="og:image"]').getAttribute("content");
-    assert.equal(og, `https://trailsbi.com/img/og/${c.slug}.png?v=2`);
-    const png = readFileSync(fileFor(`/img/og/${c.slug}.png`));
-    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], `${c.slug}.png`);
+    assert.equal(og, `https://trailsbi.com/img/og/${c.slug}.jpg?v=3`);
+    assert.deepEqual(jpegSize(readFileSync(fileFor(`/img/og/${c.slug}.jpg`))), [2400, 1260], `${c.slug}.jpg`);
   }
 });
 

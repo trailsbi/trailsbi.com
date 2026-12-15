@@ -1,7 +1,7 @@
 ---
 layout: layouts/article.njk
 permalink: /power-bi-column-level-lineage/
-ogImage: /img/og/column-lineage.png
+ogImage: /img/og/column-lineage.jpg
 title: "Column-level lineage in Power BI, from data source to visual"
 question: How do I get column-level lineage in Power BI?
 description: Trace any Power BI column or measure from its data source through tables and measures to every visual and page, offline, with no admin rights or Purview setup.

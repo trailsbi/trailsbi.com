@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { page } from "./helpers.mjs";
+import { jpegSize, page } from "./helpers.mjs";
 import { lineageArt, ART, ogInputsHash } from "../lib/lineage-art.js";
 
 const questions = JSON.parse(readFileSync(new URL("../src/_data/questions.json", import.meta.url), "utf8"));
@@ -23,14 +23,13 @@ test("drawings use ids unique to each drawing", () => {
   assert.equal(new Set(ids).size, ids.length, `duplicate ids: ${ids}`);
 });
 
-test("each live problem page has its own 1200x630 social image", () => {
+test("each live problem page has its own 1200x630 social image, drawn at 2x", () => {
   for (const q of live) {
     const og = page(q.url).querySelector('meta[property="og:image"]').getAttribute("content");
-    assert.equal(og, `https://trailsbi.com/img/og/${q.slug}.png?v=2`, q.url);
-    const file = new URL(`../src/img/og/${q.slug}.png`, import.meta.url);
-    assert.ok(existsSync(file), `missing ${q.slug}.png: run npm run og`);
-    const png = readFileSync(file);
-    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], `${q.slug}.png size`);
+    assert.equal(og, `https://trailsbi.com/img/og/${q.slug}.jpg?v=3`, q.url);
+    const file = new URL(`../src/img/og/${q.slug}.jpg`, import.meta.url);
+    assert.ok(existsSync(file), `missing ${q.slug}.jpg: run npm run og`);
+    assert.deepEqual(jpegSize(readFileSync(file)), [2400, 1260], `${q.slug}.jpg size`);
   }
 });
 

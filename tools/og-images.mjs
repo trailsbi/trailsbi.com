@@ -1,9 +1,11 @@
-// Social images (1200 x 630) for the live problem pages and the component pages, from
+// Social images (1200 x 630, drawn at 2x) for the live problem pages and the component pages, from
 // src/_data/questions.json, src/_data/components.json and a real TrailsBI screenshot for each page
 // (tools/og/shots/<slug>.jpg: the live samples in the dark theme). The look is the TrailsBI Social design
 // system's (Adnaan, 14 Dec 2026): the site's logo top left, a teal topic chip top right, "Free · Open source"
 // bottom left, trailsbi.com in teal bottom right, the dot field (tools/og/dots.js) to every edge.
-// Writes src/img/og/<slug>.png and manifest.json; the build tests fail if the questions change without re-running this.
+// Writes src/img/og/<slug>.jpg and manifest.json; the build tests fail if the questions change without re-running this.
+// Drawn at 2x (2400 x 1260) and saved as JPEG: LinkedIn shrinks a 1200 x 630 PNG into a blurred card, so the
+// Diff, Scan and Lineage cards came out soft (Adnaan, 15 Dec 2026). The page is still laid out at 1200 x 630.
 // Usage: npm run og   (needs Playwright's Chromium: npx playwright install chromium)
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -59,7 +61,7 @@ mkdirSync(out, { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), "trailsbi-og-"));
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 try {
-  const page = await (await browser.newContext({ viewport: { width: 1200, height: 630 }, colorScheme: "light" })).newPage();
+  const page = await (await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2, colorScheme: "light" })).newPage();
   for (const q of images) {
     const file = join(tmp, `${q.slug}.html`);
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><style>${css}</style>
@@ -71,8 +73,8 @@ try {
     await page.goto(pathToFileURL(file).href);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(200);
-    await page.screenshot({ path: fileURLToPath(new URL(`${q.slug}.png`, out)) });
-    console.log(`src/img/og/${q.slug}.png`);
+    await page.screenshot({ path: fileURLToPath(new URL(`${q.slug}.jpg`, out)), type: "jpeg", quality: 90 });
+    console.log(`src/img/og/${q.slug}.jpg`);
   }
 } finally {
   await browser.close();

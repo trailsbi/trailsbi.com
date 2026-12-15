@@ -1,7 +1,7 @@
 ---
 layout: layouts/article.njk
 permalink: /inherited-power-bi-model/
-ogImage: /img/og/inherited-model.png
+ogImage: /img/og/inherited-model.jpg
 title: "Inherited a Power BI model? Understand it before you change it"
 question: Inherited a Power BI model?
 description: Understand an inherited Power BI model before you change it. See every table, measure, relationship and report that depends on it in one offline page.

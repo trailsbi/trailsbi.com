@@ -1,7 +1,7 @@
 ---
 layout: layouts/article.njk
 permalink: /document-power-bi-model/
-ogImage: /img/og/document-model.png
+ogImage: /img/og/document-model.jpg
 title: "Document a Power BI model: every table, column and measure with its DAX"
 question: How do I document a Power BI model?
 description: Document a Power BI semantic model in one offline HTML page, with every table, column, measure and its DAX, the relationships, and the reports that use them.

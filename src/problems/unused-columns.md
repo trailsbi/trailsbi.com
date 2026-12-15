@@ -1,7 +1,7 @@
 ---
 layout: layouts/article.njk
 permalink: /find-unused-columns-measures-power-bi/
-ogImage: /img/og/unused-columns.png
+ogImage: /img/og/unused-columns.jpg
 title: "Find Power BI columns and measures no report uses"
 question: Which columns and measures can I safely remove?
 description: Find the columns, measures and tables that no visual, filter or used measure depends on, across every report on a Power BI semantic model.

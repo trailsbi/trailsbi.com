@@ -1,7 +1,7 @@
 ---
 layout: layouts/article.njk
 permalink: /power-bi-impact-analysis-rename-delete/
-ogImage: /img/og/rename-impact.png
+ogImage: /img/og/rename-impact.jpg
 title: "What breaks if I rename or delete a Power BI field?"
 question: What breaks if I rename or delete this field?
 description: "See every visual a rename or delete would break, across all reports on a Power BI model, including visuals already showing missing-field errors."
