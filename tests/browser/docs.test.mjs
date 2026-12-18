@@ -151,7 +151,7 @@ for (const [w, cols] of [[1440, 2], [1100, 2], [820, 2], [390, 1], [320, 1]]) {
         search: [Math.round(box(document.getElementById("docs-search")).height), Math.round(box(document.getElementById("docs-search")).width), Math.round(box(document.querySelector(".docs-main")).width), box(document.getElementById("docs-search")).bottom < box(big[0]).top],
       };
     });
-    assert.deepEqual(r.n, [2, 8, 4]); // Scan 1, Lineage's six views (the user, 9 Dec 2026), Diff 1
+    assert.deepEqual(r.n, [2, 8, 6]); // Scan 1, Lineage's six views (the user, 9 Dec 2026), Diff 1; list +2: Python, MCP for Agents (1.9.3)
     assert.deepEqual(r.cols, [cols, cols]);
     assert.deepEqual(r.near, [], "a small card's drawing has the same space on both sides, 20px or more");
     assert.equal(r.heights, 1, "the small cards differ in height");

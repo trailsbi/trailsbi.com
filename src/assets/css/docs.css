@@ -24,7 +24,7 @@
 .docs-nav h2 { margin: 12px 0 2px; color: var(--muted); font: 600 13.5px var(--sans); letter-spacing: 0; }
 .docs-nav h2:first-child { margin-top: 0; }
 .docs-nav ul { list-style: none; margin: 0; padding: 0; }
-.docs-nav a { display: block; padding: 4px 10px; border-left: 1px solid var(--line); color: var(--ink-2); text-decoration: none; line-height: 1.4; }
+.docs-nav a { display: block; padding: 3.5px 10px; border-left: 1px solid var(--line); color: var(--ink-2); text-decoration: none; line-height: 1.4; }
 .docs-nav a:hover { color: var(--ink); text-decoration: underline; }
 .docs-nav a[aria-current="page"] { border-left-color: var(--teal); color: var(--ink); font-weight: 600; }
 .docs-toc { display: none; font-size: var(--fs-small); }
