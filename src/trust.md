@@ -14,7 +14,7 @@ breadcrumbs: [{ name: Trust, url: /trust/ }]
 
 <h2>In short</h2>
 <ul>
-  <li><strong>Offline.</strong> No network calls, no telemetry, no sign-in.</li>
+  <li><strong>Offline.</strong> No network calls, no telemetry, no sign-in. The one exception is <code>trailsbi.fabric</code> in Python, which reads a Fabric workspace only when you call it.</li>
   <li><strong>Metadata only.</strong> It reads your model and report files, never imported data such as <code>cache.abf</code>.</li>
   <li><strong>Read-only.</strong> It changes nothing in your project, unless you run <code>--embed</code>.</li>
   <li><strong>Nothing to install around it.</strong> No admin rights, no registry changes, no packages beyond Python's own.</li>
@@ -22,7 +22,7 @@ breadcrumbs: [{ name: Trust, url: /trust/ }]
 </ul>
 
 <h2>What it reads</h2>
-<p>The files of your semantic models and reports, the Power Query and DAX in them, and the Git commit and branch. It never reads imported data, and never connects to the Power BI service, a gateway or any tenant API.</p>
+<p>The files of your semantic models and reports, the Power Query and DAX in them, and the Git commit and branch. It never reads imported data, and never connects to the Power BI service, a gateway or any tenant API, except when you call <code>trailsbi.fabric</code>: it reads the definitions of a workspace's models and reports through the Fabric API with your own sign-in, and writes nothing to the workspace.</p>
 <details class="more-facts">
   <summary>The details</summary>
   <ul>
