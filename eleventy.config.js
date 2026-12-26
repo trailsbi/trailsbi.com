@@ -1,6 +1,6 @@
 // Eleventy configuration for trailsbi.com. Input src/, output _site/.
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import yaml from "js-yaml";
 import markdownIt from "markdown-it";
@@ -14,6 +14,7 @@ import { bundleName, bundles } from "./lib/css-bundles.js";
 import { externalLinks } from "./lib/external-links.js";
 import { phoneImages } from "./lib/phone-images.js";
 import { llmsSections } from "./lib/llms.js";
+import { htmlToMarkdown, markdownUrl } from "./lib/markdown-copy.js";
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -128,6 +129,21 @@ export default function (eleventyConfig) {
     items.filter((i) => i.url && !i.data.draft && !i.data.eleventyExcludeFromCollections && i.url !== "/404.html"),
   );
   eleventyConfig.addFilter("llmsSections", llmsSections);
+
+  // A Markdown copy of each listed page, for agents (lib/markdown-copy.js). A page's head links its copy
+  // (partials/head.njk); after the build, each page with that link gets its copy written where it points.
+  eleventyConfig.addFilter("markdownUrl", markdownUrl);
+  eleventyConfig.on("eleventy.after", ({ dir, results }) => {
+    const site = JSON.parse(readFileSync(new URL("./src/_data/site.json", import.meta.url), "utf8"));
+    for (const r of results ?? []) {
+      if (!r.outputPath?.endsWith(".html")) continue;
+      const href = /<link rel="alternate" type="text\/markdown" href="([^"]+)">/.exec(r.content)?.[1];
+      if (!href) continue;
+      const file = join(dir.output, href);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, htmlToMarkdown(r.content, { url: r.url, site: site.url }));
+    }
+  });
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

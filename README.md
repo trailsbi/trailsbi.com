@@ -38,6 +38,7 @@ Every visual change in the tool's `CHANGELOG.md` has an image on `/changelog/`. 
 - `src/samples/live/`: generated TrailsBI reports, copied byte for byte. Never edit them.
 - `src/_data/quotes.json`: every community quote on the site. Only quotes checked on the live page go in.
 - `src/_data/roadmap.yml`: the public roadmap.
+- `lib/markdown-copy.js`: the Markdown copy of each page for agents (`/setup/` gets `/setup.md`), written after the build, linked from each page's head and listed in `llms.txt`.
 - `tools/sync-icons.mjs`: refreshes `src/_data/icons.json` from the tool's icons and colours.
 - `docs/superpowers/`: the redesign's design document and plan (not published).
 

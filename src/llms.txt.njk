@@ -8,11 +8,13 @@ eleventyExcludeFromCollections: true
 
 TrailsBI has three tools. Lineage maps every field from data source to visual, finds unused columns and measures, and checks model health and AI readiness. Scan finds passwords, keys and tokens in a Power BI project. Diff compares two versions of a project and says which visuals a change breaks. Nothing is uploaded: the tools read files on disk and need no Power BI sign-in. A custom visual shows the same views inside Power BI.
 
+Every page listed below has a Markdown copy of its text, linked after it as "Markdown": the page's address without its last slash and with .md added, such as {{ site.url }}/setup.md for {{ site.url }}/setup/ ({{ site.url }}/index.md for the home page).
+
 TrailsBI is looking for design partners: Power BI teams who try it on their own models and shape what comes next. Book a call at {{ site.partnerBooking }} or write to {{ site.partnerEmail }}.
 {% for section in collections.all | listed | llmsSections %}
 ## {{ section.name }}
 {% for p in section.pages %}
-- [{{ p.title | safe }}]({{ site.url }}{{ p.url }}){% if p.description %}: {{ p.description | safe }}{% endif %}
+- [{{ p.title | safe }}]({{ site.url }}{{ p.url }}){% if p.description %}: {{ p.description | safe }}{% endif %}{% if p.markdown %} ([Markdown]({{ site.url }}{{ p.markdown }})){% endif %}
 {%- endfor %}
 {% endfor %}
 ## Source

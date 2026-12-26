@@ -23,6 +23,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="TrailsBI blog" href="/blog/feed.xml">
+{#- What the audit's Link headers would say, in HTML, because GitHub Pages can't send headers (Adnaan, 26 Dec 2026):
+    the sitemap, and /llms.txt as the description of the whole site for agents. #}
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="describedby" type="text/plain" title="llms.txt" href="/llms.txt">
+{#- The page's Markdown copy, for agents (lib/markdown-copy.js): the pages llms.txt lists. GitHub Pages can't
+    answer Accept: text/markdown, so this link is how an agent finds it (Adnaan, 26 Dec 2026). #}
+{%- if page.outputPath and page.outputPath.endsWith(".html") and not draft and not eleventyExcludeFromCollections and page.url != "/404.html" %}
+<link rel="alternate" type="text/markdown" href="{{ page.url | markdownUrl }}">
+{%- endif %}
 <link rel="preload" href="/assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 {#- Pages of the site that keep the docs menu also need docs.css. #}
 {%- set sheets = extraCss or [] %}{% if page.url in docs.linked and "docs.css" not in sheets %}{% set sheets = sheets.concat(["docs.css"]) %}{% endif %}
