@@ -67,7 +67,7 @@
         "kind": "plain"
       },
       {
-        "text": "  Health: 2 new errors, 5 new warnings, 1 new info",
+        "text": "  Health: 2 new errors, 4 new warnings",
         "kind": "plain"
       },
       {
@@ -153,7 +153,7 @@
         "kind": "sum"
       },
       {
-        "text": "  Health: 24 of 79 rules have findings · 6 errors, 102 warnings, 20 info",
+        "text": "  Health: 21 of 79 rules have findings · 5 errors, 88 warnings, 17 info",
         "kind": "plain"
       },
       {

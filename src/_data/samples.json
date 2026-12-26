@@ -74,13 +74,13 @@
     "img": "/samples/img/cma-health.jpg",
     "label": "Health",
     "sub": "Best Practice Analyzer and lineage checks",
-    "caption": "79 Best Practice Analyzer and lineage rules: 6 errors, including the missing sort field, and 102 warnings to work through."
+    "caption": "79 Best Practice Analyzer and lineage rules: 5 errors, including the missing sort field, and 88 warnings to work through."
    },
    {
     "img": "/samples/img/cma-ai.jpg",
     "label": "AI Readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 42%: technical names on visible objects, duplicate column names across tables and no AI instructions yet."
+    "caption": "AI Readiness Score at 38%: technical names on visible objects, duplicate column names across tables and no AI instructions yet."
    },
    {
     "img": "/samples/img/cma-export.jpg",
@@ -111,11 +111,11 @@
     "label": "visuals"
    },
    {
-    "n": "128",
+    "n": "110",
     "label": "BPA findings"
    },
    {
-    "n": "42%",
+    "n": "38%",
     "label": "AI Readiness Score"
    }
   ],
@@ -204,13 +204,13 @@
     "img": "/samples/img/hr-health.jpg",
     "label": "Health",
     "sub": "Best Practice Analyzer and lineage checks",
-    "caption": "14 errors and 103 warnings, from unqualified column references to auto-created measures with no format string."
+    "caption": "14 errors and 83 warnings, from unqualified column references to auto-created measures with no format string."
    },
    {
     "img": "/samples/img/hr-ai.jpg",
     "label": "AI Readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 54%, the second best of the five samples."
+    "caption": "AI Readiness Score at 50%, the second best of the five samples."
    },
    {
     "img": "/samples/img/hr-export.jpg",
@@ -241,11 +241,11 @@
     "label": "visuals"
    },
    {
-    "n": "210",
+    "n": "157",
     "label": "BPA findings"
    },
    {
-    "n": "54%",
+    "n": "50%",
     "label": "AI Readiness Score"
    }
   ],
@@ -371,7 +371,7 @@
     "label": "visuals"
    },
    {
-    "n": "189",
+    "n": "175",
     "label": "BPA findings"
    },
    {
@@ -470,7 +470,7 @@
     "img": "/samples/img/ra-ai.jpg",
     "label": "AI Readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 42%."
+    "caption": "AI Readiness Score at 38%."
    },
    {
     "img": "/samples/img/ra-export.jpg",
@@ -501,11 +501,11 @@
     "label": "visuals"
    },
    {
-    "n": "194",
+    "n": "152",
     "label": "BPA findings"
    },
    {
-    "n": "42%",
+    "n": "38%",
     "label": "AI Readiness Score"
    }
   ],
@@ -542,7 +542,7 @@
   "findings": [
    {
     "tag": "Unused",
-    "html": "<code>ClusterMappingTable 2</code> is a calculated table that nothing on any page uses. Along with it, 18 measures and 45 columns are unused."
+    "html": "<code>ClusterMappingTable 2</code> is a calculated table that nothing on any page uses. Along with it, 18 measures and 32 columns are unused."
    },
    {
     "tag": "Warning",
@@ -550,7 +550,7 @@
    },
    {
     "tag": "Warning",
-    "html": "The Date table is calculated but not marked as a date table, which affects time-intelligence functions."
+    "html": "6 measures divide with <code>/</code>, for example <code>[Gross Margin This Year]/[Sales TY]</code>. <code>DIVIDE</code> would handle months with no sales."
    }
   ],
   "views": [
@@ -594,7 +594,7 @@
     "img": "/samples/img/ss-health.jpg",
     "label": "Health",
     "sub": "Best Practice Analyzer and lineage checks",
-    "caption": "141 warnings, mostly unused measures and columns that could be removed to slim the model."
+    "caption": "132 warnings, mostly unused measures and columns that could be removed to slim the model."
    },
    {
     "img": "/samples/img/ss-ai.jpg",
@@ -631,7 +631,7 @@
     "label": "visuals"
    },
    {
-    "n": "159",
+    "n": "150",
     "label": "BPA findings"
    },
    {

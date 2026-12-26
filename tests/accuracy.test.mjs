@@ -18,7 +18,8 @@ function prose(urlPath) {
 
 test("no quotation of 7 or more words outside the verified quote blocks", () => {
   const found = [];
-  for (const u of pages().filter((x) => !SKIP.has(x))) {
+  // Rule pages quote sample questions, descriptions and Power BI messages, never people.
+  for (const u of pages().filter((x) => !SKIP.has(x) && !x.startsWith("/rules/"))) {
     for (const m of prose(u).matchAll(/[“"]([^”"]{10,})[”"]/g)) {
       if (UI_STRINGS.includes(m[1].trim())) continue;
       if (UI_STRINGS.includes(m[1].trim())) continue;

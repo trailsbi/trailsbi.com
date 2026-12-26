@@ -37,3 +37,14 @@ related:
 - The foundations Copilot relies on: Q&A switched on, explicit measures, a star schema, a marked date table.
 - Then naming and AI instructions, grouped so you can work through them in order.
 - One score from 0 to 100% for structural readiness. It can't run Copilot, so test with real questions too.
+
+{% if docs.rules.length %}## How to fix a finding
+
+Point at a rule and select the wrench, **How to fix it**. To keep the icons in view, turn off **Show actions on hover only** under **View options**. The wrench opens that rule's page: what it checks, why it matters, an example, the steps to fix it and when to leave it. [See all the rules](/rules/#ai-readiness-rules).
+
+## By rule or by item
+
+**By rule** lists each rule with what breaks it. **By item** turns that round: each semantic model, its tables, and the columns and measures in them, with the rules that each one breaks. Use it to fix a model one table at a time.
+
+The search box looks in both, for rules, models, tables, columns and measures.
+{% endif %}

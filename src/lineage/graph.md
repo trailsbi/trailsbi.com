@@ -45,6 +45,8 @@ related:
 
 The Map shows the lineage in columns, from sources on the left to pages on the right. Graph shows the same items and links as one network, with the sources in the middle and pages and visuals on the outside. Both use the same filters, search and selection, so an item selected in one stays selected in the other.
 
+In a workspace with many reports, the pages go on several circles so the graph stays compact.
+
 ## Filters and search
 
 Type filters hide whole kinds of item: parameters, queries, sources, tables, columns, measures, visuals and pages. Search finds any name across the whole project.

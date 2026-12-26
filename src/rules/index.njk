@@ -1,0 +1,44 @@
+---
+layout: layouts/docs.njk
+extraCss: [pages.css, docs.css]
+pagination: { data: docs.ruleIndex, size: 1, alias: doc, addAllPagesToCollections: true }
+permalink: /rules/
+title: Health and AI Readiness rules for Power BI | TrailsBI
+question: Health and AI Readiness rules
+description: Every rule that TrailsBI checks in a Power BI project, with what it looks for, why it matters, an example and how to fix it.
+breadcrumbs: [{ name: Docs, url: /docs/ }, { name: Rules, url: /rules/ }]
+---
+{#- Every rule of docs/rules/rules.json. rules.js shows the filter; without it the list is all there. -#}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a> / Rules</nav>
+<h1>Rules</h1>
+<p class="lede">The {{ doc.count }} rules behind the <a href="/lineage/health/">Health</a> and <a href="/lineage/ai-readiness/">AI Readiness</a> views. Each has a page with an example and how to fix it.</p>
+<div class="rule-filter" id="rule-filter" hidden>
+  <label class="vh" for="rule-q">Search the rules</label>
+  <input id="rule-q" type="search" placeholder="Search by name, ID or what it's about" autocomplete="off" spellcheck="false">
+  <label class="vh" for="rule-view">View</label>
+  <select id="rule-view">
+    <option value="">Both views</option>
+    {%- for v in doc.views %}
+    <option value="{{ v.view }}">{{ v.name }}</option>
+    {%- endfor %}
+  </select>
+  <label class="vh" for="rule-sev">Severity</label>
+  <select id="rule-sev"><option value="">Any severity</option><option value="error">Error</option><option value="warning">Warning</option><option value="info">Info</option></select>
+</div>
+<p class="rule-count" id="rule-count" role="status"></p>
+{%- for v in doc.views %}{% if v.count %}
+<section class="rule-view" data-view="{{ v.view }}">
+  <h2 id="{{ v.id }}">{{ v.name }}</h2>
+  {%- for c in v.categories %}
+  <div class="rule-cat">
+    <h3 id="{{ c.id }}">{{ c.name }}</h3>
+    <ul class="rule-list">
+      {%- for r in c.rules %}
+      <li data-sev="{{ r.severity }}" data-id="{{ r.id }}"><div><a href="{{ r.url }}">{{ r.title }}</a><span class="sev sev-{{ r.severity }}">{{ r.severity | capitalize }}</span></div><p>{{ r.description }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</section>
+{%- endif %}{% endfor %}
+<script src="/assets/js/rules.js"></script>

@@ -36,6 +36,7 @@ related:
 - Each page as a canvas preview, with page, report and visual-level filters.
 - Each visual's fields by role: values, axis, legend, sort, filters and formatting.
 - Measures defined in the report itself (thin reports), shown apart from the model's measures.
+- **View options** hides shapes, images, buttons and text boxes when you only want the data visuals.
 
 ## Missing fields
 

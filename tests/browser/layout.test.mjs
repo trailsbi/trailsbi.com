@@ -760,3 +760,18 @@ for (const u of ["/scan/", "/lineage/", "/diff/"]) test(`${u} title: the found w
   assert.ok(r.gap < 1, `the stroke is ${r.gap}px off the fill's bottom`);
   await context.close();
 });
+
+// Google renders a page in a viewport thousands of pixels tall. A section sized to the screen grew with it and its
+// centred text sat far below the header, so Search Console's live test showed a blank page (the user, 20 Dec 2026).
+for (const [w, h] of [[412, 8000], [1024, 9300]]) {
+  test(`a search engine's ${w}x${h} viewport: each page opens on its title, and no section grows with the viewport`, async () => {
+    for (const u of ["/", "/lineage/", "/diff/", "/scan/"]) {
+      const { page, context } = await open(u, { viewport: { width: w, height: h } });
+      const r = await page.evaluate(() => ({ h1: document.querySelector("h1").getBoundingClientRect().top,
+        tall: [...document.querySelectorAll("main > section")].filter((s) => s.offsetHeight >= innerHeight - 65).map((s) => s.className) }));
+      assert.ok(r.h1 < 700, `${u}: the title starts ${Math.round(r.h1)}px down`);
+      assert.deepEqual(r.tall, [], `${u}: sections as tall as the viewport`);
+      await context.close();
+    }
+  });
+}

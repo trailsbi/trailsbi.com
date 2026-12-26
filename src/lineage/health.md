@@ -38,6 +38,16 @@ related:
 - Lineage checks the rules can't do on their own: columns, measures, tables and calculation groups not referenced in the reports, fields missing from the model, and measures defined in reports rather than the model.
 - Each finding lists the tables, columns and measures it is about. Select one to see it in the Lineage view.
 
-## How findings are grouped
+{% if docs.rules.length %}## How to fix a finding
+
+Point at a rule and select the wrench, **How to fix it**. To keep the icons in view, turn off **Show actions on hover only** under **View options**. The wrench opens that rule's page: what it checks, why it matters, an example, the steps to fix it and when to leave it. [See all the rules](/rules/).
+
+## By rule or by item
+
+**By rule** lists each rule with what breaks it. **By item** turns that round: each semantic model, its tables, and the columns and measures in them, with the rules that each one breaks. Use it to fix a model one table at a time.
+
+The search box looks in both, for rules, models, tables, columns and measures.
+
+{% endif %}## How findings are grouped
 
 Findings are grouped by category and severity, so you can work through the important ones first. Measures count toward their home table, so a measures table is never suggested for deletion.

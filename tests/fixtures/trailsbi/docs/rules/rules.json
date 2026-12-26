@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "id": "A_(B)_RULE", "slug": "a-b-rule", "name": "Name things", "category": "Naming", "severity": "warning", "view": "health", "source": "bpa", "needsStatistics": true, "scored": false },
+    { "id": "AI_THING", "slug": "ai-thing", "name": "Describe things", "category": "Descriptions", "severity": "info", "view": "ai", "source": "ai", "needsStatistics": false, "scored": false }
+  ]
+}

@@ -25,11 +25,11 @@ breadcrumbs: [{ name: Changelog, url: /changelog/ }]
       <div class="release" id="{{ r.anchor }}">
         {%- for c in r | releaseChanges(changelogImages) %}
         <div class="change">
-          {%- if c.title %}<h3 id="{{ c.id }}"><a href="#{{ c.id }}">{{ c.titleHtml | safe }}</a></h3>{% endif %}
-          {{ c.html | safe }}
+          {%- if c.title %}<h3 id="{{ c.id }}"><a href="#{{ c.id }}">{{ c.titleHtml | safe }}</a></h3>{% endif -%}
+          {{- c.html | trim | safe }}
           {%- if c.image %}
           <a class="change-img" href="/img/changelog/{{ c.image.file }}"><img src="/img/changelog/{{ c.image.file }}" alt="{{ c.image.alt }}" width="{{ c.image.width }}" height="{{ c.image.height }}" loading="lazy" decoding="async"></a>
-          {%- endif %}
+          {%- endif -%}
         </div>
         {%- endfor %}
       </div>

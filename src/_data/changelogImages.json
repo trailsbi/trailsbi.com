@@ -1,4 +1,8 @@
 [
+  { "version": "1.9.5", "start": "Summary", "file": "summary.jpg", "alt": "The Summary view of two workspaces: how many models, tables, columns, measures, reports and visuals there are, and how they are spread.", "width": 1600, "height": 1029 },
+  { "version": "1.9.5", "start": "Rule pages", "file": "rule-page.jpg", "alt": "The page of the rule Use the DIVIDE function for division on trailsbi.com, with what it checks.", "width": 1600, "height": 900 },
+  { "version": "1.9.2", "start": "Design partners", "file": "design-partners.jpg", "alt": "The About box of TrailsBI Lineage 1.9.2, with the Design Partners link.", "width": 1600, "height": 900 },
+  { "version": "1.9.0", "start": "Header", "file": "header-three-tools.jpg", "alt": "The tops of the Lineage, Scan and Diff pages, each with the TrailsBI logo, the tool's name and the title in the same place.", "width": 1600, "height": 900 },
   { "version": "1.8.0", "start": "Diff", "file": "diff.jpg", "alt": "The page of trailsbi diff for Microsoft's Store Sales sample: one visual breaks, and the renamed and rewritten measures are listed.", "width": 1600, "height": 900 },
   { "version": "1.8.0", "start": "Scan", "file": "scan.jpg", "alt": "The page of trailsbi scan: a key, a password and a token found in queries, showing only their first two characters, with the file and line.", "width": 1600, "height": 900 },
   { "version": "1.7.1", "start": "--embed adds the TrailsBI visual 1.4.0", "file": "visual-1-4.jpg", "alt": "The TrailsBI visual 1.4.0 with the Filter chip in its toolbar and the new Health cards.", "width": 1600, "height": 900 },

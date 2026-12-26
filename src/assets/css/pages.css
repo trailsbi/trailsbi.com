@@ -48,8 +48,10 @@
 :is(.tool-page, .home) .hero .hero-note { max-width: 640px; margin: 48px auto 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.6; } /* Offline and private (the user, 8 Dec 2026) */
 .tool-page .hero .tool-h { justify-content: center; }
 .tool-page .sample-frame { display: block; width: 100%; height: 1400px; border: 1px solid var(--line); background: var(--paper); }
-/* The hero fills the screen under the 65px header on every screen, phones too (the user, 8 Dec 2026). */
-.tool-page main > .hero { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 65px); box-sizing: border-box; }
+/* The hero fills the screen under the 65px header on every screen, phones too (the user, 8 Dec 2026). Every screen-tall
+   section is capped by the width (phones 240vw, laptops 100vw): search engines render in a viewport thousands of
+   pixels tall, where an uncapped hero pushes its text out of sight (20 Dec 2026). */
+.tool-page main > .hero { display: flex; flex-direction: column; justify-content: center; min-height: calc(min(100svh, 240vw) - 65px); box-sizing: border-box; }
 .tool-page main > .hero > .wrap { width: 100%; }
 .tool-text { min-width: 0; container-type: inline-size; }
 :is(.sec, .hero) .tool-h { display: flex; align-items: center; gap: 0.3em; margin: 0 0 20px; white-space: nowrap; font-size: min(var(--fs-display), 12.5cqi); font-weight: 700; line-height: 1.06; }
@@ -376,8 +378,8 @@
   html:has(body.home) { scroll-snap-type: y mandatory; }
   .home main > section { display: flex; flex-direction: column; justify-content: center; margin: 0; padding-block: 56px; scroll-snap-align: start; }
   .home main > section > .wrap { width: 100%; }
-  .home main > :is(.demo, .sec):not(.fit) { min-height: 100vh; }
-  .home main > .hero { min-height: calc(100vh - 65px); scroll-snap-align: none; } /* the header above it is the snap point, so it stays in view */
+  .home main > :is(.demo, .sec):not(.fit) { min-height: min(100vh, 100vw); }
+  .home main > .hero { min-height: calc(min(100vh, 100vw) - 65px); scroll-snap-align: none; } /* the header above it is the snap point, so it stays in view */
   .home .foot { margin-top: 0; scroll-snap-align: end; }
   .home .top { scroll-snap-align: start; }
 }
@@ -387,7 +389,7 @@
   html:has(body.tool-page) { scroll-snap-type: y mandatory; }
   .tool-page main > section { display: flex; flex-direction: column; justify-content: center; margin: 0; padding-block: 56px; scroll-snap-align: start; }
   .tool-page main > section > .wrap { width: 100%; }
-  .tool-page main > .hero { min-height: calc(100vh - 65px); padding-block: 40px; scroll-snap-align: none; } /* the header above it is the snap point */
+  .tool-page main > .hero { min-height: calc(min(100vh, 100vw) - 65px); padding-block: 40px; scroll-snap-align: none; } /* the header above it is the snap point */
   .tool-page .foot { margin-top: 0; scroll-snap-align: end; }
   .tool-page .top { scroll-snap-align: start; }
 }
@@ -433,8 +435,8 @@
 
 @media (min-width: 1024px) and (min-height: 640px) {
   /* A screen tall, the screenshot right under the text, as large as the rest of the screen allows (the user, 8 Dec 2026). */
-  .tool-page main > .tour.live { min-height: 100vh; box-sizing: border-box; }
-  .tool-page main > .demo { min-height: 100vh; box-sizing: border-box; } /* See it in Action too */
+  .tool-page main > .tour.live { min-height: min(100vh, 100vw); box-sizing: border-box; }
+  .tool-page main > .demo { min-height: min(100vh, 100vw); box-sizing: border-box; } /* See it in Action too */
   .tour.live { --tour-time: 7s; --tour-chrome: 262px; }
   .tour.live .tour-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "side" "view"; container-type: inline-size; }
   /* The names and the text: a grid of five columns; each view's name in the first row, the selected

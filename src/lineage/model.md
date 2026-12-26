@@ -36,6 +36,7 @@ related:
 - Every table, column, measure, calculation group, hierarchy, partition, parameter and relationship in the model.
 - The DAX or Power Query (M) of each item, with function help when you point at a function.
 - Calculated columns and tables marked apart from data columns.
+- Tables sorted by most Power Query steps, columns, calculated columns or measures, to find the heavy ones first.
 
 ## Relationship diagram
 

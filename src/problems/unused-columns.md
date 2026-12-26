@@ -29,7 +29,7 @@ faq:
   - q: Does removing these columns improve report performance?
     a: Not necessarily. The engine stores columns compressed and only reads the ones a query asks for, so removing a column nobody uses mostly shrinks the model and makes it easier to understand. Practitioners have reported large size cuts with no change in refresh time. The safer reason to clean up is clarity, a smaller model and fewer surprises.
   - q: What about columns used only in relationships?
-    a: TrailsBI lists relationship keys with a note, because nothing on a page uses them directly. Keep them if the relationship filters a table your reports use.
+    a: They count as used, so they aren't listed. Removing a key would remove its relationship.
   - q: A measure is only used by another measure. Is it listed?
     a: No. TrailsBI follows DAX dependencies to the visuals, so a measure that feeds a used measure counts as used.
   - q: What about report-level measures in thin reports?
@@ -62,4 +62,4 @@ TrailsBI reads the model and every report you give it, then marks every column, 
    {{ cmd("cmd-unused", 'trailsbi lineage "D:\\Git\\Sales workspace" --model "Sales" --with-reports') | safe }}
 3. Open the Health view. Each finding lists the fields it is about; select one to see it in the Lineage view and confirm nothing depends on it.
 
-Calculated columns are marked, so you can see which ones cost refresh time, and relationship keys carry a note so you don't remove a key a relationship still needs.
+Calculated columns are marked, so you can see which ones cost refresh time. Relationship keys count as used, so you won't be told to remove a key a relationship still needs.

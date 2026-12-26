@@ -122,7 +122,7 @@ test("search has the text of every section, with where it is", () => {
 
 test("a trailsbi without docs has none", () => {
   const dir = changed((d) => rmSync(d, { recursive: true }));
-  assert.deepEqual(readDocs(dir, OPTS), { pages: [], sections: [], search: [], home: [], linked: [] });
+  assert.deepEqual(readDocs(dir, OPTS), { pages: [], sections: [], search: [], home: [], linked: [], rules: [], ruleIndex: [] });
   rmSync(dir, { recursive: true });
 });
 

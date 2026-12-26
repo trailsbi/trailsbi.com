@@ -151,7 +151,7 @@ for (const [w, cols] of [[1440, 2], [1100, 2], [820, 2], [390, 1], [320, 1]]) {
         search: [Math.round(box(document.getElementById("docs-search")).height), Math.round(box(document.getElementById("docs-search")).width), Math.round(box(document.querySelector(".docs-main")).width), box(document.getElementById("docs-search")).bottom < box(big[0]).top],
       };
     });
-    assert.deepEqual(r.n, [2, 8, 6]); // Scan 1, Lineage's six views (the user, 9 Dec 2026), Diff 1; list +2: Python, MCP for Agents (1.9.3)
+    assert.deepEqual(r.n, [2, 8, 7]); // Scan 1, Lineage's six views (the user, 9 Dec 2026), Diff 1; list +2: Python, MCP for Agents (1.9.3); +1: Rules
     assert.deepEqual(r.cols, [cols, cols]);
     assert.deepEqual(r.near, [], "a small card's drawing has the same space on both sides, 20px or more");
     assert.equal(r.heights, 1, "the small cards differ in height");
@@ -249,7 +249,7 @@ for (const w of [861, 900, 1024]) {
 test("docs: the menu's scrollbar is a thin bar without a background or arrows, and takes no room from the text", { skip }, async () => {
   const browser = await chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] }); // Playwright hides them
   const r = {};
-  for (const height of [1000, 480]) {
+  for (const height of [1040, 480]) {
     const page = await browser.newPage({ viewport: { width: 1280, height } });
     await page.goto(ctx.base + PAGE);
     r[height] = await page.evaluate(() => {
@@ -262,8 +262,8 @@ test("docs: the menu's scrollbar is a thin bar without a background or arrows, a
     });
   }
   await browser.close();
-  assert.deepEqual([r[1000].scrolls, r[480].scrolls], [false, true]);
+  assert.deepEqual([r[1040].scrolls, r[480].scrolls], [false, true]);
   assert.ok(r[480].bar > 0 && r[480].bar <= 6, `the bar is ${r[480].bar}px wide`);
   assert.deepEqual([r[480].track, r[480].buttons], ["rgba(0, 0, 0, 0)", "none"]);
-  assert.ok(r[480].lines <= r[1000].lines, "a label wraps because of the bar");
+  assert.ok(r[480].lines <= r[1040].lines, "a label wraps because of the bar");
 });
