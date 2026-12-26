@@ -71,12 +71,20 @@
     "heading": "Privacy & Trust",
     "links": [
       {
+        "text": "About",
+        "href": "/about/"
+      },
+      {
         "text": "Trust",
         "href": "/trust/"
       },
       {
         "text": "Privacy",
         "href": "/privacy/"
+      },
+      {
+        "text": "Terms",
+        "href": "/terms/"
       },
       {
         "text": "Support",

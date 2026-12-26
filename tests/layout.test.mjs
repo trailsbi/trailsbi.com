@@ -38,7 +38,7 @@ test("footer has four link columns, trademark and version link", () => {
   const heads = footer.querySelectorAll("h2, h3, h4").map((h) => h.text.trim());
   assert.deepEqual(heads, ["Product", "Resources", "Compare", "Privacy & Trust"]);
   const cols = footer.querySelectorAll(".cols > div:not(.about)").map((c) => c.querySelectorAll("a").map((a) => a.text.trim()));
-  assert.deepEqual(cols, [["Scan", "Lineage", "Diff", "Samples", "Power BI Visual", "Changelog"], ["Installation", ...(DOCS ? ["Docs"] : []), "Articles", "Feedback", "Design Partners"], ["Power BI Lineage", "Measure Killer"], ["Trust", "Privacy", "Support", "Contact"]]);
+  assert.deepEqual(cols, [["Scan", "Lineage", "Diff", "Samples", "Power BI Visual", "Changelog"], ["Installation", ...(DOCS ? ["Docs"] : []), "Articles", "Feedback", "Design Partners"], ["Power BI Lineage", "Measure Killer"], ["About", "Trust", "Privacy", "Terms", "Support", "Contact"]]);
   assert.equal(footer.querySelector(".about p").text.trim(), "End-to-end Data Lineage, Model Health and AI Readiness for Power BI");
   assert.ok(footer.text.replace(/\s+/g, " ").includes(TRADEMARK));
   assert.ok(footer.querySelector('a[href="/changelog/"]'), "no version link to /changelog/");
