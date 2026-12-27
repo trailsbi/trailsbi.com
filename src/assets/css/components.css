@@ -1,25 +1,27 @@
 /* Shared components from DESIGN.md. */
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--ink); color: var(--paper); font: 600 15px/1 var(--sans); white-space: nowrap; text-decoration: none; cursor: pointer; }
-.btn:hover { background: var(--ink-2); border-color: var(--ink-2); }
-.btn.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
-.btn.quiet:hover { border-color: var(--ink); }
-.btn.small { height: 36px; padding: 0 14px; font-size: 14px; }
+/* The site's .btn is the 2.0 button (tb-btn in trailsbi.css) at the website's 44px: primary is the near-black
+   brand fill (white in dark), quiet the outlined surface button. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--tb-radius-md); background: var(--tb-brand); color: var(--tb-brand-text); font: 500 15px/1 var(--sans); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--tb-duration-fast) var(--tb-ease-standard), border-color var(--tb-duration-fast) var(--tb-ease-standard); }
+.btn:hover { background: color-mix(in srgb, var(--tb-brand) 86%, var(--tb-surface)); color: var(--tb-brand-text); }
+.btn.quiet { background: var(--tb-surface); color: var(--tb-text-emphasis); border-color: var(--tb-border); box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+.btn.quiet:hover { background: var(--tb-surface-muted); border-color: var(--tb-border-control); }
+.btn.small { height: 38px; padding: 0 14px; font-size: 14px; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
 
 /* Command box */
-.cmd { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; min-height: 42px; padding: 4px 6px 4px 12px; border: 1px solid var(--line); background: var(--paper-2); }
-.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 15px; color: var(--ink); }
-.cmd .copy { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink-2); font: 500 13px var(--sans); cursor: pointer; }
-.cmd .copy:hover { border-color: var(--ink); color: var(--ink); }
+.cmd { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; min-height: 44px; padding: 4px 6px 4px 14px; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md); background: var(--tb-surface-subtle); }
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 14px; color: var(--ink); }
+.cmd .copy { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--tb-radius-md); background: transparent; color: var(--tb-text-subtle); font: 500 13px var(--sans); cursor: pointer; }
+.cmd .copy:hover { background: var(--tb-surface-emphasis); color: var(--ink); }
 /* Copy is an icon (the user, 8 Dec 2026). Copied: a teal tick in place of the icon, so the button keeps its size (site.js sets .done). */
 .copy { position: relative; }
 .copy.done, .copy.done:hover { color: transparent; } /* the icon draws in currentColor */
 .copy.done::after { content: ""; position: absolute; left: 50%; top: 46%; width: 5px; height: 10px; border: solid var(--teal); border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg); }
-.pm { display: inline-flex; flex: none; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
-.pm button { border: 0; border-radius: 3px; padding: 3px 8px; background: transparent; color: var(--muted); font: 500 12.5px var(--sans); cursor: pointer; }
-.pm button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.pm { display: inline-flex; flex: none; gap: 2px; padding: 2px; border-radius: var(--tb-radius-md); background: var(--tb-surface-emphasis); }
+.pm button { border: 0; border-radius: 6px; padding: 3px 8px; background: transparent; color: var(--tb-text-subtle); font: 500 12.5px var(--sans); cursor: pointer; }
+.pm button[aria-pressed="true"] { background: var(--tb-surface); color: var(--tb-text-emphasis); box-shadow: var(--tb-shadow-segment); }
 
 /* Prose pages */
 .prose { max-width: none; }
@@ -31,7 +33,7 @@
 
 /* Support routes */
 .routes { list-style: none; margin: 32px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.routes li { padding: 20px; border: 1px solid var(--line); }
+.routes li { padding: 26px; border: 1px solid var(--tb-border); border-radius: 18px; background: var(--tb-surface); }
 .routes :is(h2, h3) { margin: 0 0 8px; font-size: var(--fs-h3); line-height: 1.25; }
 .routes p { margin: 0 0 12px; }
 .routes a { display: block; margin-top: 4px; }
@@ -44,7 +46,7 @@
 .docs-ask { margin: 48px 0 0; color: var(--muted); font-size: var(--fs-small); }
 
 /* Plain note box */
-.note { margin: 24px 0; padding: 20px 22px; background: var(--paper-2); }
+.note { margin: 24px 0; padding: 20px 22px; border-radius: var(--tb-radius-xl); background: var(--tb-surface-subtle); }
 .note p { margin: 0 0 10px; }
 .note p:last-child { margin-bottom: 0; }
 .note .cmd { margin-top: 8px; max-width: 32em; }
@@ -56,8 +58,8 @@
 .faq .cmd { margin-top: 10px; max-width: 32em; }
 
 /* Entity chip: report icon in its type colour, left edge in the same colour */
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; border: 1px solid var(--line); border-left: 3px solid var(--c, var(--line)); border-radius: var(--r-chip); background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.35; }
-.chip svg { width: 16px; height: 16px; flex: none; color: var(--c, currentColor); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; border: 1px solid var(--tb-border); border-left: 3px solid var(--c, var(--tb-border)); border-radius: var(--tb-radius-sm); background: var(--tb-surface); color: var(--ink); font-size: 14px; line-height: 1.35; }
+.chip svg { width: 16px; height: 16px; flex: none; color: var(--c, currentColor); fill: none; stroke: currentColor; stroke-width: var(--tb-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
 .c-source { --c: var(--t-source); } .c-query { --c: var(--t-query); } .c-table { --c: var(--t-table); }
 .c-column { --c: var(--t-column); } .c-calc { --c: var(--t-calc); } .c-measure { --c: var(--t-measure); }
 .c-calcgroup { --c: var(--t-calcgroup); } .c-visual { --c: var(--t-visual); } .c-page { --c: var(--t-page); }
@@ -66,14 +68,14 @@
 /* The card (the user, 9 Dec 2026): one box for every card on the site that turns teal at the edge on hover
    and, on the live pages, shows the hover dots (live.js puts them in every .card). Lists and pages give it
    their own padding and layout; on the dark band it takes the band's line and sheet. */
-.card { border: 1px solid var(--line); background: var(--paper-2); transition: border-color .15s ease; }
-.card:hover { border-color: var(--teal); }
+.card { border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl); background: var(--tb-surface); transition: border-color .15s ease; }
+.card:hover { border-color: var(--tb-border-control); }
 .band .card { border-color: var(--band-line); background: var(--sheet); }
 .band .card:hover { border-color: var(--teal); }
 
 /* Figure with numbered callouts */
 .fig { margin: 0; }
-.fig .shot { position: relative; border: 1px solid var(--line); overflow: hidden; background: var(--paper-2); }
+.fig .shot { position: relative; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl); overflow: hidden; background: var(--tb-surface-ground); box-shadow: var(--tb-shadow-window); }
 .fig .shot img { display: block; width: 100%; height: auto; }
 /* A figure that links to the demo: a play button in the middle, teal on hover or focus. */
 .fig .play-link { display: block; }
@@ -95,13 +97,13 @@
 @media (max-width: 520px) { .fig .pins { display: none; } .fig figcaption ol { display: none; } }
 
 /* Verified quote */
-.quote { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 1px solid var(--line); } /* marked with a hairline */
+.quote { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--tb-border); } /* marked with a rule */
 .quote p { margin: 0; color: var(--ink); font: 500 19px/1.45 var(--sans); }
 .quote cite { display: block; margin-top: 8px; color: var(--muted); font: normal 13.5px/1.4 var(--sans); }
 .quote cite a { color: var(--muted); }
 
 /* Limits box */
-.limits { margin: 32px 0; padding: 22px 24px; background: var(--paper-2); }
+.limits { margin: 32px 0; padding: 22px 24px; border-radius: var(--tb-radius-xl); background: var(--tb-surface-subtle); }
 .limits h2 { margin: 0 0 10px; font-size: 22px; }
 .limits ul { margin: 0; padding-left: 20px; }
 .limits li { margin-bottom: 6px; }

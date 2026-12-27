@@ -50,7 +50,7 @@ test("no page has a form, and the security policy still blocks them", () => {
 });
 
 test("the footer links to it under Resources", () => {
-  const col = page("/").querySelectorAll("footer.foot .cols > div").find((d) => d.querySelector("h2")?.text === "Resources");
+  const col = page("/").querySelectorAll("footer.foot .tb-footer__cols > div").find((d) => d.querySelector("h2")?.text === "Resources");
   assert.ok(col.querySelectorAll("a").some((a) => a.getAttribute("href") === "/design-partners/" && a.text === "Design Partners"));
 });
 

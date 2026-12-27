@@ -21,18 +21,16 @@ test("a page's stylesheet holds every rule of the files it was made from, in ord
   assert.deepEqual([...at].sort((a, b) => a - b), at, "tokens, base, components, pages, docs: in that order");
 });
 
-test("one font everywhere: Outfit, one small file, preloaded", () => {
+test("the 2.0 fonts: Inter, Plus Jakarta Sans and JetBrains Mono, small latin files, the first two preloaded", () => {
   const css = raw(sheetsOf("/")[0]).toString("utf8");
   const faces = [...css.matchAll(/@font-face\s*{[^}]*}/g)].map((m) => m[0]);
-  assert.equal(faces.length, 1, "one @font-face");
-  assert.match(faces[0], /font-family:\s*"Outfit"/);
-  const file = faces[0].match(/url\("([^"]+)"\)/)[1];
-  assert.equal(file, "/assets/fonts/outfit-latin-wght.woff2");
-  assert.ok(statSync(fileFor(file)).size < 48 * 1024, `${file} is ${Math.round(statSync(fileFor(file)).size / 1024)} KB`);
-  assert.doesNotMatch(css, /Inter|Source Serif|--serif|italic/, "a trace of the old fonts");
-  assert.match(css, /h1, h2, h3, h4 {[^}]*font-family: var\(--sans\)/);
+  const fams = faces.map((f) => f.match(/font-family:\s*"([^"]+)"/)[1]);
+  assert.deepEqual(fams, ["Inter", "Plus Jakarta Sans", "JetBrains Mono"]);
+  const files = faces.map((f) => f.match(/url\("([^"]+)"\)/)[1]);
+  for (const file of files) assert.ok(statSync(fileFor(file)).size < 48 * 1024, `${file} is ${Math.round(statSync(fileFor(file)).size / 1024)} KB`);
+  assert.doesNotMatch(css, /Outfit|Source Serif|--serif/, "a trace of the old fonts");
   const preloaded = page("/").querySelectorAll('link[rel="preload"][as="font"]').map((l) => l.getAttribute("href"));
-  assert.deepEqual(preloaded, [file]);
+  assert.deepEqual(preloaded, files.slice(0, 2));
 });
 
 test("large screenshots have a copy half as wide for phones", () => {

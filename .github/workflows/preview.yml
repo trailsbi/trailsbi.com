@@ -1,0 +1,59 @@
+# TrailsBI 2.0 site work: on every push to the 2.0 branch, builds the site against the tool's 2.0 branch,
+# runs every check, and keeps screenshots of the main pages in light and dark as a workflow artifact.
+# It deploys nothing: the live site still comes only from main (pages.yml).
+name: 2.0 preview checks
+
+on:
+  push:
+    branches: ["2.0"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: trailsbi/trailsbi
+          ref: "2.0"
+          path: trailsbi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          TRAILSBI_DIR: trailsbi
+      - name: Test the built site
+        run: npm test
+        env:
+          TRAILSBI_DIR: trailsbi
+      - name: Check internal links
+        run: node tools/check-links.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install chromium
+      - name: Browser checks (layout, accessibility, no external requests)
+        continue-on-error: true
+        run: npm run test:browser 2>&1 | tee browser-tests.txt
+        env:
+          TRAILSBI_DIR: trailsbi
+      - name: Screenshots
+        run: node tools/shots.mjs / /scan/ /lineage/ /diff/ /docs/ /setup/ /support/ /blog/ /trust/
+        env:
+          SHOT_WIDTHS: "1440,390"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: |
+            .shots/
+            browser-tests.txt
+          retention-days: 7

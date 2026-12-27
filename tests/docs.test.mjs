@@ -134,7 +134,7 @@ test("with docs, the site has the pages, the menu entries, the index and the sit
   assert.equal(d.querySelector("title").text, "Compare versions | TrailsBI docs for Power BI");
   assert.equal(d.querySelector("h1").text, "Compare versions");
   assert.equal(d.querySelector(".docs-nav a[aria-current=page]").getAttribute("href"), "/docs/diff/");
-  assert.equal(d.querySelector("header.top .right > a[aria-current=page]").getAttribute("href"), "/docs/");
+  assert.equal(d.querySelector("header.top .tb-topnav__links a[aria-current=page]").getAttribute("href"), "/docs/");
   assert.deepEqual(d.querySelectorAll(".docs-toc a").map((a) => a.getAttribute("href")), ["#two-folders", "#two-folders-1"]);
   assert.equal(d.querySelector(".docs-next").getAttribute("href"), "/docs/scan/");
   for (const f of ["docs/index.html", "docs/diff/index.html"]) assert.doesNotMatch(parse(read(f)).querySelector(".docs-main").text, /2\.0\.0/, `${f} names a version`);

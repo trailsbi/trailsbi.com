@@ -7,12 +7,15 @@ import { draftsSite } from "./helpers.mjs";
 const icons = JSON.parse(readFileSync(new URL("../src/_data/icons.json", import.meta.url), "utf8"));
 const answer = JSON.parse(readFileSync(new URL("../src/_data/answer.json", import.meta.url), "utf8"));
 const itemKey = (i) => (i.kind === "column" ? `column:${i.table}[${i.label}]` : `${i.kind}:${i.label}`);
-const tokens = readFileSync(new URL("../src/assets/css/tokens.css", import.meta.url), "utf8");
+const ds = readFileSync(new URL("../src/assets/css/trailsbi.css", import.meta.url), "utf8");
+const darkBlock = ds.slice(ds.indexOf('[data-theme="dark"]{'), ds.indexOf("@media (prefers-color-scheme: dark)"));
 const gallery = () => draftsSite().page("/_dev/components/");
 
-test("icons.json's dark colours match the --t-* tokens (the site is dark only)", () => {
+test("icons.json's dark colours match the 2.0 entity colours (trailsbi.css)", () => {
+  const name = { calc: "calculated" };
   for (const [kind, hex] of Object.entries(icons.colors.dark)) {
-    assert.match(tokens, new RegExp(`--t-${kind}:\\s*${hex}`, "i"), `--t-${kind}`);
+    if (kind === "model" || kind === "report") continue; // 2.0 draws these in the table and visual colours
+    assert.match(darkBlock, new RegExp(`--tb-entity-${name[kind] || kind}:\\s*${hex}`, "i"), `--tb-entity-${kind}`);
   }
   for (const name of ["db", "measure", "column", "table", "page", "v_matrix", "v_slicer", "calcgroup", "query"]) {
     assert.ok(icons.icons[name], `icon ${name} missing`);
