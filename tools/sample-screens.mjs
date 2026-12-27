@@ -35,13 +35,33 @@ async function pick(p, text) {
   console.log(`  could not find "${text}"`);
   return false;
 }
+// Picks an item through the page's own search: Enter moves to the next match and traces it, so Enter is
+// pressed until the Details panel names the item, of the kind asked for (a column and a measure can share
+// a name). Clears the search box after, so the picture shows the trace and not the search.
+async function find(p, text, kind = "Measure") {
+  await p.locator("#q").fill(text);
+  await sleep(p, 400);
+  for (let i = 0; i < 25; i++) {
+    await p.locator("#q").press("Enter");
+    await sleep(p, 450);
+    const body = await p.evaluate(() => document.body.innerText);
+    if (body.includes(`Details\n${kind}\n${text}\n`)) {
+      await p.locator("#q").fill("");
+      await sleep(p, 700);
+      return true;
+    }
+  }
+  console.log(`  search did not reach ${kind} "${text}"`);
+  await p.locator("#q").fill("");
+  return pick(p, text);
+}
 async function text(p) { return (await p.evaluate(() => document.body.innerText)).replace(/\n{2,}/g, "\n").slice(0, 6000); }
 
 const VIEWS = {
   lineage: async (p) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); },
-  trace: async (p, k) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dDetailed"); await pick(p, k.trace); await press(p, "#sideShow"); },
+  trace: async (p, k) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dDetailed"); await find(p, k.trace); await press(p, "#sideShow"); },
   // The Graph is drawn on a canvas, so the item is picked on the Map first; the pick carries over.
-  graph: async (p, k) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await pick(p, k.graph); await press(p, "#lnGraph"); await sleep(p, 1800); },
+  graph: async (p, k) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await find(p, k.graph); await press(p, "#lnGraph"); await sleep(p, 1800); },
   model: async (p) => { await tab(p, "model"); await press(p, "#mdList"); },
   diagram: async (p, k) => { await tab(p, "model"); await press(p, "#mdDiag"); await sleep(p, 1200); await pick(p, k.table); },
   reports: async (p) => { await tab(p, "report"); },
@@ -113,9 +133,9 @@ try {
     }
     // Multiple Workspaces: the Workspace view with a model picked, Scope open, and a measure traced.
     const ws = [
-      ["ws-overview", async (p) => { await tab(p, "ws"); await sleep(p, 800); await pick(p, "Competitive Marketing Analysis"); }],
+      ["ws-overview", async (p) => { await tab(p, "ws"); await press(p, "#dDetailed"); await sleep(p, 800); await find(p, "Competitive Marketing Analysis", "Semantic model"); }],
       ["ws-scope", async (p) => { await tab(p, "graph"); await press(p, "#scopeBtn"); }],
-      ["ws-graph", async (p) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await pick(p, "Units YoY Change %"); await press(p, "#lnGraph"); await sleep(p, 1800); }],
+      ["ws-graph", async (p) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await find(p, "Units YoY Change %"); await press(p, "#lnGraph"); await sleep(p, 1800); }],
     ];
     for (const [name, go] of ws) {
       if (theme === "dark" && !DARK.has(name)) continue;
