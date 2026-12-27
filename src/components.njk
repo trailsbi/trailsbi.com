@@ -70,7 +70,7 @@
       <div class="h-kpis p-kpis">{% for k in f.scanKpis %}<div class="tb-kpi{% if k.bad %} h-kpi-bad{% endif %}"><p class="tb-kpi__value">{{ k.n }}</p><p class="tb-kpi__label">{{ k.label }}</p></div>{% endfor %}</div>
       {%- elif r.show == "terminal" %}
       {%- set lines = f.scanLines if c.slug == "scan" else f.diffLines %}
-      <pre class="tb-code p-term"><span class="p-ps">PS D:\Reports&gt; </span><span class="p-run">{{ (f.scanCommand if c.slug == "scan" else f.diffCommand) }}</span>
+      <pre class="tb-codeblock p-term"><span class="p-ps">PS D:\Reports&gt; </span><span class="p-run">{{ (f.scanCommand if c.slug == "scan" else f.diffCommand) }}</span>
 {% for l in lines %}{% if l == "Secrets" or l == "Broken by this change" or l == "What changed" or l == "Health" or l == "Already broken before" or l == "What this report checked" or loop.first %}<b>{{ l }}</b>{% elif "secrets found" in l or "break" in l and loop.index < 6 %}<span class="p-red">{{ l }}</span>{% elif "Scan knows" in l %}<span class="p-dim">{{ l }}</span>{% else %}{{ l }}{% endif %}
 {% endfor %}</pre>
       <p class="h-from">What the tool printed for the Shop test project{% if c.slug == "scan" %}, with made-up secrets planted{% endif %}.</p>
@@ -94,7 +94,7 @@
       {%- for ch in f.changes %}{% if ch.code.length %}
       <div class="h-panel p-change">
         <p class="p-panel-h"><span class="tb-badge p-badge">{{ ch.verb }}</span> {{ ch.what }}</p>
-        <pre class="tb-code p-dax">{% for l in ch.code %}<span class="{{ 'p-del' if l.startsWith('-') else 'p-add' }}">{{ l }}</span>
+        <pre class="tb-codeblock p-dax">{% for l in ch.code %}<span class="{{ 'p-del' if l.startsWith('-') else 'p-add' }}">{{ l }}</span>
 {% endfor %}</pre>
         <p class="p-effect">{{ ch.effect | capitalize }}</p>
       </div>
