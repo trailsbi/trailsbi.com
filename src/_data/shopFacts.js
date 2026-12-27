@@ -43,7 +43,14 @@ export default function () {
     ],
     secrets,
     diffCommand: 'trailsbi diff "D:\\Reports\\Shop 1" "D:\\Reports\\Shop"',
-    diffLines: diff.filter((l, i) => !(l === "" && diff[i - 1] === "")),
+    // The start of the printout, up to its Health list, which runs to a screen of its own.
+    diffLines: (() => {
+      const lines = diff.filter((l, i) => !(l === "" && diff[i - 1] === ""));
+      const cut = lines.indexOf("Health");
+      const head = cut > 0 ? lines.slice(0, cut) : lines;
+      while (head.length && head[head.length - 1] === "") head.pop();
+      return head;
+    })(),
     diffHeadline: summary[0],
     diffSummary: summary.slice(1),
     breaks,

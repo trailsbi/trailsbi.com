@@ -73,7 +73,7 @@
       <pre class="tb-codeblock p-term"><span class="p-ps">PS D:\Reports&gt; </span><span class="p-run">{{ (f.scanCommand if c.slug == "scan" else f.diffCommand) }}</span>
 {% for l in lines %}{% if l == "Secrets" or l == "Broken by this change" or l == "What changed" or l == "Health" or l == "Already broken before" or l == "What this report checked" or loop.first %}<b>{{ l }}</b>{% elif "secrets found" in l or "break" in l and loop.index < 6 %}<span class="p-red">{{ l }}</span>{% elif "Scan knows" in l %}<span class="p-dim">{{ l }}</span>{% else %}{{ l }}{% endif %}
 {% endfor %}</pre>
-      <p class="h-from">What the tool printed for the Shop test project{% if c.slug == "scan" %}, with made-up secrets planted{% endif %}.</p>
+      <p class="h-from">{% if c.slug == "scan" %}What the tool printed for the Shop test project, with made-up secrets planted.{% else %}The start of what the tool printed for the Shop test project. The health list and what it checked follow.{% endif %}</p>
       {%- elif r.show == "shot" %}
       <figure class="h-window tb-window p-window-s">{{ screen(r.shot, "h-shot") }}</figure>
       {%- elif r.show == "verdicts" %}
