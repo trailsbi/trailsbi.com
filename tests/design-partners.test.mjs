@@ -79,8 +79,8 @@ test("the design partners page books a call first, then offers email", () => {
 
 test("home ends with the ask: a call to book and the design partners page", () => {
   const sec = page("/").querySelector("main").querySelectorAll("section").at(-1);
-  assert.equal(sec.querySelector("h2").text, "Help shape what TrailsBI does next");
-  assert.ok(sec.querySelector(`a.btn[href="${BOOK}"]`));
+  assert.equal(sec.querySelector("h2").text, "Bring the Power BI task you dread."); // the 2.0 boards
+  assert.ok(sec.querySelector(`a.tb-btn[href="${BOOK}"]`));
   assert.ok(sec.querySelector('a[href="/design-partners/"]'));
 });
 

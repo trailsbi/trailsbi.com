@@ -255,3 +255,16 @@
     });
   });
 })();
+
+// The 2.0 product windows (home and the tool pages): a Scan, Lineage, Diff switch above the window shows one
+// tool's picture at a time. Without JavaScript the switch stays hidden and the first open pane shows.
+(function () {
+  document.querySelectorAll("[data-show]").forEach(function (b) { b.closest("[hidden]") && b.closest("[hidden]").removeAttribute("hidden"); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-show]");
+    if (!b) return;
+    var stage = b.closest("section"), name = b.getAttribute("data-show");
+    stage.querySelectorAll("[data-show]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    stage.querySelectorAll("[data-pane]").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-pane") === name); });
+  });
+})();
