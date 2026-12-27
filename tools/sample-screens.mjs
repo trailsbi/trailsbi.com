@@ -15,13 +15,14 @@ const factsFile = fileURLToPath(new URL("../.superpowers/sample-facts.json", imp
 mkdirSync(out(""), { recursive: true });
 mkdirSync(fileURLToPath(new URL("../.superpowers/", import.meta.url)), { recursive: true });
 
-// What each sample picks: the measure traced in Detailed, the one in Graph and the table in Diagram.
+// What each sample picks, as its captions in src/_data/samples.json say: the measure traced in Detailed,
+// the one in Graph and the table in Diagram.
 const PICKS = {
   ss: { trace: "Total Sales Var", graph: "Sales TY", table: "Sales" },
-  cma: { trace: "Revenue", graph: "Units YoY Change %", table: "Sales" },
-  hr: { trace: "Actives", graph: "Seps", table: "Employee" },
-  rs: { trace: "Revenue Won", graph: "Opportunity Count", table: "Opportunities" },
-  ra: { trace: "This Year Sales", graph: "Total Sales Var %", table: "Sales" },
+  cma: { trace: "Revenue", graph: "Units YoY Change %", table: "Product" },
+  hr: { trace: "EmpCount", graph: "Actives", table: "Employee" },
+  rs: { trace: "Revenue Won", graph: "Revenue Won", table: "Opportunities" },
+  ra: { trace: "TotalSales", graph: "TotalSalesTY", table: "Sales" },
 };
 const DARK = new Set(["ss-lineage", "ss-trace", "ss-graph", "ss-model", "ss-reports", "ss-health", "ws-overview"]);
 
@@ -38,8 +39,9 @@ async function text(p) { return (await p.evaluate(() => document.body.innerText)
 
 const VIEWS = {
   lineage: async (p) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); },
-  trace: async (p, k) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dDetailed"); await pick(p, k.trace); },
-  graph: async (p, k) => { await tab(p, "graph"); await press(p, "#lnGraph"); await sleep(p, 1500); await pick(p, k.graph); },
+  trace: async (p, k) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dDetailed"); await pick(p, k.trace); await press(p, "#sideShow"); },
+  // The Graph is drawn on a canvas, so the item is picked on the Map first; the pick carries over.
+  graph: async (p, k) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await pick(p, k.graph); await press(p, "#lnGraph"); await sleep(p, 1800); },
   model: async (p) => { await tab(p, "model"); await press(p, "#mdList"); },
   diagram: async (p, k) => { await tab(p, "model"); await press(p, "#mdDiag"); await sleep(p, 1200); await pick(p, k.table); },
   reports: async (p) => { await tab(p, "report"); },
@@ -100,7 +102,7 @@ try {
             await p.keyboard.press("Escape");
           }
           const q = await ctx.newPage();
-          await q.setContent(`<body style="margin:0;background:#eef1f5;display:flex;gap:24px;align-items:center;justify-content:center;height:1080px;padding:0 32px;box-sizing:border-box">${files.map((b) => `<img src="data:image/png;base64,${b}" style="max-width:calc(50% - 12px);max-height:1000px;background:#fff;border-radius:8px;box-shadow:0 1px 3px #0002">`).join("")}</body>`);
+          await q.setContent(`<body style="margin:0;background:#eef1f5;display:flex;flex-direction:column;gap:28px;align-items:center;justify-content:center;height:1080px;padding:32px 48px;box-sizing:border-box">${files.map((b) => `<img src="data:image/png;base64,${b}" style="width:auto;height:auto;max-width:100%;max-height:480px;min-height:300px;object-fit:contain;background:#fff;border-radius:8px;box-shadow:0 1px 3px #0002">`).join("")}</body>`);
           await sleep(q, 400);
           await q.screenshot({ type: "jpeg", quality: 84, path: out(`${id}-export.jpg`) });
           console.log(`${id}-export.jpg`);
@@ -113,7 +115,7 @@ try {
     const ws = [
       ["ws-overview", async (p) => { await tab(p, "ws"); await sleep(p, 800); await pick(p, "Competitive Marketing Analysis"); }],
       ["ws-scope", async (p) => { await tab(p, "graph"); await press(p, "#scopeBtn"); }],
-      ["ws-graph", async (p) => { await tab(p, "graph"); await press(p, "#lnGraph"); await sleep(p, 1500); await pick(p, "Units YoY Change %"); }],
+      ["ws-graph", async (p) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await pick(p, "Units YoY Change %"); await press(p, "#lnGraph"); await sleep(p, 1800); }],
     ];
     for (const [name, go] of ws) {
       if (theme === "dark" && !DARK.has(name)) continue;
