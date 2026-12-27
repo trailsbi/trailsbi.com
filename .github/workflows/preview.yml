@@ -59,6 +59,9 @@ jobs:
       - name: Pictures of the 2.0 tool (src/img/tool/)
         continue-on-error: true
         run: node tools/tool-screens.mjs
+      - name: Pictures of the samples (src/samples/img/)
+        continue-on-error: true
+        run: node tools/sample-screens.mjs
       - name: Screenshots
         run: node tools/shots.mjs / /scan/ /lineage/ /diff/ /docs/ /setup/ /support/ /blog/ /trust/
         env:
@@ -70,6 +73,7 @@ jobs:
         run: |
           mkdir -p /tmp/shots/tool && cp browser-tests.txt tests.txt /tmp/shots/ 2>/dev/null || true
           cp src/img/tool/*.jpg /tmp/shots/tool/ 2>/dev/null || true
+          mkdir -p /tmp/shots/samples && cp src/samples/img/*.jpg .superpowers/sample-facts.json /tmp/shots/samples/ 2>/dev/null || true
           cp .shots/*.jpg /tmp/shots/
           cd /tmp/shots && git init -q && git checkout -q -b preview-shots
           git -c user.name="TrailsBI Dev" -c user.email="60972788+trailsbi-dev@users.noreply.github.com" add -A
