@@ -52,6 +52,9 @@ jobs:
         shell: bash
         env:
           TRAILSBI_DIR: trailsbi
+      - name: Pictures of the 2.0 tool (src/img/tool/)
+        continue-on-error: true
+        run: node tools/tool-screens.mjs
       - name: Screenshots
         run: node tools/shots.mjs / /scan/ /lineage/ /diff/ /docs/ /setup/ /support/ /blog/ /trust/
         env:
@@ -60,7 +63,8 @@ jobs:
       # they can be read with git where workflow artifacts can't be downloaded.
       - name: Push the screenshots to preview-shots
         run: |
-          mkdir -p /tmp/shots && cp browser-tests.txt tests.txt /tmp/shots/ 2>/dev/null || true
+          mkdir -p /tmp/shots/tool && cp browser-tests.txt tests.txt /tmp/shots/ 2>/dev/null || true
+          cp src/img/tool/*.jpg /tmp/shots/tool/ 2>/dev/null || true
           for f in .shots/*.png; do convert "$f" -resize '1440x>' -quality 72 "/tmp/shots/$(basename "${f%.png}").jpg"; done
           cd /tmp/shots && git init -q && git checkout -q -b preview-shots
           git -c user.name="TrailsBI Dev" -c user.email="60972788+trailsbi-dev@users.noreply.github.com" add -A
