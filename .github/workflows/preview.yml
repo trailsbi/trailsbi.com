@@ -31,10 +31,15 @@ jobs:
         env:
           TRAILSBI_DIR: trailsbi
       - name: Test the built site
-        run: npm test
+        id: tests
+        continue-on-error: true
+        run: npm test 2>&1 | tee tests.txt; exit ${PIPESTATUS[0]}
+        shell: bash
         env:
           TRAILSBI_DIR: trailsbi
       - name: Check internal links
+        id: links
+        continue-on-error: true
         run: node tools/check-links.mjs
       - uses: actions/cache@v4
         with:
@@ -43,7 +48,8 @@ jobs:
       - run: npx playwright install chromium
       - name: Browser checks (layout, accessibility, no external requests)
         continue-on-error: true
-        run: npm run test:browser 2>&1 | tee browser-tests.txt
+        run: npm run test:browser 2>&1 | tee browser-tests.txt; exit ${PIPESTATUS[0]}
+        shell: bash
         env:
           TRAILSBI_DIR: trailsbi
       - name: Screenshots
@@ -56,4 +62,9 @@ jobs:
           path: |
             .shots/
             browser-tests.txt
+            tests.txt
           retention-days: 7
+      # Screenshots are kept either way; the run still fails when a check failed.
+      - name: Fail when a check failed
+        if: steps.tests.outcome == 'failure' || steps.links.outcome == 'failure'
+        run: exit 1
