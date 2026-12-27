@@ -6,9 +6,10 @@ real facts win over any mockup text.
 
 ## Where it comes from
 
-- **The design system** is `design-system/` in the trailsbi repo (branch 2.0). `tools/sync-design-system.mjs`
-  copies its `trailsbi.css` byte for byte to `src/assets/css/trailsbi.css`; `tests/css.test.mjs` checks the
-  two match. Never edit the copy: change the design system and sync.
+- **The design system** is its own private repo, trailsbi/trailsbi-design-system, checked out next to this
+  one (or at `TRAILSBI_DESIGN_DIR`). `tools/sync-design-system.mjs` copies its `assets/trailsbi.css` byte for
+  byte to `src/assets/css/trailsbi.css`; `tests/css.test.mjs` checks the two match where that checkout
+  exists (CI has none, so there it skips). Never edit the copy: change the design system and sync.
 - **Tokens** are the `--tb-` custom properties and **components** the `tb-` classes in `trailsbi.css`.
   `src/assets/css/tokens.css` is a bridge: the older names (`--paper`, `--ink`, `--line`, `--teal`, `--t-*`,
   `--sans`, `--display`, `--mono`) point at `--tb-` tokens, so older rules follow the 2.0 colours. New rules

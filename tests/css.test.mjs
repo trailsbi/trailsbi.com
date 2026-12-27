@@ -18,8 +18,10 @@ test("the stylesheets exist, with the design system's first", () => {
 });
 
 test("trailsbi.css is the 2.0 design system's file, unchanged", (t) => {
-  const tool = join(process.env.TRAILSBI_DIR || "../trailsbi", "design-system", "assets", "trailsbi.css");
-  if (!existsSync(tool)) return t.skip("no design-system in the tool checkout (a 1.x release tag)");
+  // The design system's own repo (trailsbi/trailsbi-design-system, private), next to this one or at
+  // TRAILSBI_DESIGN_DIR. Skipped where it isn't checked out, as in CI.
+  const tool = join(process.env.TRAILSBI_DESIGN_DIR || "../trailsbi-design-system", "assets", "trailsbi.css");
+  if (!existsSync(tool)) return t.skip("no trailsbi-design-system checkout");
   const ours = new URL("../src/assets/css/trailsbi.css", import.meta.url);
   assert.equal(readFileSync(ours, "utf8"), readFileSync(tool, "utf8"), "run node tools/sync-design-system.mjs");
 });

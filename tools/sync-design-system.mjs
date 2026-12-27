@@ -1,12 +1,12 @@
-// Copies the TrailsBI 2.0 design system's built files from the tool (../trailsbi, or TRAILSBI_DIR) into the
-// site, so the site and the tool draw from one file: design-system/assets/trailsbi.css -> src/assets/css/,
+// Copies the TrailsBI 2.0 design system's built files from its own repo (trailsbi/trailsbi-design-system,
+// checked out at ../trailsbi-design-system or TRAILSBI_DESIGN_DIR) into the site, so the site and the tool
+// draw from one file: assets/trailsbi.css -> src/assets/css/,
 // and Inter -> src/assets/fonts/. Run it after the design system changes;
 // tests/css.test.mjs fails while the copies differ.
 import { copyFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const tool = resolve(process.env.TRAILSBI_DIR || "../trailsbi");
-const from = join(tool, "design-system", "assets");
+const from = join(resolve(process.env.TRAILSBI_DESIGN_DIR || "../trailsbi-design-system"), "assets");
 if (!existsSync(from)) { console.error(`No design system at ${from}`); process.exit(1); }
 const copies = [
   ["trailsbi.css", "src/assets/css/trailsbi.css"],
