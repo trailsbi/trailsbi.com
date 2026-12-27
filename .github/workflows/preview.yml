@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # only to push the screenshots to the preview-shots branch (see the last step)
 
 jobs:
   check:
@@ -56,6 +56,16 @@ jobs:
         run: node tools/shots.mjs / /scan/ /lineage/ /diff/ /docs/ /setup/ /support/ /blog/ /trust/
         env:
           SHOT_WIDTHS: "1440,390"
+      # The screenshots as small JPEGs on an orphan preview-shots branch (one commit, replaced each run), so
+      # they can be read with git where workflow artifacts can't be downloaded.
+      - name: Push the screenshots to preview-shots
+        run: |
+          mkdir -p /tmp/shots && cp browser-tests.txt tests.txt /tmp/shots/ 2>/dev/null || true
+          for f in .shots/*.png; do convert "$f" -resize '1440x>' -quality 72 "/tmp/shots/$(basename "${f%.png}").jpg"; done
+          cd /tmp/shots && git init -q && git checkout -q -b preview-shots
+          git -c user.name="TrailsBI Dev" -c user.email="60972788+trailsbi-dev@users.noreply.github.com" add -A
+          git -c user.name="TrailsBI Dev" -c user.email="60972788+trailsbi-dev@users.noreply.github.com" commit -q -m "Screenshots of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-shots
       - uses: actions/upload-artifact@v4
         with:
           name: shots
