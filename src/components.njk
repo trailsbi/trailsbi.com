@@ -18,7 +18,7 @@
   },
 }
 ---
-{%- from "macros/components.njk" import cmd, faq as faqList with context %}
+{%- from "macros/components.njk" import cmd, icon, faq as faqList with context %}
 {%- from "macros/screen.njk" import screen with context %}
 {%- set pg = productPages[c.slug] %}
 {%- set f = shopFacts %}
@@ -78,7 +78,7 @@
       <figure class="h-window tb-window p-window-s">{{ screen(r.shot, "h-shot") }}</figure>
       {%- elif r.show == "verdicts" %}
       <div class="h-verdicts">
-        <p class="h-verdict h-v-bad"><svg class="tb-icon" aria-hidden="true"><use href="/assets/icons.svg#tb-i-missing"/></svg><span>{{ f.diffHeadline }}</span></p>
+        <p class="h-verdict h-v-bad">{{ icon("missing") }}<span>{{ f.diffHeadline }}</span></p>
         <p class="h-verdict h-v-warn"><span>Nothing TrailsBI checks breaks. 3 visuals may show different numbers.</span></p>
         <p class="h-verdict h-v-ok"><span>Nothing TrailsBI checks breaks.</span></p>
         <ul class="p-counts">{% for l in f.diffSummary %}{% if not l.startsWith("Health") %}<li>{{ l }}</li>{% endif %}{% endfor %}</ul>

@@ -1,5 +1,5 @@
 {
- "_note": "Pictures of the tool in the 2.0 site's product windows and card insets, one per theme. Until the samples are rebuilt with the 2.0 tool (tools/tool-screens.mjs), these point at the 1.9 Store Sales pictures.",
+ "_note": "Pictures of the tool in the 2.0 site's product windows and cards, one per theme. src/img/tool/ comes from tools/tool-screens.mjs (the 2.0 tool's own pages, run in CI); the rest are 1.9 Store Sales pictures until the samples are rebuilt with 2.0.",
  "lineage": {
   "light": "/samples/img/ss-trace.jpg",
   "dark": "/samples/img/ss-trace.jpg",
@@ -8,18 +8,18 @@
   "alt": "The Store Sales sample in TrailsBI Lineage: Total Sales Var selected, with what feeds it and what depends on it."
  },
  "scan": {
-  "light": "/img/live/scan.jpg",
-  "dark": "/img/live/scan.jpg",
-  "width": 1260,
-  "height": 1895,
-  "alt": "TrailsBI Scan's page for Store Sales with planted secrets: three secrets, typed rows and picked values, each with its file and line."
+  "light": "/img/tool/scan-light.jpg",
+  "dark": "/img/tool/scan-dark.jpg",
+  "width": 1800,
+  "height": 1080,
+  "alt": "The page TrailsBI Scan wrote for the Shop test project: two secrets, two sets of typed rows and one filter with picked values, each with its file and line."
  },
  "diff": {
-  "light": "/img/live/diff.jpg",
-  "dark": "/img/live/diff.jpg",
-  "width": 1260,
-  "height": 2211,
-  "alt": "TrailsBI Diff's page for two versions of Store Sales: what breaks, what may show different numbers and what changed."
+  "light": "/img/tool/diff-light.jpg",
+  "dark": "/img/tool/diff-dark.jpg",
+  "width": 1800,
+  "height": 1080,
+  "alt": "The page TrailsBI Diff wrote for the Shop test project: 2 visuals and 1 report filter break, with each break under the change that caused it."
  },
  "health": {
   "light": "/samples/img/ss-health.jpg",

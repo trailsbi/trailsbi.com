@@ -102,3 +102,8 @@
 </section>
 {%- endif %}
 {%- endmacro %}
+
+{#- A tool icon, drawn inline from icons.json (the tool's own icons, tools/sync-icons.mjs), in the 2.0 stroke. -#}
+{% macro icon(name, cls="") -%}
+<svg class="tb-icon {{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ icons.icons[name] | safe }}</svg>
+{%- endmacro %}

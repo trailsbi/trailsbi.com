@@ -33,7 +33,7 @@ img { max-width: 100%; height: auto; }
 a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--tb-text-emphasis); outline-offset: 2px; border-radius: 2px; }
-code, kbd, pre { font-family: var(--mono); font-size: 0.88em; }
+code, kbd, pre { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none; } /* JetBrains Mono would join -- and => into arrows */
 pre { max-width: 100%; overflow-x: auto; }
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 10; padding: 8px 12px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); }
@@ -83,7 +83,7 @@ details[open] > summary::before { transform: translateY(-4px) rotate(45deg); }
 .foot .tb-footer__col { gap: 10px; min-width: 120px; }
 .foot .tb-footer__col h2 { margin: 0; font: 600 14px/1.4 var(--sans); color: var(--tb-text-emphasis); letter-spacing: 0; }
 .foot .tb-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.foot .theme { display: flex; flex-direction: column; gap: 8px; }
+.foot .theme { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .foot .theme-h { font-weight: 600; color: var(--tb-text-emphasis); }
 .foot .tb-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 .foot .tb-footer__legal a { text-decoration: underline; text-underline-offset: 3px; }

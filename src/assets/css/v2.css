@@ -131,7 +131,7 @@
 .h-steps h3 { margin: 12px 0 0; font-size: 18px; font-weight: 600; color: var(--tb-text-emphasis); }
 .h-steps p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--tb-text-subtle); }
 .h-steps .cmd { margin-top: 12px; background: var(--tb-surface); }
-.h-runs { font-size: 13px !important; line-height: 1.8 !important; color: var(--tb-text-emphasis) !important; overflow-x: auto; white-space: nowrap; }
+.h-runs { font-size: 13px !important; line-height: 1.8 !important; color: var(--tb-text-emphasis) !important; overflow-wrap: anywhere; }
 
 /* The closing band */
 .h-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }

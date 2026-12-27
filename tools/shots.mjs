@@ -23,6 +23,9 @@ try {
       const page = await context.newPage();
       for (const p of paths) {
         await page.goto(base + p, { waitUntil: "networkidle" });
+        // Scroll to the end and back, so lazy pictures load before the full-page picture is taken.
+        await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
+        await page.waitForTimeout(400);
         const jpeg = !!process.env.SHOT_JPEG;
         const name = (p.replace(/^\/|\/$/g, "").replace(/[\/.]/g, "_") || "home") + `-${width}-${theme}.${jpeg ? "jpg" : "png"}`;
         await page.screenshot({ path: fileURLToPath(new URL(name, out)), fullPage: true, ...(jpeg ? { type: "jpeg", quality: 70 } : {}) });

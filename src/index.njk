@@ -8,7 +8,7 @@ bodyClass: home
 ---
 {#- The 2.0 homepage, built from the site boards' Homepage (26 Dec 2026). The pictures of the tool come from
     screens.json; every finding and number in the text is real output (live.json, tests/fixtures). -#}
-{%- from "macros/components.njk" import cmd with context %}
+{%- from "macros/components.njk" import cmd, icon with context %}
 {%- from "macros/screen.njk" import screen with context %}
 {%- set scan = live.scan %}
 
@@ -28,7 +28,7 @@ bodyClass: home
 <section class="h-stage" aria-label="TrailsBI at work">
   <div class="tb-segment h-switch" role="group" aria-label="Show a tool" hidden>
     {%- for t in ["scan", "lineage", "diff"] %}
-    <button type="button" data-show="{{ t }}" aria-pressed="{{ 'true' if t == 'lineage' else 'false' }}"><svg class="tb-icon" aria-hidden="true"><use href="/assets/icons.svg#tb-i-{{ {scan: 'key', lineage: 'measure', diff: 'relationship'}[t] }}"/></svg>{{ t | capitalize }}</button>
+    <button type="button" data-show="{{ t }}" aria-pressed="{{ 'true' if t == 'lineage' else 'false' }}">{{ icon({scan: 'key', lineage: 'nav_lineage', diff: 'arrow_both'}[t]) }}{{ t | capitalize }}</button>
     {%- endfor %}
   </div>
   <figure class="h-window tb-window">
@@ -105,7 +105,7 @@ bodyClass: home
     <a class="tb-card__link" href="/diff/">See Diff <span aria-hidden="true">→</span></a>
   </div>
   <div class="h-verdicts">
-    <p class="h-verdict h-v-bad"><svg class="tb-icon" aria-hidden="true"><use href="/assets/icons.svg#tb-i-missing"/></svg><span>{{ homeFacts.diffHeadline }}</span></p>
+    <p class="h-verdict h-v-bad">{{ icon("missing") }}<span>{{ homeFacts.diffHeadline }}</span></p>
     <p class="h-verdict h-v-warn"><span>Nothing TrailsBI checks breaks. 3 visuals may show different numbers.</span></p>
     <p class="h-verdict h-v-ok"><span>Nothing TrailsBI checks breaks.</span></p>
     <p class="h-from">The three ways a Diff report starts. The first is Store Sales with a column renamed and a measure removed. <a href="{{ live.diff.report }}">Open this sample report</a></p>
@@ -129,8 +129,8 @@ bodyClass: home
     <span class="h-dash" aria-hidden="true"></span>
     <div class="h-mcp-col">
       <p class="h-mcp-h">Your Power BI project</p>
-      <p class="h-mcp-file"><svg class="tb-icon tb-entity tb-entity--table" aria-hidden="true"><use href="/assets/icons.svg#tb-i-table"/></svg>Sales.SemanticModel</p>
-      <p class="h-mcp-file"><svg class="tb-icon tb-entity tb-entity--page" aria-hidden="true"><use href="/assets/icons.svg#tb-i-page"/></svg>Sales.Report</p>
+      <p class="h-mcp-file">{{ icon("ws_model", "tb-entity tb-entity--model") }}Sales.SemanticModel</p>
+      <p class="h-mcp-file">{{ icon("nav_report", "tb-entity tb-entity--report") }}Sales.Report</p>
       <p class="h-small tb-mono">TMDL and PBIR files</p>
     </div>
   </div>
