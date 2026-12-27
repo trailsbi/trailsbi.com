@@ -212,3 +212,16 @@
 .routes li:hover, main .steps:not(.setup) > li:hover { background-color: var(--paper-2); }
 .tour-list > li:hover { background-color: var(--paper); }
 /* Blog and compare rows: the title's link covers the row. */
+
+/* TrailsBI 2.0 reading pages (the site boards' Article, Problem, Compare, Support, Trust and Privacy):
+   headlines in the display face at 44px, section heads at 24px bold, the text at 16px with room between
+   lines, inline code on a soft fill and commands as dark panels, as in the docs. */
+:is(.prose, .article-main) h1 { letter-spacing: -0.02em; color: var(--tb-text-emphasis); }
+:is(.prose, .article-main) h2 { font-weight: 700; line-height: 1.25; margin-top: 40px; margin-bottom: 14px; color: var(--tb-text-emphasis); }
+:is(.prose, .article-main .body) :is(p, li) { line-height: 1.7; color: var(--tb-text); }
+:is(.prose, .article-main) .lede { color: var(--tb-text-subtle); font-size: var(--fs-lede); }
+:is(.prose, .article-main .body) :not(pre):not(.cmd) > code { padding: 1px 6px; border-radius: 6px; background: var(--tb-surface-subtle); color: var(--tb-text-emphasis); font-size: .88em; }
+:is(.prose, .article-main .body) pre { padding: 16px 18px; border: 0; border-radius: 12px; background: var(--tb-code-surface); color: var(--tb-code-text); font-size: 13px; line-height: 1.65; }
+.article-main .body .cmd { border: 0; border-radius: 12px; background: var(--tb-code-surface); min-height: 48px; padding: 8px 10px 8px 18px; }
+.article-main .body .cmd code { color: var(--tb-code-text); font-size: 13px; }
+.article-main .body .cmd .copy { width: 28px; height: 28px; border-radius: 7px; background: color-mix(in srgb, var(--tb-code-text) 10%, transparent); color: var(--tb-code-text); }

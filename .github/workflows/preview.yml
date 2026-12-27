@@ -63,7 +63,7 @@ jobs:
         continue-on-error: true
         run: node tools/sample-screens.mjs
       - name: Screenshots
-        run: node tools/shots.mjs / /scan/ /lineage/ /diff/ /docs/ /setup/ /support/ /blog/ /trust/
+        run: node tools/shots.mjs / /scan/ /lineage/ /diff/ /docs/ /setup/ /support/ /blog/ /trust/ /blog/impact-analysis-which-visuals-break/ /problems/ /power-bi-where-used/ /rules/ /rules/add-data-category-for-columns/ /changelog/ /compare/power-bi-lineage-view/ /design-partners/ /feedback/ /samples/ /privacy/ /docs/first-report/ /lineage/graph/
         env:
           SHOT_WIDTHS: "1440,390"
           SHOT_JPEG: "1"
