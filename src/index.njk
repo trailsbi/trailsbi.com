@@ -3,7 +3,7 @@ layout: layouts/base.njk
 title: "TrailsBI: free tools for Power BI projects, Lineage, Scan and Diff"
 description: "Free, offline tools for Power BI projects: Lineage maps every field from source to visual, Scan finds passwords and keys, Diff tells you what a change breaks."
 jsonld: home
-extraCss: [home.css]
+extraCss: [v2.css]
 bodyClass: home
 ---
 {#- The 2.0 homepage, built from the site boards' Homepage (26 Dec 2026). The pictures of the tool come from
@@ -160,44 +160,8 @@ bodyClass: home
   </div>
 </section>
 
-<section class="h-sec">
-  <div class="h-head-row">
-    <h2 class="h-h2">Built to pass a security review.</h2>
-    <a class="btn quiet" href="/trust/">Read the trust page</a>
-  </div>
-  <div class="h-facts">
-    {%- for f in [
-      ["Runs offline", "No network calls, no telemetry, no sign-in. The report opens with the network off."],
-      ["Reads metadata, not data", "It reads TMDL and PBIR files and never opens cache.abf or imported data."],
-      ["No admin rights", "Nothing to register, no tenant admin, no workspace permissions, no XMLA endpoint."],
-      ["Open source", "Apache-2.0, Python standard library only. Releases are built from public tags."],
-      ["Tested where you run it", "Python 3.9 to 3.14 on Windows, plus Linux for CI pipelines."],
-      ["Deterministic", "Rule-based, not AI. The same project gives the same findings every time."]
-    ] %}
-    <div><h3>{{ f[0] }}</h3><p>{{ f[1] }}</p></div>
-    {%- endfor %}
-  </div>
-</section>
+{% include "v2/security.njk" %}
 
-<section class="h-sec">
-  <h2 class="h-h2">Running in three steps.</h2>
-  <p class="h-sub">You need Power BI Desktop and Python. Nothing is uploaded.</p>
-  <ol class="h-steps">
-    <li><span class="tb-mono h-n" aria-hidden="true">01</span><h3>Save as a Power BI project</h3><p>In Power BI Desktop: File, Save as, Power BI project (.pbip).</p></li>
-    <li><span class="tb-mono h-n" aria-hidden="true">02</span><h3>Install TrailsBI</h3>{{ cmd("cmd-step", "pip install trailsbi", "uv tool install trailsbi") }}</li>
-    <li><span class="tb-mono h-n" aria-hidden="true">03</span><h3>Run a tool on the project</h3><p class="tb-mono h-runs">trailsbi scan "Sales.pbip"<br>trailsbi lineage "Sales.pbip"<br>trailsbi diff "Sales-old.pbip" "Sales.pbip"</p></li>
-  </ol>
-</section>
+{% include "v2/steps.njk" %}
 
-<section class="h-sec h-last">
-  <div class="tb-band">
-    <div>
-      <h2>Bring the Power BI task you dread.</h2>
-      <p>Half an hour with the TrailsBI team. We work out together what it would take to make it disappear.</p>
-    </div>
-    <div class="h-band-actions">
-      <a class="tb-btn tb-btn--primary tb-btn--lg" href="{{ site.partnerBooking }}" data-goatcounter-click="book-call-home">Book 30 minutes</a>
-      <a class="tb-btn tb-btn--lg" href="/design-partners/">Become a design partner</a>
-    </div>
-  </div>
-</section>
+{% set bandClick = "book-call-home" %}{% include "v2/band.njk" %}

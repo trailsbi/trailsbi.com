@@ -8,8 +8,8 @@ The Shop project is trailsbi/trailsbi's tests/fixtures/Shop (no download needed)
 - Diff: "Shop 1" as it is and "Shop" with five changes: a column removed, one renamed, a measure rewritten,
   a column added and an unused measure removed.
 
-Also runs Lineage on Shop as it is. Writes src/samples/live/shop-scan.html, shop-diff.html and
-shop-lineage.html (copied byte for byte), and tests/fixtures/shop-output.json with what each run printed.
+Also runs Lineage and Scan on Shop as it is. Writes src/samples/live/shop-scan.html, shop-diff.html,
+shop-lineage.html, shop-scan-clean.html (copied byte for byte), and tests/fixtures/shop-output.json with what each run printed.
 
     python tools/shop-runs.py        (TRAILSBI_DIR, default ../trailsbi, is the tool checkout to run)
 """
@@ -105,7 +105,9 @@ def main() -> None:
             "scan": run(work / "Scan", "scan", "Shop", "-o", "scan.html"),
             "diff": run(work, "diff", "Shop 1", "Shop", "-o", "diff.html"),
             "lineage": run(work / "Shop 1", "lineage", ".", "-o", "Shop.html"),
+            "scanClean": run(work, "scan", "Shop 1", "-o", "clean.html"),
         }
+        shutil.copyfile(work / "clean.html", REPORTS / "shop-scan-clean.html")
         shutil.copyfile(work / "Shop 1" / "Shop.html", REPORTS / "shop-lineage.html")
         shutil.copyfile(work / "Scan" / "scan.html", REPORTS / "shop-scan.html")
         shutil.copyfile(work / "diff.html", REPORTS / "shop-diff.html")

@@ -11,6 +11,7 @@ import { startServer } from "./serve.mjs";
 const SHOTS = [
   { name: "scan", page: "/samples/live/shop-scan.html" },
   { name: "diff", page: "/samples/live/shop-diff.html" },
+  { name: "scan-clean", page: "/samples/live/shop-scan-clean.html" },
   { name: "lineage", page: "/samples/live/shop-lineage.html", pick: "Total Sales" },
 ];
 const out = (f) => fileURLToPath(new URL(`../src/img/tool/${f}`, import.meta.url));

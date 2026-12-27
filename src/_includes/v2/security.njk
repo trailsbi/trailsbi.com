@@ -1,0 +1,19 @@
+{#- "Built to pass a security review": six facts, on home and every tool page (2.0 boards). #}
+<section class="h-sec">
+  <div class="h-head-row">
+    <h2 class="h-h2">Built to pass a security review.</h2>
+    <a class="btn quiet" href="/trust/">Read the trust page</a>
+  </div>
+  <div class="h-facts">
+    {%- for f in [
+      ["Runs offline", "No network calls, no telemetry, no sign-in. The report opens with the network off."],
+      ["Reads metadata, not data", "It reads TMDL and PBIR files and never opens cache.abf or imported data."],
+      ["No admin rights", "Nothing to register, no tenant admin, no workspace permissions, no XMLA endpoint."],
+      ["Open source", "Apache-2.0, Python standard library only. Releases are built from public tags."],
+      ["Tested where you run it", "Python 3.9 to 3.14 on Windows, plus Linux for CI pipelines."],
+      ["Deterministic", "Rule-based, not AI. The same project gives the same findings every time."]
+    ] %}
+    <div><h3>{{ f[0] }}</h3><p>{{ f[1] }}</p></div>
+    {%- endfor %}
+  </div>
+</section>
