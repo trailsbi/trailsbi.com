@@ -148,8 +148,8 @@
     ]
    },
    {
-    "h": "Light or dark, colour or mono.",
-    "p": "Appearance switches the theme and turns entity colour off when you want a quieter map. Trace lines and warnings keep their colour.",
+    "h": "Light or dark, color or mono.",
+    "p": "Appearance switches the theme and turns entity color off when you want a quieter map. Trace lines and warnings keep their color.",
     "show": "shot",
     "shot": "lineage"
    }

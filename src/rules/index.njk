@@ -8,6 +8,7 @@ question: Health and AI Readiness rules
 description: Every rule that TrailsBI checks in a Power BI project, with what it looks for, why it matters, an example and how to fix it.
 breadcrumbs: [{ name: Docs, url: /docs/ }, { name: Rules, url: /rules/ }]
 ---
+{% from "macros/components.njk" import sev with context %}
 {#- Every rule of docs/rules/rules.json. rules.js shows the filter; without it the list is all there. -#}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a> / Rules</nav>
 <h1>Rules</h1>
@@ -34,7 +35,7 @@ breadcrumbs: [{ name: Docs, url: /docs/ }, { name: Rules, url: /rules/ }]
     <h3 id="{{ c.id }}">{{ c.name }}</h3>
     <ul class="rule-list">
       {%- for r in c.rules %}
-      <li data-sev="{{ r.severity }}" data-id="{{ r.id }}"><div><a href="{{ r.url }}">{{ r.title }}</a><span class="sev sev-{{ r.severity }}">{{ r.severity | capitalize }}</span></div><p>{{ r.description }}</p></li>
+      <li data-sev="{{ r.severity }}" data-id="{{ r.id }}"><div><a href="{{ r.url }}">{{ r.title }}</a>{{ sev(r.severity) }}</div><p>{{ r.description }}</p></li>
       {%- endfor %}
     </ul>
   </div>

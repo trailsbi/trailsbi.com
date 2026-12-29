@@ -106,11 +106,9 @@
 .docs-steps span { display: block; color: var(--muted); font-size: 13.5px; font-weight: 400; }
 .docs-next { grid-column: 2; text-align: right; }
 
-/* The rules: a list with a filter, and the line under a rule's name. */
-.sev { flex: none; padding: 0 7px; border: 1px solid var(--c); border-radius: 4px; color: var(--c); font-size: 12.5px; font-weight: 600; line-height: 20px; }
-.sev-error { --c: var(--bad); }
-.sev-warning { --c: var(--t-calc); }
-.sev-info { --c: var(--t-table); }
+/* The rules: a list with a filter, and the line under a rule's name. A severity is the design system's
+   tb-badge--severity (sev() in macros/components.njk), so it reads as it does in the tool. */
+.sev { flex: none; }
 .rule-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 20px; color: var(--muted); font-size: var(--fs-small); }
 .rule-meta code { overflow-wrap: anywhere; font-size: 13px; }
 .rule-page h1 { font-size: clamp(28px, 3vw, 36px); overflow-wrap: break-word; }

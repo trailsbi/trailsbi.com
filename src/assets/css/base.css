@@ -88,3 +88,11 @@ details[open] > summary::before { transform: translateY(-4px) rotate(45deg); }
 .foot .tb-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 .foot .tb-footer__legal a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 980px) { .foot .tb-footer__cols { gap: 32px 40px; } }
+
+/* The design system's phone rule for every popover and menu: under 600px the header's menu opens full width,
+   8px in from each edge of the header bar, under the bar. */
+@media (max-width: 600px) {
+  .top .tb-topnav { position: relative; }
+  .top .menu { position: static; }
+  .top .menu ul { left: 8px; right: 8px; min-width: 0; top: calc(100% + 8px); }
+}
