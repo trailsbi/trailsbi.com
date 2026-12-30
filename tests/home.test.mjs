@@ -88,3 +88,17 @@ test("home ends with the band: book a call or become a design partner", () => {
   assert.ok(band.querySelector(`a[href="${site.partnerBooking}"]`));
   assert.ok(band.querySelector('a[href="/design-partners/"]'));
 });
+
+// The three cards show live parts of the tools, not pictures (design system FeatureCard, 30 Dec 2026), from the
+// real runs: the Scan line and two secrets, a chain of three in Store Sales, and the Diff headline with its visuals.
+test("the three cards' live parts are the real runs'", () => {
+  const [scanCard, lineageCard, diffCard] = home().querySelectorAll(".h-card");
+  for (const c of [scanCard, lineageCard, diffCard]) assert.ok(!c.querySelector(".h-inset img"), "a picture in a card");
+  const found = live.scan.lines.filter((l) => l.kind === "find").map((l) => l.text.trim().split(/\s{2,}/));
+  assert.equal(norm(scanCard.querySelector(".h-live-head").text), live.scan.lines[1].text.trim());
+  const rows = scanCard.querySelectorAll(".h-live-table tr").slice(1).map((r) => r.querySelectorAll("td").map((d) => norm(d.text)));
+  assert.deepEqual(rows, found.slice(0, 2).map((f) => [f[0], f[1], f[3]]));
+  assert.deepEqual(lineageCard.querySelectorAll(".h-live-name").map((n) => n.text), ["ScenarioID", "Sales TY", "Total Sales Var"]);
+  assert.equal(norm(diffCard.querySelector(".h-live-head").text), live.diff.lines[0].text.trim());
+  for (const t of [scanCard, lineageCard, diffCard].map((c) => c.querySelector(".h-live").text)) assert.ok(t.trim().length > 20);
+});

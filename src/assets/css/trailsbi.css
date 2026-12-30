@@ -1257,3 +1257,47 @@
 /* Canvas views on a phone (Lineage, Workspace, Model diagram) open with the Details pane closed to its side tab,
    so the map and the zoom control show first. The pane opens over the map when an item is picked. */
 @media (max-width: 600px){ .tb-zoom{ max-width: calc(100% - 16px) } }
+
+/* Model diagram, 30 Dec. Diagram mode spans the full width but keeps the height of its content:
+     <div class="tb-view tb-view--diagram"><div class="tb-content"><div class="tb-content__inner">
+       <section class="tb-diagramcard"><header class="tb-diagramcard__head">name, counts, Export</header>
+         <div class="tb-diagramcard__body">tables and lines .. <div class="tb-zoom"/></div></section>
+     </div></div><aside class="tb-pane"/></div>
+   - The model's card spans the view's whole width up to Details: no content max-width.
+   - Its height follows the diagram: the body is as tall as the diagram at the current zoom, plus 16px, never
+     stretched to fill the view. Several models stack, 16px apart, and the view scrolls.
+   - On first open, and on Fit, the zoom fits the diagram's width in the body (at most 100%), so every table
+     shows and none is cut at the right edge. Tables and lines are clipped at the body's rounded edge.
+   - The zoom control sits inside the body, 12px from its bottom right corner, as on the Lineage map. */
+.tb-view--diagram > .tb-content > .tb-content__inner{ max-width: none; display: flex; flex-direction: column; gap: 16px }
+.tb-diagramcard{ display: flex; flex-direction: column; box-sizing: border-box; padding: 16px 18px; background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-xl) }
+.tb-diagramcard__head{ flex: none; display: flex; align-items: center; gap: 10px; padding: 0 0 12px }
+.tb-diagramcard__body{ position: relative; min-height: 120px; padding: 8px 8px 56px; overflow: hidden; border: 1px solid var(--tb-border-subtle); border-radius: var(--tb-radius-lg); background: var(--tb-surface-muted) }
+.tb-diagramcard__body > .tb-zoom{ position: absolute; right: 12px; bottom: 12px; z-index: 2 }
+
+/* From the 30 Dec Cal.com comparison.
+   View header: every Lineage view (Lineage, Model, Reports, Health, AI readiness, Summary, Workspace) opens with
+   its title and one gray line saying what it is for, above the toolbar, on the shell background.
+     <div class="tb-viewhead"><h2 class="tb-viewhead__title">Health</h2>
+       <p class="tb-viewhead__desc">Rule checks on the model, to fix before you publish.</p>
+       <div class="tb-viewhead__actions">at most one primary button</div></div>
+   Scan and Diff keep their result line as the page's opening line. */
+.tb-viewhead{ flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 2px 4px 0 }
+.tb-viewhead__title{ margin: 0; font-size: var(--tb-heading-size); line-height: var(--tb-heading-line); font-weight: 600; color: var(--tb-text-emphasis) }
+.tb-viewhead__desc{ margin: 0; min-width: 0; font-size: var(--tb-ui-s-size); line-height: 20px; color: var(--tb-text-subtle) }
+.tb-viewhead__actions{ margin-left: auto; align-self: center; display: flex; gap: 8px }
+@media (max-width: 600px){
+  .tb-viewhead{ flex-direction: column; align-items: stretch; padding: 0 2px }
+  .tb-viewhead__desc{ display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+  .tb-viewhead__actions{ margin-left: 0 }
+}
+/* Change since the last saved run, under a tile's label. Problem counts (errors, warnings) that went up use
+   warning, down use success; every other count stays gray. Left out on the first run and with --no-save.
+     <p class="tb-kpi__change tb-kpi__change--better" title="Since run 13, 28 Dec 18:20">2 fewer than last run</p> */
+.tb-kpi__change{ margin: 4px 0 0; font-size: var(--tb-caption-size); line-height: var(--tb-caption-line); color: var(--tb-text-subtle); font-variant-numeric: tabular-nums }
+.tb-kpi__change--worse{ color: var(--tb-warning) }
+.tb-kpi__change--better{ color: var(--tb-success) }
+@media (max-width: 600px){ .tb-kpis > .tb-kpi:has(> .tb-kpi__label > .tb-icon) > .tb-kpi__change{ display: none } }
+/* A display headline's closing full stop. Plus Jakarta's full stop sits a little away from its word at display
+   sizes, so the site wraps a headline's last "." in tb-stop at build time and pulls it in. 32px and up only. */
+.tb-stop{ margin-left: -0.06em }

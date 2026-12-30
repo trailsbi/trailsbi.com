@@ -175,7 +175,7 @@ for (const [w, side] of [[1440, true], [390, false]]) {
   });
 }
 
-// The three questions (2.0 boards): one card per tool, each with a picture of the tool's page, its logo and name,
+// The three questions (2.0 boards): one card per tool, each with a live part of the tool at real size (30 Dec), its logo and name,
 // the question, the command and a link to its page. Three in a row on a laptop, one under another on a phone.
 for (const [w, row] of [[1440, true], [390, false]]) {
   test(`home's three questions at ${w}px: a card each for Scan, Lineage and Diff, ${row ? "in one row" : "one under another"}`, async () => {
@@ -184,13 +184,13 @@ for (const [w, row] of [[1440, true], [390, false]]) {
       const b = c.getBoundingClientRect();
       return { top: Math.round(b.top), left: Math.round(b.left), h: Math.round(b.height), q: c.querySelector("h3").textContent.trim(),
         tool: c.querySelector(".h-tool-name").textContent.trim(), href: c.querySelector("a").getAttribute("href"),
-        img: !!c.querySelector(".h-inset img"), cmd: c.querySelector(".h-cmd code").textContent.trim() };
+        img: !!c.querySelector(".h-inset.h-live > *") && !c.querySelector(".h-inset img"), cmd: c.querySelector(".h-cmd code").textContent.trim() };
     }));
     assert.deepEqual(r.map((c) => c.tool), ["Scan", "Lineage", "Diff"]);
     assert.deepEqual(r.map((c) => c.href), ["/scan/", "/lineage/", "/diff/"]);
     for (const c of r) {
       assert.ok(c.q.endsWith("?"), `${c.tool}: the heading is not a question`);
-      assert.ok(c.img, `${c.tool}: no picture`);
+      assert.ok(c.img, `${c.tool}: no live part (or a picture in its place)`);
       assert.ok(c.cmd.startsWith(`trailsbi ${c.tool.toLowerCase()} `), `${c.tool}: the command is ${c.cmd}`);
     }
     if (row) {

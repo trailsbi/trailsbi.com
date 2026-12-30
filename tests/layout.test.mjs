@@ -34,10 +34,10 @@ test("footer has four link columns, trademark and version link", () => {
   const footer = page("/support/").querySelector("footer.foot");
   assert.ok(footer, "no footer.foot");
   const heads = footer.querySelectorAll("h2, h3, h4").map((h) => h.text.trim());
-  assert.deepEqual(heads, ["Product", "Resources", "Compare", "Privacy & Trust"]);
+  assert.deepEqual(heads, ["Product", "Resources", "Compare", "Privacy and trust"]);
   const cols = footer.querySelectorAll(".tb-footer__cols > div").map((c) => c.querySelectorAll("a").map((a) => a.text.trim()));
-  assert.deepEqual(cols, [["Scan", "Lineage", "Diff", "Samples", "Power BI Visual", "Changelog"], ["Installation", ...(DOCS ? ["Docs"] : []), "Articles", "Feedback", "Design Partners"], ["Power BI Lineage", "Measure Killer"], ["About", "Trust", "Privacy", "Terms", "Support", "Contact"]]);
-  assert.equal(footer.querySelector(".about .tagline").text.trim(), "End-to-end Data Lineage, Model Health and AI Readiness for Power BI");
+  assert.deepEqual(cols, [["Scan", "Lineage", "Diff", "Samples", "Power BI visual", "Changelog"], ["Installation", ...(DOCS ? ["Docs"] : []), "Articles", "Feedback", "Design partners"], ["Power BI Lineage", "Measure Killer"], ["About", "Trust", "Privacy", "Terms", "Support", "Contact"]]);
+  assert.equal(footer.querySelector(".about .tagline").text.trim(), "Free tools for Power BI projects: Lineage, Scan and Diff.");
   assert.ok(footer.text.replace(/\s+/g, " ").includes(TRADEMARK));
   assert.ok(footer.querySelector('a[href="/changelog/"]'), "no version link to /changelog/");
 });

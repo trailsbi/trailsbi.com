@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-title: "TrailsBI: free tools for Power BI projects, Lineage, Scan and Diff"
+title: "TrailsBI – Free tools for Power BI projects: Lineage, Scan and Diff."
 description: "Free, offline tools for Power BI projects: Lineage maps every field from source to visual, Scan finds passwords and keys, Diff tells you what a change breaks."
 jsonld: home
 extraCss: [v2.css]
@@ -49,7 +49,35 @@ bodyClass: home
       { t: "diff", q: "What does this change break?", text: "Compares two versions and names every visual and filter a change breaks, before you publish.", cmd: 'trailsbi diff "Sales-old.pbip" "Sales.pbip"' }
     ] %}
     <article class="tb-card h-card">
-      <div class="tb-card__inset h-inset">{{ screen(c.t, "h-inset-shot") }}</div>
+      {#- A small working part of the tool at its real size (design system FeatureCard, 30 Dec), from real runs. #}
+      {%- set lc = homeFacts.cards %}
+      <div class="tb-card__inset h-inset h-live h-live-{{ c.t }}">
+        {%- if c.t == "scan" %}
+        <p class="h-live-head">{{ lc.scan.line }}</p>
+        <table class="h-live-table">
+          <tr><th scope="col">Secret</th><th scope="col">Where</th><th scope="col">Found</th></tr>
+          {%- for r in lc.scan.rows %}
+          <tr><td>{{ r.kind }}</td><td><span class="h-live-where">{{ icon("query", "h-live-ic-query") }}<span>{{ r.where }}</span></span></td><td class="tb-mono">{{ r.found }}</td></tr>
+          {%- endfor %}
+        </table>
+        <p class="h-live-note">Only the first two characters are shown.</p>
+        {%- elif c.t == "lineage" %}
+        <ol class="h-live-chain">
+          {%- for n in lc.lineage %}
+          <li class="h-live-node{% if loop.last %} h-live-sel{% endif %}">{{ icon(n.icon, "h-live-ic-" + n.icon) }}<span class="h-live-name">{{ n.name }}</span><span class="h-live-kind">{{ n.kind }}</span></li>
+          {%- endfor %}
+        </ol>
+        {%- else %}
+        <p class="h-live-head h-live-bad">{{ icon("missing") }}<span>{{ lc.diff.headline }}</span></p>
+        <p class="h-live-note">{{ lc.diff.change }}</p>
+        <ul class="h-live-visuals">
+          {%- for v in lc.diff.visuals %}
+          <li><span>{{ v.visual }}</span><span class="h-live-kind">page {{ v.page }}</span></li>
+          {%- endfor %}
+        </ul>
+        <p class="h-live-note">Each break sits under the change that caused it.</p>
+        {%- endif %}
+      </div>
       <div class="tb-card__body">
         <p class="h-tool"><span class="h-logo">{% include "partials/logo.svg.njk" %}</span><span class="h-tool-name">{{ c.t | capitalize }}</span><span class="vh">TrailsBI {{ c.t | capitalize }}</span></p>
         <h3 class="h-card-q">{{ c.q }}</h3>

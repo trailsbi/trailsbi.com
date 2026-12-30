@@ -12,6 +12,7 @@ import { lineageArt } from "./lib/lineage-art.js";
 import release from "./src/_data/release.js";
 import { bundleName, bundles } from "./lib/css-bundles.js";
 import { externalLinks } from "./lib/external-links.js";
+import { headlineStops } from "./lib/headline-stops.js";
 import { phoneImages } from "./lib/phone-images.js";
 import { llmsSections } from "./lib/llms.js";
 import { htmlToMarkdown, markdownUrl } from "./lib/markdown-copy.js";
@@ -80,6 +81,10 @@ export default function (eleventyConfig) {
   // Links that leave the site open in a new tab (lib/external-links.js).
   eleventyConfig.addTransform("externalLinks", function (content) {
     return (this.page.outputPath || "").endsWith(".html") ? externalLinks(content) : content;
+  });
+  // A display headline's full stops sit against their word (lib/headline-stops.js).
+  eleventyConfig.addTransform("headlineStops", function (content) {
+    return (this.page.outputPath || "").endsWith(".html") ? headlineStops(content) : content;
   });
 
   // {% quote "id" %}: a verified quote from src/_data/quotes.json. Unknown or unverified ids fail the build.
