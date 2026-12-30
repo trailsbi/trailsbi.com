@@ -9,7 +9,7 @@
     {%- if stepsTool %}
     <li><span class="tb-mono h-n" aria-hidden="true">03</span><h3>{{ runs[stepsTool][0] }}</h3>{{ cmd("cmd-step-run", runs[stepsTool][1], wrap=true) }}</li>
     {%- else %}
-    <li><span class="tb-mono h-n" aria-hidden="true">03</span><h3>Run a tool on the project</h3><p class="tb-mono h-runs">trailsbi scan "Sales.pbip"<br>trailsbi lineage "Sales.pbip"<br>trailsbi diff "Sales-old.pbip" "Sales.pbip"</p></li>
+    <li><span class="tb-mono h-n" aria-hidden="true">03</span><h3>Run a tool on the project</h3><p class="tb-mono h-runs">{% for r in ['trailsbi scan "Sales.pbip"', 'trailsbi lineage "Sales.pbip"', 'trailsbi diff "Sales-old.pbip" "Sales.pbip"'] %}{% for w in r.split(" ") %}<span class="w">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></li>
     {%- endif %}
   </ol>
 </section>

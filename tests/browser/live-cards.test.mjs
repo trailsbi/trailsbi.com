@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { ctx, open } from "./setup.mjs";
 
 // The live pages' cards (the user, 3 Dec 2026; Articles, 9 Dec 2026): on hover a field of small dots fades in at
-// the bottom right, in the theme's greys with a few teal ones that light up at random, and the border turns teal.
+// the bottom right, in the theme's greys with a few teal ones that light up at random, and the border darkens (2.0).
 // In 2.0 home and the tool pages have plain cards (layout.test.mjs); these are the cards on Articles.
 const DOT_PAGE = "/blog/";
 const DOT_CARDS = ".post-feature, .post-cards > li";
@@ -14,7 +14,7 @@ const DOT_CARDS = ".post-feature, .post-cards > li";
 const dotState = (page, i, cards = DOT_CARDS) => page.evaluate(([sel, i]) => {
   const card = document.querySelectorAll(sel)[i], c = card.querySelector(":scope > canvas.dots");
   const probe = document.createElement("i"); probe.style.setProperty("color", "var(--teal)"); document.body.append(probe);
-  const teal = getComputedStyle(probe).color; probe.remove();
+  const teal = getComputedStyle(probe).color; probe.style.setProperty("color", "var(--tb-border-control)"); const control = getComputedStyle(probe).color; probe.remove();
   if (!c) return { canvas: false };
   const px = c.width && c.height ? c.getContext("2d").getImageData(0, 0, c.width, c.height).data : [];
   let drawn = 0; const tealAt = [];
@@ -24,10 +24,10 @@ const dotState = (page, i, cards = DOT_CARDS) => page.evaluate(([sel, i]) => {
     if (px[k + 1] - px[k] > 50 && px[k + 2] - px[k] > 30 && px[k + 3] > 200) tealAt.push(k / 4);
   }
   return { canvas: true, opacity: Number(getComputedStyle(c).opacity), hidden: c.getAttribute("aria-hidden"),
-    border: getComputedStyle(card).borderTopColor, bg: getComputedStyle(card).backgroundColor, teal, drawn, tealAt: tealAt.filter((_, n) => n % 7 === 0).join(",") };
+    border: getComputedStyle(card).borderTopColor, bg: getComputedStyle(card).backgroundColor, teal, control, drawn, tealAt: tealAt.filter((_, n) => n % 7 === 0).join(",") };
 }, [cards, i]);
 
-test("hovering an article card fades in its dots, with teal ones that come and go, and a teal border", async () => {
+test("hovering an article card fades in its dots, with teal ones that come and go, and a darker border", async () => {
   const { page, context } = await open(DOT_PAGE, { viewport: { width: 1440, height: 900 } });
   const n = await page.locator(DOT_CARDS).count();
   assert.ok(n >= 3, `${n} cards`);
@@ -41,13 +41,13 @@ test("hovering an article card fades in its dots, with teal ones that come and g
     assert.ok(before.canvas, `card ${i + 1} has no dots`);
     assert.equal(before.hidden, "true");
     assert.equal(before.opacity, 0, `card ${i + 1}: the dots show before hover`);
-    assert.notEqual(before.border, before.teal, `card ${i + 1}: teal border before hover`);
+    assert.notEqual(before.border, before.control, `card ${i + 1}: dark border before hover`);
     const b = await card.boundingBox();
     await page.mouse.move(b.x + b.width - 6, b.y + b.height - 6);
     await page.waitForTimeout(600);
     const on = await dotState(page, i);
     assert.equal(on.opacity, 1, `card ${i + 1}: the dots did not fade in`);
-    assert.equal(on.border, on.teal, `card ${i + 1}: the border is not teal on hover`);
+    assert.equal(on.border, on.control, `card ${i + 1}: the border does not darken on hover`); // 2.0: the boards' hover edge
     assert.equal(on.bg, before.bg, `card ${i + 1}: the background changes on hover`);
     assert.ok(on.drawn > 200, `card ${i + 1}: almost nothing drawn (${on.drawn} pixels)`);
     if (i === 0 || i === 1) {
@@ -98,9 +98,9 @@ test("hovering home's New pill or an Also check card: a darker border and the sa
   }
 });
 
-// The articles' latest article and cards hover with a teal border and the dots, and so do the boxes on Samples,
+// The articles' latest article and cards hover with a darker border and the dots, and so do the boxes on Samples,
 // Feedback and Design partners (the user, 9 Dec 2026). The tool pages' cards are plain in 2.0.
-test("hovering a card on Articles, Samples, Feedback, Design partners, Support or Changelog: a teal border and the dots, with the card's own background", async () => {
+test("hovering a card on Articles, Samples, Feedback, Design partners, Support or Changelog: a darker border and the dots, with the card's own background", async () => {
   for (const [u, sel] of [["/blog/", ".post-feature"], ["/blog/", ".post-cards > li"],
     ["/samples/", ".post-feature"], ["/feedback/", ".box-cards > li"], ["/design-partners/", ".box-cards > li"],
     ["/support/", ".box-cards > li"], ["/support/", ".box-note"], ["/feedback/", ".box-note"], ["/design-partners/", ".box-note"],
@@ -117,7 +117,7 @@ test("hovering a card on Articles, Samples, Feedback, Design partners, Support o
     await page.waitForTimeout(600);
     const on = await dotState(page, 0, sel);
     assert.equal(on.opacity, 1, `${u}: the dots did not fade in`);
-    assert.equal(on.border, on.teal, `${u}: the border is not teal`);
+    assert.equal(on.border, on.control, `${u}: the border does not darken`);
     assert.equal(on.bg, before.bg, `${u}: the background changes on hover`);
     await context.close();
   }

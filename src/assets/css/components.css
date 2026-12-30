@@ -65,8 +65,8 @@
 .c-calcgroup { --c: var(--t-calcgroup); } .c-visual { --c: var(--t-visual); } .c-page { --c: var(--t-page); }
 .c-model { --c: var(--t-model); } .c-report { --c: var(--t-report); }
 
-/* The card (the user, 9 Dec 2026): one box for every card on the site that turns teal at the edge on hover
-   and, on the live pages, shows the hover dots (live.js puts them in every .card). Lists and pages give it
+/* The card (the user, 9 Dec 2026): one box for every card on the site; in 2.0 its edge darkens on hover, as
+   the boards' cards do, and on the live pages it shows the hover dots (live.js puts them in every .card). Lists and pages give it
    their own padding and layout; on the dark band it takes the band's line and sheet. */
 .card { border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl); background: var(--tb-surface); transition: border-color .15s ease; }
 .card:hover { border-color: var(--tb-border-control); }

@@ -65,7 +65,8 @@ test("every inner page on a laptop: frame lines at the content edges, from the h
       const wrap = (${wrapBox})(), main = document.querySelector("main");
       const f = getComputedStyle(main, "::before"), mb = main.getBoundingClientRect();
       const header = document.querySelector(".top").getBoundingClientRect().bottom, foot = document.querySelector(".foot").getBoundingClientRect().top;
-      const reach = Math.abs(mb.top - header) <= 1 && Math.abs(mb.bottom - foot) <= 1;
+      // The 2.0 header floats 12px down over the page, so the lines start under it, with no gap below it.
+      const reach = mb.top <= header + 1 && Math.abs(mb.bottom - foot) <= 1;
       const ok = reach && f.content !== "none" && f.borderLeftWidth === "1px" && f.borderRightWidth === "1px" &&
         Math.abs(mb.left + parseFloat(f.left) - wrap.left) <= 1 && Math.abs(mb.right - parseFloat(f.right) - wrap.right) <= 1;
       return ok ? "" : JSON.stringify({ main: [Math.round(mb.top), Math.round(mb.bottom)], header: Math.round(header), foot: Math.round(foot), line: f.content, left: [Math.round(mb.left + parseFloat(f.left)), Math.round(wrap.left)], right: [Math.round(mb.right - parseFloat(f.right)), Math.round(wrap.right)] });
