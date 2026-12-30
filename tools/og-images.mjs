@@ -24,17 +24,18 @@ const toolFor = (q) => (components.find((c) => (c.answers || []).includes(q.q)) 
 const images = [...live.map((q) => ({ slug: q.slug, h: q.q, p: q.a, chip: `TrailsBI ${toolFor(q)}` })),
   ...components.map((c) => ({ slug: c.slug, h: c.name, p: c.line.replace(/ (\S+)$/, "\u00a0$1"), chip: "Free tool", tool: true }))];
 // Each image's picture of the 2.0 tool (light theme) and the part of it to keep in view: [x0, y0, x1, y1] in the
-// picture's own pixels. The window crops the rest, keeping that part whole.
+// picture's own pixels, small enough that the picture reads at link-preview size. The window crops the rest,
+// keeping that part whole.
 const PICTURES = {
-  "where-used": ["src/samples/img/ws-overview.jpg", [180, 40, 1600, 600]],
-  "rename-impact": ["src/img/tool/diff-light.jpg", [0, 70, 1800, 900]],
-  "unused-columns": ["src/samples/img/ss-health.jpg", [180, 40, 1600, 560]],
-  "column-lineage": ["src/samples/img/ss-trace.jpg", [190, 80, 1600, 900]],
-  "inherited-model": ["src/samples/img/hr-graph.jpg", [200, 90, 1600, 880]],
-  "document-model": ["src/samples/img/ra-diagram.jpg", [180, 80, 1600, 700]],
-  "lineage": ["src/samples/img/ss-trace.jpg", [0, 0, 1600, 900]],
-  "scan": ["src/img/tool/scan-light.jpg", [0, 0, 1800, 1080]],
-  "diff": ["src/img/tool/diff-light.jpg", [0, 0, 1800, 1080]],
+  "where-used": ["src/samples/img/ws-overview.jpg", [190, 40, 1300, 420]],
+  "rename-impact": ["src/img/tool/diff-light.jpg", [60, 480, 1300, 800]],
+  "unused-columns": ["src/samples/img/ss-health.jpg", [190, 40, 1100, 450]],
+  "column-lineage": ["src/samples/img/ss-trace.jpg", [200, 520, 1100, 880]],
+  "inherited-model": ["src/samples/img/hr-graph.jpg", [300, 100, 1150, 880]],
+  "document-model": ["src/samples/img/ra-diagram.jpg", [190, 80, 1100, 500]],
+  "lineage": ["src/samples/img/ss-trace.jpg", [560, 480, 1600, 900]],
+  "scan": ["src/img/tool/scan-light.jpg", [40, 100, 1100, 560]],
+  "diff": ["src/img/tool/diff-light.jpg", [0, 60, 1100, 560]],
 };
 const fileUrl = (p) => pathToFileURL(fileURLToPath(new URL(p, root))).href;
 const font = (f) => fileUrl(`src/assets/fonts/${f}`);
