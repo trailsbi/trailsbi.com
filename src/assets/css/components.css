@@ -57,8 +57,8 @@
 .faq details p { margin: 10px 0 0; max-width: 40em; }
 .faq .cmd { margin-top: 10px; max-width: 32em; }
 
-/* Entity chip: report icon in its type colour, left edge in the same colour */
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; border: 1px solid var(--tb-border); border-left: 3px solid var(--c, var(--tb-border)); border-radius: var(--tb-radius-sm); background: var(--tb-surface); color: var(--ink); font-size: 14px; line-height: 1.35; }
+/* Entity chip: the icon in its type color, a plain border all round (no colored side bar, 30 Dec) */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-sm); background: var(--tb-surface); color: var(--ink); font-size: 14px; line-height: 1.35; }
 .chip svg { width: 16px; height: 16px; flex: none; color: var(--c, currentColor); fill: none; stroke: currentColor; stroke-width: var(--tb-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
 .c-source { --c: var(--t-source); } .c-query { --c: var(--t-query); } .c-table { --c: var(--t-table); }
 .c-column { --c: var(--t-column); } .c-calc { --c: var(--t-calc); } .c-measure { --c: var(--t-measure); }

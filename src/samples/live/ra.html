@@ -627,7 +627,7 @@
   .tb-report__body > :last-child{ margin-bottom: 0 }
 }
 
-/* Model view list: a semantic model is one card, like a table card (tb-row with the model's stripe, chevron, icon,
+/* Model view list: a semantic model is one card, like a table card (tb-row with the chevron, icon,
    name and counts). Its tables follow it as cards of their own, indented one step, and a table's columns follow it
    the same way. Nothing wraps a model's contents in an outer card.
      <div class="tb-modellist"><div class="tb-row tb-modellist__model" style="--k: var(--tb-entity-model)">..</div>
@@ -851,25 +851,41 @@
 .tb-page-header__actions{ display: flex; gap: 8px; margin-left: auto }
 .tb-toolbar{ position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 20px; border-bottom: 1px solid var(--tb-border-subtle) }
 .tb-toolbar__gap{ flex: 1 }
-/* Ribbon layout. The toolbar sits above the view and draws nothing of its own: the controls sit on the
-   page with their own backgrounds. The --tb-ribbon-* variables are kept (transparent, 0) so a theme can bring a strip back. Under it, 8px apart, the view:
-     <main class="tb-main tb-main--ribbon"><div class="tb-toolbar tb-ribbon"/>
+/* View container (30 Dec, after Cal.com: "every view has a main container on the right and everything is inside
+   it"). Every Lineage view (Lineage, Model, Reports, Health, AI readiness, Summary, Workspace) puts its header,
+   toolbar and content in one container beside the sidebar: the surface, a 1px border and the 2xl radius, on the
+   shell's ground, so the sidebar and the app bar stay apart from the work. Scan and Diff pages already work this way.
+     <main class="tb-main tb-main--view">
+       <div class="tb-viewhead"/>                         title and one line of purpose
+       <div class="tb-toolbar tb-ribbon"/>                the view's controls, with a hairline under them
        <div class="tb-view"><div class="tb-canvas"/><aside class="tb-pane"/></div></main>
-   - A view that draws a map or graph (Lineage, Workspace) puts it in .tb-canvas, which is a card of its own.
-     The Details pane beside it is a separate card, 8px away, like the Filters panel in Reports; collapsed, it
-     is a narrow card of its own too.
-   - A view that lists things (Model, Reports, Health, AI readiness, Summary) puts .tb-content straight in the
-     view, with no card and no background of its own: its cards sit on the page ground, lined up with the toolbar.
-   A .tb-panel wrapper around .tb-view, from the first ribbon version, is kept but draws nothing. */
-.tb-main--ribbon{ gap: 8px; overflow: visible; background: transparent; border: 0; border-radius: 0 }
-.tb-toolbar.tb-ribbon{ flex: none; padding: var(--tb-ribbon-pad, 0); border: 1px solid var(--tb-ribbon-border, transparent); border-radius: var(--tb-radius-xl); background: var(--tb-ribbon-bg, transparent) }
-.tb-main--ribbon > .tb-panel{ flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; overflow: visible; background: transparent; border: 0; border-radius: 0 }
-.tb-main--ribbon .tb-view{ gap: 8px; overflow: visible }
-.tb-main--ribbon .tb-view > .tb-canvas{ border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl); background: var(--tb-surface-muted) }
-.tb-main--ribbon .tb-view > .tb-pane{ border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl); overflow: hidden }
-.tb-main--ribbon .tb-view > .tb-pane--collapsed{ flex-basis: 44px }
-.tb-main--ribbon .tb-view > .tb-content{ background: transparent }
-.tb-main--ribbon .tb-view > .tb-content > .tb-content__inner{ padding: 0 0 48px }
+   - Lineage and Workspace: the map fills the view edge to edge on surface-muted, so its white nodes read. It has
+     no border or radius of its own: the container is the frame, and the Lineage card size rule now reads as the
+     container's size.
+   - Model, Reports, Health, AI readiness, Summary: .tb-content sits on the container's surface, and its cards keep
+     their own borders.
+   - The Details pane (and Filters in Reports) sits inside the container, against its right edge, with a hairline
+     on its left. Collapsed, it is the 44px side tab.
+   tb-main--ribbon, the name from the first 2.0 version, means the same thing, so old markup gets the container. */
+.tb-main--view, .tb-main--ribbon{ gap: 0; overflow: hidden; background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl) }
+:is(.tb-main--view, .tb-main--ribbon) > .tb-viewhead{ padding: 14px 16px 6px }
+:is(.tb-main--view, .tb-main--ribbon) .tb-toolbar.tb-ribbon,
+:is(.tb-main--view, .tb-main--ribbon) > .tb-toolbar{ flex: none; padding: 4px 16px 12px; border: 0; border-bottom: 1px solid var(--tb-border); border-radius: 0; background: transparent }
+:is(.tb-main--view, .tb-main--ribbon) > .tb-panel{ flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: transparent; border: 0; border-radius: 0 }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view{ gap: 0; overflow: hidden }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-canvas{ border: 0; border-radius: 0; background: var(--tb-surface-muted) }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-pane{ border: 0; border-left: 1px solid var(--tb-border); border-radius: 0; overflow: hidden; background: var(--tb-surface) }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-pane--collapsed{ flex-basis: 44px }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-content{ background: var(--tb-surface) }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-content > .tb-content__inner{ padding: 20px 20px 48px }
+:is(.tb-main--view, .tb-main--ribbon).tb-view--diagram .tb-content__inner,
+:is(.tb-main--view, .tb-main--ribbon) .tb-view--diagram > .tb-content > .tb-content__inner{ padding: 16px 16px 48px }
+@media (max-width: 600px){
+  .tb-main--view, .tb-main--ribbon{ margin: 0 6px 6px 0; border-radius: var(--tb-radius-xl) }
+  :is(.tb-main--view, .tb-main--ribbon) > .tb-viewhead{ padding: 12px 12px 4px }
+  :is(.tb-main--view, .tb-main--ribbon) .tb-toolbar.tb-ribbon, :is(.tb-main--view, .tb-main--ribbon) > .tb-toolbar{ padding: 4px 12px 10px }
+  :is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-content > .tb-content__inner{ padding: 12px 10px 32px }
+}
 .tb-view{ flex: 1 1 0; display: flex; min-height: 0; overflow: hidden }
 .tb-content{ flex: 1 1 600px; min-width: 0; min-height: 0; overflow: auto; background: var(--tb-surface-muted) }
 .tb-content__inner{ max-width: var(--tb-content-max); margin: 0 auto; padding: 24px 28px 48px }
@@ -917,22 +933,23 @@
 .tb-inline-code{ padding: 1px 6px; border-radius: var(--tb-radius-sm); background: var(--tb-surface-subtle); color: var(--tb-text-emphasis); font: .88em var(--tb-font-mono) }
 
 /* ---------- Lineage nodes (cards on the map) and list rows ----------
-   The 3px stripe is the only entity color on a node. Mono has no stripe: the side is the same 1px border as the rest. */
+   Cards carry no colored side bar (30 Dec): every side is the same 1px border, and the entity icon alone
+   names the kind. Color, Mono only changes the icon's color. */
 .tb-node{
   position: relative; display: flex; flex-direction: column; width: var(--tb-card-width); padding: 0; text-align: left; cursor: pointer;
-  background: var(--tb-surface); border: 1px solid var(--tb-border); border-left: var(--tb-stripe-width, 3px) solid var(--tb-stripe, var(--k)); border-radius: var(--tb-radius-lg);
+  background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-lg);
   box-shadow: var(--tb-shadow-card); font-size: var(--tb-ui-s-size); color: var(--tb-text-emphasis);
   transition: opacity var(--tb-duration-base) var(--tb-ease-standard);
 }
-.tb-node:hover{ border-color: var(--tb-border-control); border-left-color: var(--tb-stripe-hover, var(--tb-stripe, var(--k))) }
+.tb-node:hover{ border-color: var(--tb-border-control) }
 /* Connected: a card on the selected card's path. Its stroke is a step stronger than hover (text-subtle against
    border-control), so the path reads at a glance without competing with the selection ring. */
-.tb-node--connected, .tb-node--connected:hover{ border-color: var(--tb-text-subtle); border-left-color: var(--tb-stripe-connected, var(--tb-stripe, var(--k))) }
-.tb-node:is(.tb-node--selected, [aria-pressed="true"]){ border-color: var(--tb-text-emphasis); border-left-color: var(--tb-stripe-selected, var(--k)); box-shadow: 0 0 0 1px var(--tb-text-emphasis), var(--tb-shadow-selected) }
+.tb-node--connected, .tb-node--connected:hover{ border-color: var(--tb-text-subtle) }
+.tb-node:is(.tb-node--selected, [aria-pressed="true"]){ border-color: var(--tb-text-emphasis); box-shadow: 0 0 0 1px var(--tb-text-emphasis), var(--tb-shadow-selected) }
 .tb-node--dimmed{ opacity: .38 }
 .tb-node--hidden .tb-node__name{ font-style: italic }
-.tb-node--unused{ border-style: dashed; border-color: var(--tb-warning-border); border-left-style: solid }
-.tb-node--external{ border-style: dashed; border-left-style: solid }
+.tb-node--unused{ border-style: dashed; border-color: var(--tb-warning-border) }
+.tb-node--external{ border-style: dashed }
 .tb-node__head{ display: flex; align-items: center; gap: 8px; padding: 9px 10px 0 }
 .tb-node__name{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600 }
 .tb-node__sub{ padding: 1px 10px 0 34px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--tb-caption-size); color: var(--tb-text-subtle) }
@@ -950,7 +967,7 @@
 
 .tb-row{
   display: flex; align-items: center; gap: 8px; min-height: var(--tb-row-height); padding: 0 10px;
-  background: var(--tb-surface); border: 1px solid var(--tb-border); border-left: var(--tb-stripe-width, 3px) solid var(--tb-stripe, var(--k, var(--tb-border))); border-radius: var(--tb-radius-md);
+  background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md);
   font-size: var(--tb-ui-s-size); color: var(--tb-text-emphasis); text-decoration: none;
 }
 :is(a, button).tb-row{ cursor: pointer } :is(a, button).tb-row:hover{ background-color: var(--tb-surface-muted); color: var(--tb-text-emphasis) }
@@ -1275,6 +1292,50 @@
 /* Canvas views on a phone (Lineage, Workspace, Model diagram) open with the Details pane closed to its side tab,
    so the map and the zoom control show first. The pane opens over the map when an item is picked. */
 @media (max-width: 600px){ .tb-zoom{ max-width: calc(100% - 16px) } }
+
+/* Model diagram, 30 Dec. Diagram mode spans the full width but keeps the height of its content:
+     <div class="tb-view tb-view--diagram"><div class="tb-content"><div class="tb-content__inner">
+       <section class="tb-diagramcard"><header class="tb-diagramcard__head">name, counts, Export</header>
+         <div class="tb-diagramcard__body">tables and lines .. <div class="tb-zoom"/></div></section>
+     </div></div><aside class="tb-pane"/></div>
+   - The model's card spans the view's whole width up to Details: no content max-width.
+   - Its height follows the diagram: the body is as tall as the diagram at the current zoom, plus 16px, never
+     stretched to fill the view. Several models stack, 16px apart, and the view scrolls.
+   - On first open, and on Fit, the zoom fits the diagram's width in the body (at most 100%), so every table
+     shows and none is cut at the right edge. Tables and lines are clipped at the body's rounded edge.
+   - The zoom control sits inside the body, 12px from its bottom right corner, as on the Lineage map. */
+.tb-view--diagram > .tb-content > .tb-content__inner{ max-width: none; display: flex; flex-direction: column; gap: 16px }
+.tb-diagramcard{ display: flex; flex-direction: column; box-sizing: border-box; padding: 16px 18px; background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-xl) }
+.tb-diagramcard__head{ flex: none; display: flex; align-items: center; gap: 10px; padding: 0 0 12px }
+.tb-diagramcard__body{ position: relative; min-height: 120px; padding: 8px 8px 56px; overflow: hidden; border: 1px solid var(--tb-border-subtle); border-radius: var(--tb-radius-lg); background: var(--tb-surface-muted) }
+.tb-diagramcard__body > .tb-zoom{ position: absolute; right: 12px; bottom: 12px; z-index: 2 }
+
+/* From the 30 Dec Cal.com comparison.
+   View header: every Lineage view (Lineage, Model, Reports, Health, AI readiness, Summary, Workspace) opens with
+   its title and one gray line saying what it is for, above the toolbar, on the shell background.
+     <div class="tb-viewhead"><h2 class="tb-viewhead__title">Health</h2>
+       <p class="tb-viewhead__desc">Rule checks on the model, to fix before you publish.</p>
+       <div class="tb-viewhead__actions">at most one primary button</div></div>
+   Scan and Diff keep their result line as the page's opening line. */
+.tb-viewhead{ flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 2px 4px 0 }
+.tb-viewhead__title{ margin: 0; font-size: var(--tb-heading-size); line-height: var(--tb-heading-line); font-weight: 600; color: var(--tb-text-emphasis) }
+.tb-viewhead__desc{ margin: 0; min-width: 0; font-size: var(--tb-ui-s-size); line-height: 20px; color: var(--tb-text-subtle) }
+.tb-viewhead__actions{ margin-left: auto; align-self: center; display: flex; gap: 8px }
+@media (max-width: 600px){
+  .tb-viewhead{ flex-direction: column; align-items: stretch; padding: 0 2px }
+  .tb-viewhead__desc{ display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+  .tb-viewhead__actions{ margin-left: 0 }
+}
+/* Change since the last saved run, under a tile's label, on the Health and AI readiness tiles only (not Summary). Problem counts (errors, warnings) that went up use
+   warning, down use success; every other count stays gray. Left out on the first run and with --no-save.
+     <p class="tb-kpi__change tb-kpi__change--better" title="Since run 13, 28 Dec 18:20">2 fewer than last run</p> */
+.tb-kpi__change{ margin: 4px 0 0; font-size: var(--tb-caption-size); line-height: var(--tb-caption-line); color: var(--tb-text-subtle); font-variant-numeric: tabular-nums }
+.tb-kpi__change--worse{ color: var(--tb-warning) }
+.tb-kpi__change--better{ color: var(--tb-success) }
+@media (max-width: 600px){ .tb-kpis > .tb-kpi:has(> .tb-kpi__label > .tb-icon) > .tb-kpi__change{ display: none } }
+/* A display headline's closing full stop. Plus Jakarta's full stop sits a little away from its word at display
+   sizes, so the site wraps a headline's last "." in tb-stop at build time and pulls it in. 32px and up only. */
+.tb-stop{ margin-left: -0.06em }
 /* Light theme. The dark theme below redefines the same tokens; it follows the
    system setting until the header switch picks one (data-theme on <html>). */
 :root{
@@ -2138,25 +2199,31 @@ h1.tb-appbar__project{ margin: 0 0 0 10px; line-height: 1.3; letter-spacing: 0 }
 .tb-appbar > .tb-search{ flex: 0 1 520px; min-width: 160px; margin: 0 auto }
 .tb-appbar__project{ flex: 0 1 auto; max-width: 28%; }
 .tb-appbar__end{ margin-left: 0; flex: none }
-.view-title{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
+/* The view header (design system tb-viewhead): the view's name and one gray line of purpose, above the toolbar,
+   inside the view container (its padding is the design system's). */
+.tb-main > .tb-viewhead{ margin: 0 }
 .gsearch > #gIcon{ display: flex; flex: none }
 .gsearch > #hits:empty{ display: none }
 .gsearch > input:not(:placeholder-shown) ~ .tb-kbd{ display: none }
-/* The toolbar is a ribbon above the view's panel (tb-main--ribbon, tb-ribbon, tb-panel in ds/trailsbi.css): a
-   holder for the view's controls: in light a strip in the map's background, in dark nothing of its own
-   (--tb-ribbon-* in ds/trailsbi.css). */
-.toolbar.tb-toolbar{ flex: none; gap: 8px 10px; padding: var(--tb-ribbon-pad, 0); border: 1px solid var(--tb-ribbon-border, transparent); border-radius: var(--tb-radius-xl); background: var(--tb-ribbon-bg, transparent) }
+/* The view container (design system tb-main--view, 30 Dec, after Cal.com): every view's header, toolbar and
+   content sit in one rounded, bordered container beside the sidebar, on the shell's gray. The toolbar draws
+   nothing of its own but a hairline under it. */
+.toolbar.tb-toolbar{ flex: none; gap: 8px 10px; padding: 4px 16px 12px; border: 0; border-bottom: 1px solid var(--tb-border); border-radius: 0; background: transparent }
 .tb-panel > .tab{ min-width: 0 }
 .pop, .tb-popover{ max-width: calc(100vw - 16px); box-sizing: border-box }   /* menus fit a phone; 05-controls.js keeps them on screen */
-/* Under the ribbon, 8px apart (the design system's ribbon layout). Lineage and Workspace draw a map: the map is a
-   card of its own, and the Details pane beside it is a separate card, like the Filters panel in Reports (collapsed,
-   a narrow card). The list views (Model, Reports, Health, AI readiness, Summary) have no card around them: their
-   own cards sit on the page, lined up with the toolbar. Model's Details pane is a card of its own too. */
-.tb-main--ribbon .split{ gap: 8px }
-#tab-graph .canvas-wrap, #tab-ws .canvas-wrap{ overflow: hidden; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl); background: var(--tb-surface-muted) }
-.tb-main--ribbon .side{ overflow: hidden; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl) }
+/* Under the toolbar, inside the container. Lineage and Workspace: the map fills the container on light gray, with
+   no border of its own, and the Details pane sits against its right edge with a hairline on its left (collapsed,
+   the narrow side tab). The list views (Model, Reports, Health, AI readiness, Summary) sit on the container's
+   white with 20px around them; their cards keep their own borders. */
+.tb-main--ribbon .split{ gap: 0 }
+#tab-graph .canvas-wrap, #tab-ws .canvas-wrap{ overflow: hidden; border: 0; border-radius: 0; background: var(--tb-surface-muted) }
+.tb-main--ribbon .side{ overflow: hidden; border: 0; border-left: 1px solid var(--tb-border); border-radius: 0; background: var(--tb-surface) }
 #tab-model .canvas-wrap{ background: transparent }
-.tb-main--ribbon .doc, .tb-main--ribbon #tab-model .doc, .tb-main--ribbon #tab-report .doc{ padding: 0 0 48px; background: transparent }
+.tb-main--ribbon .doc, .tb-main--ribbon #tab-model .doc, .tb-main--ribbon #tab-report .doc{ padding: 20px 20px 48px; background: var(--tb-surface) }
+@media (max-width: 600px){
+  .tb-main--ribbon .doc, .tb-main--ribbon #tab-model .doc, .tb-main--ribbon #tab-report .doc{ padding: 12px 10px 32px }
+  .toolbar.tb-toolbar{ padding: 4px 12px 10px }
+}
 /* Switches: each option has its icon and its name. In the toolbar on narrow pages only the icon shows; the
    name stays for screen readers, and the title names it on hover (from 1100px down, with the date). */
 .seg button:has(> .seg-ic){ display: inline-flex; align-items: center; gap: 6px }
@@ -2365,7 +2432,7 @@ svg text{ font-family: var(--tb-font-sans) }
 .colhead .cnt{ fill: var(--tb-text-subtle); font-weight: 400 }
 .e{ stroke: var(--tb-edge-rest); stroke-width: 1; opacity: 1 }
 
-/* Cards: white, a hairline border rounded 10px, the 3px stripe of their kind. */
+/* Cards: white, a hairline border rounded 10px. No colored side bar (30 Dec): the entity icon names the kind. */
 .n .box{ fill: var(--tb-surface); stroke: var(--tb-border); stroke-width: 1; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .04)) }
 .n:hover .box{ stroke: var(--tb-border-control); stroke-width: 1 }
 .n .t1{ font-size: var(--tb-ui-s-size); font-weight: 600; fill: var(--tb-text-emphasis) }
@@ -2391,8 +2458,6 @@ svg.detailed.focusing .n:not(.up):not(.down):not(.focus) .nact, svg.detailed.sea
 .n.broken .box{ stroke: var(--tb-danger); stroke-dasharray: 4 3; fill: var(--tb-danger-subtle) }
 .n.s-report .box{ stroke: var(--c); stroke-dasharray: 5 3 }
 .n:focus-visible:not(.focus) .box{ stroke: var(--tb-text-emphasis); stroke-width: 2; stroke-dasharray: none }
-/* Mono: no colour stripe; the card's side is its plain border, like the other three. */
-[data-icons="mono"] .n rect.bar{ display: none }
 
 /* Selection: a dark ring on the card, the rest dimmed; what feeds it in the text colour, what uses it in teal.
    A dimmed card fades its inside to 38% and keeps an opaque face, so the lines behind it stay hidden. */
@@ -2448,7 +2513,7 @@ svg.focusing .n:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle); 
 .glocal.off .seg{ opacity: .55 }
 
 /* The Details pane: 360px, a fixed header, then the item's kind, name, facts, code and what feeds it and what it
-   feeds, each list in rows with their kind's stripe. Restyled through the classes it already has. */
+   feeds, each list in rows. Restyled through the classes it already has. */
 .side{ width: var(--tb-pane-width); background: var(--tb-surface); border-left: 1px solid var(--tb-border-subtle) }
 .side-head{ padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--tb-border-subtle) }
 .side-title{ font-size: var(--tb-ui-size); font-weight: 600; color: var(--tb-text-emphasis) }
@@ -2485,19 +2550,17 @@ svg.focusing .n:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle); 
 .pane .pcards{ display: flex; flex-direction: column; gap: 6px; margin: 6px 0 4px }
 .pane .card.fcard{
   min-height: var(--tb-row-height); gap: 8px; margin: 0; padding: 0 10px; border: 1px solid var(--tb-border);
-  border-left: 3px solid var(--c); border-radius: var(--tb-radius-md); background: var(--tb-surface); box-shadow: none;
+  border-radius: var(--tb-radius-md); background: var(--tb-surface); box-shadow: none;
   color: var(--tb-text-emphasis); font-size: var(--tb-ui-s-size);
 }
 .pane .card.fcard > .bar{ display: none }
-.pane .card.fcard:hover{ border-color: var(--tb-border-control); border-left-color: var(--c); background: var(--tb-surface-muted) }
+.pane .card.fcard:hover{ border-color: var(--tb-border-control); background: var(--tb-surface-muted) }
 .pane .card.fcard > .ic{ width: 15px; height: 15px; stroke-width: var(--tb-icon-stroke) }
 .pane .fcard .fname{ font-size: var(--tb-ui-s-size); font-weight: 500; color: var(--tb-text-emphasis) }
 .pane .fcard .fname.hid{ font-style: italic; color: var(--tb-text-emphasis) }
 .pane .fcard small{ margin-left: auto; font-size: var(--tb-caption-size); color: var(--tb-text-subtle); white-space: nowrap }
 .pane .fcard .fnote + small{ margin-left: 8px }
 .pane .fcard .fnote{ font-size: var(--tb-caption-size); color: var(--tb-text-subtle) }
-[data-icons="mono"] .pane .card.fcard{ border-left-width: 1px; border-left-color: var(--tb-border); padding-left: 12px }
-[data-icons="mono"] .pane .card.fcard:hover{ border-left-color: var(--tb-border-control) }
 .pane .warn{ margin: 12px 0 0; padding: 10px 12px; border: 0; border-radius: var(--tb-radius-md); background: var(--tb-danger-subtle); color: var(--tb-danger) }
 .pane .note{ margin: 12px 0 0; padding: 10px 12px; border: 0; border-radius: var(--tb-radius-md); background: var(--tb-surface-subtle); color: var(--tb-text) }
 .pane .empty{ padding-top: 6px; color: var(--tb-text-subtle); font-size: var(--tb-ui-s-size) }
@@ -2515,15 +2578,15 @@ svg.focusing .n:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle); 
    (Model, Model code, Diagram, Reports, Cleanup, Health, AI readiness, Summary), on the views' existing markup.
    Loaded after lineage.css. The rules from the first review of step 3 hold here too
    (trailsbi-design-system README): action icons are the sidebar's, hover controls keep their room, left-out
-   items are hatched only, and Mono greys every entity colour and turns stripes into the border colour. */
+   items are hatched only, and Mono greys every entity color. No card has a colored side or top bar (30 Dec):
+   the entity icon names the kind. */
 
 /* ---------- Shared: the row (Model rows, page cards, visual rows, findings, filters) ---------- */
 .card{ border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md, 8px); box-shadow: none;
-  background: var(--tb-surface); color: var(--tb-text-emphasis); overflow: hidden; padding: 6px 10px 6px 13px; gap: 8px }
-.card .bar{ width: 3px; background: var(--c) }
+  background: var(--tb-surface); color: var(--tb-text-emphasis); overflow: hidden; padding: 6px 10px; gap: 8px }
+.card .bar, .n rect.bar, .wi rect.bar{ display: none }
 .card:hover{ border-color: var(--tb-border-control) }
 .card.on{ border-color: var(--tb-text-emphasis); box-shadow: 0 0 0 1px var(--tb-text-emphasis) }
-[data-icons="mono"] .card .bar{ display: none }
 
 /* The panel the views sit in: one width, centred, on the muted ground (Model, Health, AI readiness, Summary). */
 #modelDoc, #healthDoc, #aiDoc, #sumDoc{ max-width: none; margin: 0 }   /* no outer card: edge to edge with the toolbar */
@@ -2675,17 +2738,14 @@ pre.mcode{ border: 0; border-radius: 10px; background: var(--tb-code-surface); c
 .dwrap{ border: 0; border-radius: 0; background: transparent }
 .dsec > p{ margin: 0; padding: 14px 18px }
 .dcanvas{ background: transparent }
-/* A table: a white card with its kind's 3px stripe along the top, rounded 10px. */
-.dcard{ border: 1px solid var(--tb-border); border-top: 3px solid var(--c); border-left-width: 1px; border-radius: 10px;
+/* A table: a white card with a hairline border, rounded 10px. */
+.dcard{ border: 1px solid var(--tb-border); border-radius: 10px;
   background: var(--tb-surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .04) }
-.dcard:hover{ border-color: var(--tb-border-control); border-top-color: var(--c) }
+.dcard:hover{ border-color: var(--tb-border-control) }
 .dcard.sel{ box-shadow: 0 0 0 1px var(--tb-text-emphasis) }
 .dcard.sel::after{ border: 0 }
 .dcard.sel, .dcard.sel:hover{ border-color: var(--tb-text-emphasis); border-top-color: var(--c) }
 .dcard.lit{ border-color: var(--tb-border-control); border-top-color: var(--c); box-shadow: var(--tb-shadow-card, 0 1px 2px rgba(0,0,0,.06)) }
-[data-icons="mono"] .dcard{ border-top-width: 1px; border-top-color: var(--tb-border) }
-[data-icons="mono"] .dcard:hover, [data-icons="mono"] .dcard.lit{ border-top-color: var(--tb-border-control) }
-[data-icons="mono"] .dcard.sel, [data-icons="mono"] .dcard.sel:hover{ border-top-color: var(--tb-text-emphasis) }
 .dhead{ background: var(--tb-surface); border-bottom-color: var(--tb-border-subtle); font-weight: 600 }
 .dhead b{ font-weight: 600; color: var(--tb-text-emphasis) }
 .dcard.hid .dhead b{ color: var(--tb-text-emphasis) }
@@ -2726,8 +2786,8 @@ pre.mcode{ border: 0; border-radius: 10px; background: var(--tb-code-surface); c
 .rep h5, .rep h5.phead{ margin: 0 0 8px; padding: 0; border-bottom: 0; font-size: 11px; font-weight: 600; letter-spacing: .05em;
   text-transform: uppercase; color: var(--tb-text-emphasis); justify-content: flex-start; gap: 6px }
 .rep h5.phead .cnt{ color: var(--tb-text-emphasis); font-weight: 600 }
-/* A page: a 10px card, its stripe in the page colour, the open page with the dark ring. */
-.pcard{ padding: 10px 12px 10px 15px; border-radius: 10px; align-items: flex-start; margin-bottom: 10px }
+/* A page: a 10px card, the open page with the dark ring. */
+.pcard{ padding: 10px 12px; border-radius: 10px; align-items: flex-start; margin-bottom: 10px }
 .pcard > .ic{ margin-top: 2px }
 .pcard .ct b{ font-size: 14px; font-weight: 600; color: var(--tb-text-emphasis) }
 .pcard .ct b.hid{ color: var(--tb-text-emphasis) }
@@ -2839,7 +2899,7 @@ pre.mcode{ border: 0; border-radius: 10px; background: var(--tb-code-surface); c
 .dexport .dexp-btn{ display: inline-flex; align-items: center; gap: 6px }
 
 /* ---------- Workspace (Workspace board) ---------- */
-/* Cards: rounded 10px, the kind's 3px stripe, 13px name, 12px line, a 30px footer of counts. */
+/* Cards: rounded 10px, no colored side bar, 13px name, 12px line, a 30px footer of counts. */
 .wi .box{ fill: var(--tb-surface); stroke: var(--tb-border); stroke-width: 1; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .04)) }
 .wi.k-external .box{ stroke: var(--tb-border-control); stroke-dasharray: 5 3 }
 .wi .ico{ stroke-width: var(--tb-icon-stroke, 1.75) }
@@ -2858,7 +2918,6 @@ svg.focusing .wi:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle);
 .wi.focus .box{ stroke: var(--tb-text-emphasis); stroke-width: 2 }
 .wi:focus-visible:not(.focus) .box{ stroke: var(--tb-text-emphasis); stroke-width: 2; stroke-dasharray: none }
 .wi.match .box{ fill: color-mix(in srgb, var(--tb-warning-subtle, #FEF3C7) 60%, var(--tb-surface)); stroke: var(--tb-text-emphasis); stroke-width: 1 }
-[data-icons="mono"] .wi rect.bar{ display: none }
 /* The Details pane: the board's Legend heading, and a dashed box for a model from another workspace. */
 #wsPanel .legend{ margin-top: 10px }
 .lg-dash{ display: inline-block; width: 16px; height: 12px; box-sizing: border-box; margin: 0 1px;
@@ -2989,9 +3048,8 @@ svg.focusing .wi:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle);
    indented one step; nothing wraps a model's contents in an outer card (the design system's tb-modellist). */
 #modelDoc .rep.mdl{ border: 0; border-radius: 0; background: transparent; overflow: visible; margin: 0 0 12px }
 #modelDoc .mdl > .rep-h{ min-height: 44px; padding: 0 12px; border: 1px solid var(--tb-border); border-radius: 10px;
-  background: var(--tb-surface); box-shadow: inset 3px 0 0 var(--tb-entity-model); font-size: var(--tb-ui-size) }
+  background: var(--tb-surface); font-size: var(--tb-ui-size) }
 #modelDoc .mdl > .rep-h:hover{ border-color: var(--tb-border-control) }
-[data-icons="mono"] #modelDoc .mdl > .rep-h{ box-shadow: none }
 #modelDoc .mdl .mbody{ padding: 6px 0 0 18px }
 #modelDoc .mdl.collapsed > .rep-h{ padding-bottom: 0 }
 
@@ -3030,6 +3088,23 @@ svg.focusing .wi:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle);
   .hpass li a{ display: inline-block; padding: 8px 0; margin: -8px 0 }
   .hpass > summary{ padding: 8px 0; margin: -8px 0 }
 }
+
+/* Model diagram (Adnaan, 30 Dec): the model's card spans the view up to Details with no content max-width, and it is
+   as tall as its diagram, not the view. The diagram fits the card's width (at most 100%) and pans sideways when zoomed
+   in; the zoom sits inside the body at its bottom right, with room kept under the tables so it covers none. */
+#modelScroll.dmode{ display: block; max-width: none; overflow: auto }
+.tb-main--ribbon #tab-model #modelScroll.dmode{ padding: 0 0 16px }
+#modelScroll.dmode > #mdDiagram{ display: flex; flex-direction: column; gap: 16px; padding: 0; max-width: none }
+#mdDiagram > .dsec{ flex: none; margin: 0; overflow: hidden }
+#mdDiagram .dbody{ position: relative; overflow: hidden; border-radius: 0 0 12px 12px }
+#mdDiagram .dpan{ overflow-x: auto; overflow-y: hidden; display: flex; padding: 16px 16px 60px }
+#mdDiagram .dpan > .dwrap{ flex: none; margin: 0 auto }
+#mdDiagram .dbody > .zoom{ position: absolute; right: 12px; bottom: 12px; z-index: 2 }
+
+/* Change since the last saved run (design system tb-kpi__change), under a tile's label. On phones, where the
+   error, warning, info and passed tiles are an icon and a number on one row, the line is left out. */
+.hstat .hchange{ display: block }
+@media (max-width: 600px){ #healthDoc .hstat:not(.hscore) .hchange, #aiDoc .hstat:not(.hscore) .hchange{ display: none } }
 </style>
 </head>
 <body class="tb-root">
@@ -3055,7 +3130,7 @@ svg.focusing .wi:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle);
     <dt>Sharing</dt><dd>This page contains your model's table, column and measure names, DAX and data-source addresses. Share it only where that is allowed. For pictures you post publicly, export diagrams with <b>Hide table and column names</b>.</dd>
     <dt>Trademarks</dt><dd>Power BI is a trademark of Microsoft. TrailsBI is not affiliated with or endorsed by Microsoft.</dd>
   </dl>
-  <div class="ab-foot"><a href="https://trailsbi.com" target="_blank" rel="noopener noreferrer">trailsbi.com</a><a href="https://github.com/trailsbi" target="_blank" rel="noopener noreferrer">github.com/trailsbi</a><a href="https://trailsbi.com/design-partners/" target="_blank" rel="noopener noreferrer">Become a Design Partner</a><span>&copy; 2026 TrailsBI</span></div>
+  <div class="ab-foot"><a href="https://trailsbi.com" target="_blank" rel="noopener noreferrer">trailsbi.com</a><a href="https://github.com/trailsbi" target="_blank" rel="noopener noreferrer">github.com/trailsbi</a><a href="https://trailsbi.com/design-partners/" target="_blank" rel="noopener noreferrer">Become a design partner</a><span>&copy; 2026 TrailsBI</span></div>
 </dialog>
 <dialog id="filterPop" aria-labelledby="filterTitle">
   <div class="fp-head"><h2 id="filterTitle">Filter</h2><button class="tb-btn tb-btn--icon ab-x" id="filterClose" aria-label="Close"><span class="appear-ic" data-icon="ui_close" data-size="14"></span></button></div>
@@ -3103,7 +3178,7 @@ svg.focusing .wi:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle);
             <button id="icColour" aria-pressed="true"><span class="appear-sw appear-sw--colour" aria-hidden="true"></span>Color</button>
             <button id="icMono" aria-pressed="false"><span class="appear-sw" aria-hidden="true"></span>Mono</button>
           </div></div>
-        <p class="tb-hint__text" id="appearHintText" hidden>Mono turns entity icons grey and removes the color stripe on cards.</p>
+        <p class="tb-hint__text" id="appearHintText" hidden>Mono turns entity icons gray.</p>
       </div>
     </div>
     <button class="tb-btn tb-btn--icon" id="aboutBtn" title="About TrailsBI Lineage" aria-label="About TrailsBI Lineage" aria-haspopup="dialog"><span class="appear-ic" data-icon="ui_info" data-size="17"></span></button>
@@ -3125,7 +3200,8 @@ svg.focusing .wi:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle);
   <div class="rail-foot" id="railFoot" hidden></div>
 </aside>
 <main class="tb-main tb-main--ribbon views">
-  <h2 id="viewTitle" class="view-title">Lineage</h2>
+  <div class="tb-viewhead" id="viewHead"><h2 id="viewTitle" class="tb-viewhead__title">Lineage</h2>
+    <p id="viewDesc" class="tb-viewhead__desc">Where each number comes from, and everything that uses it.</p></div>
   <div class="toolbar tb-toolbar tb-ribbon" id="toolbar">
     <div class="menu scope" id="scopeBox" hidden>
       <button class="tbtn" id="scopeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="scopePop"></button>
@@ -3529,6 +3605,16 @@ document.querySelectorAll(".rail button[data-tab]").forEach(function (b) {
 });
 var VIEW_TITLE = {ws: "Workspace", graph: "Lineage", model: "Model", report: "Reports", health: "Health",
                   ai: "AI readiness", sum: "Summary"};
+/* Each view opens with its name and one gray line saying what it is for (the design system's tb-viewhead). */
+var VIEW_DESC = {
+  graph: "Where each number comes from, and everything that uses it.",
+  model: "The tables, columns, measures and relationships in the semantic model.",
+  report: "Every page and visual, and the fields each one uses.",
+  health: "Rule checks on the model, to fix before you publish.",
+  ai: "How well Copilot and AI agents can read this model.",
+  sum: "What this project holds, and what needs a look.",
+  ws: "Every model and report in the folder, and which reports use which model."
+};
 function switchTab(name) {
   document.querySelectorAll(".rail button[data-tab]").forEach(function (b) {
     var on = b.dataset.tab === name;
@@ -3536,6 +3622,7 @@ function switchTab(name) {
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   $("viewTitle").textContent = VIEW_TITLE[name] || "";
+  $("viewDesc").textContent = VIEW_DESC[name] || "";
   document.querySelectorAll(".tab").forEach(function (t) {
     t.classList.toggle("on", t.id === "tab-" + name);
   });
@@ -3667,7 +3754,7 @@ function isVisible(n) {
 var NODE_W = 200, NODE_TOP = 54, NODE_FOOT = 28, NODE_H = NODE_TOP + NODE_FOOT, GAP = 14, COL_GAP = 60, TOP = 50, PAD = 24;
 var CARD_TEXT_X = 37;
 var CARD_R = 10;
-/* The card's outline, rounded at every corner. Its colour stripe is clipped to it (#cardClip). */
+/* The card's outline, rounded at every corner. */
 function cardOutline(h) {
   var w = NODE_W, r = CARD_R;
   return "M" + r + ",0H" + (w - r) + "A" + r + "," + r + " 0 0 1 " + w + "," + r +
@@ -4112,10 +4199,9 @@ function nodeCard(n, p) {
             (n.sub === "report" ? "\nDefined in the report " + (n.reportname || "") + ", not the semantic model" : "") +
             (n.page ? "\nPage: " + n.page : "") +
             (mk.length ? "\n" + mk.map(function (x) { return x[1]; }).join(" · ") : "");
-  // The Cards board (26 Dec 2026): a white card with a hairline border, rounded 10px, and a 3px stripe of its
-  // kind's colour down the left, clipped to the card's corners.
-  var kids = [sg("path", {"class": "box", d: CARD_PATH}),
-              sg("rect", {"class": "bar", width: 3, height: NODE_H, "clip-path": "url(#cardClip)"})];
+  // The Cards board: a white card with a hairline border, rounded 10px. No colored side bar (30 Dec): the
+  // entity icon alone names the kind.
+  var kids = [sg("path", {"class": "box", d: CARD_PATH})];
   if (state.dense === "compact") {
     // One line: a 15px icon, the name, and a visual's type at the right end.
     var ca = cardActions(n, NODE_W - 6, (NODE_H - 22) / 2);
@@ -4152,7 +4238,6 @@ function nodeCard(n, p) {
 function render() {
   L = layout();
   var out = [];
-  out.push(sg("defs", null, sg("clipPath", {id: "cardClip"}, sg("path", {d: CARD_PATH}))));
   L.heads.forEach(function (hd) {
     out.push(sg("text", {"class": "colhead", x: hd.x, y: hd.y}, [hd.label + " ", sg("tspan", {"class": "cnt"}, hd.count)]));
   });
@@ -6865,12 +6950,13 @@ function buildDiagram() {
                        [V.rels.length, "relationship", "relationships", "relationship"]]),
         dExportMenu()
       ]),
-      // The card keeps the pane's width; a diagram wider than that scrolls inside it, header in view.
-      h("div", {"class": "dbody"}, h("div", {"class": "dwrap", "data-w": CW, "data-h": CH},
+      // The card spans the view up to Details and is as tall as the view (the design system's tb-diagramcard).
+      // Its body clips the diagram at its rounded edge, and the diagram pans both ways inside it (dpan).
+      h("div", {"class": "dbody"}, h("div", {"class": "dpan"}, h("div", {"class": "dwrap", "data-w": CW, "data-h": CH},
         h("div", {"class": "dcanvas", style: "width:" + CW + "px;height:" + CH + "px"}, [
           sg("svg", {"class": "dlines", width: CW, height: CH}, [layer.lines, sg("g", {"class": "dbars"}, layer.bars)]),
           V.tables.map(function (t) { var p = L.pos[t.n]; return p ? dTableCard(t, p, m.key, keys) : null; })
-        ])))
+        ]))))
     ]));
   });
   live.forEach(function (m) {
@@ -6880,10 +6966,16 @@ function buildDiagram() {
         (m.live.database || m.live.server) + ", so its tables and relationships are defined there rather than in the project.")
     ]));
   });
+  var zoom = $("mdZoom"), wrap = $("modelScroll").parentNode;
+  if (zoom.parentNode !== wrap) wrap.appendChild(zoom);   // out of the old cards before they go
   fill($("mdDiagram"), out);
+  var body = $("mdDiagram").querySelector(".dbody");     // the zoom sits inside the (first) card's body
+  if (body) body.appendChild(zoom);
   if (WORKSPACE) applyScopeToDocs();
   applyDiagramZoom();
   showDiagramSelection();
+  // The first time the diagram shows, it fits every table in its card (never above 100%), centred.
+  if (!state.dFitted && $("mdDiagram").offsetParent) { state.dFitted = true; requestAnimationFrame(fitDiagram); }
 }
 /* ---------- Export a model diagram as a picture ----------
    The diagram on screen is HTML cards over an SVG of the relationship lines,
@@ -7274,22 +7366,18 @@ function setDiagramZoom(z) {
 $("mdZIn").addEventListener("click", function () { setDiagramZoom(state.dZoom * 1.25); });
 $("mdZOut").addEventListener("click", function () { setDiagramZoom(state.dZoom / 1.25); });
 $("mdZLevel").addEventListener("click", function () { setDiagramZoom(1); });
-/* Fit: every diagram as wide as the pane allows; a single diagram also fits the pane's height. */
+/* Fit: every model's diagram fits its card's width, at most 100%, centred; the card is as tall as what it holds. */
 function fitDiagram() {
-  var sc = $("modelScroll"), r0 = sc.getBoundingClientRect(), z = 2;
+  var z = 1;
   var ws = Array.prototype.filter.call($("mdDiagram").querySelectorAll(".dwrap"), function (w) { return w.offsetParent; });
   if (!ws.length) return;
   ws.forEach(function (w) {
-    var left = w.getBoundingClientRect().left - r0.left + sc.scrollLeft;
-    z = Math.min(z, (sc.clientWidth - 2 * left - 4) / +w.getAttribute("data-w"));
+    var pan = w.parentNode, cs = getComputedStyle(pan);
+    var room = pan.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    z = Math.min(z, room / +w.getAttribute("data-w"));
   });
-  if (ws.length === 1) {
-    var w = ws[0], r = w.getBoundingClientRect(), left = r.left - r0.left + sc.scrollLeft;
-    var top = r.top - r0.top + sc.scrollTop;
-    z = Math.min(z, (sc.clientHeight - top - left - 4) / +w.getAttribute("data-h"));
-  }
   setDiagramZoom(Math.min(z, 1));
-  sc.scrollTo(0, 0);
+  ws.forEach(function (w) { w.parentNode.scrollTo(0, 0); });
 }
 $("mdZFit").addEventListener("click", fitDiagram);
 function cssq(v) { return (window.CSS && CSS.escape) ? CSS.escape(v) : String(v).replace(/"/g, '\\"'); }
@@ -7300,6 +7388,7 @@ function setModelMode(mode) {
   $("mdList").setAttribute("aria-pressed", String(mode === "list"));
   $("mdDiag").setAttribute("aria-pressed", String(mode === "diagram"));
   $("modelDoc").hidden = mode === "diagram";
+  $("modelScroll").classList.toggle("dmode", mode === "diagram");
   $("mdDiagram").hidden = mode !== "diagram";
   $("mdZoom").hidden = mode !== "diagram";
   $("mdSide").hidden = mode !== "diagram";
@@ -7813,9 +7902,20 @@ $("cleanDone").addEventListener("click", function () { setCleanup(false); });
 /* Switching between Leave out marked and Keep only marked inverts the marks, so the same reports,
    pages and visuals stay left out: what was left out is now what isn't kept, and the other way
    round. Each is marked at the highest level that says it: a whole report, else a whole page,
-   else its visuals. With nothing marked there is nothing to invert. */
+   else its visuals. With nothing marked there is nothing to invert. Switching straight back, with no
+   mark changed in between, gives the marks as they were: when everything was left out, Keep only marked
+   has nothing to mark, and the marks must not be lost on the way back. */
 function cleanInvertTo(mode) {
   if (mode === CLEAN.mode) return;
+  function marksKey(set) { return Array.from(set).sort().join("\n"); }
+  var back = CLEAN.flip;
+  CLEAN.flip = null;
+  if (back && back.mode === mode && back.after === marksKey(CLEAN.marks)) {
+    CLEAN.mode = mode;
+    CLEAN.marks = new Set(back.marks);
+    cleanPaint();
+    return;
+  }
   if (!CLEAN.marks.size) { CLEAN.mode = mode; cleanPaint(); return; }
   cleanIndex();
   var next = new Set();
@@ -7842,6 +7942,7 @@ function cleanInvertTo(mode) {
       });
     }
   });
+  CLEAN.flip = {mode: CLEAN.mode, marks: Array.from(CLEAN.marks), after: marksKey(next)};
   CLEAN.mode = mode;
   CLEAN.marks = next;
   cleanPaint();
@@ -9394,6 +9495,23 @@ function ruleItemsInView(r) {
     return true;
   });
 }
+/* How a tile's count changed since the last saved run of this project and selection (the design system's
+   tb-kpi__change), or null: on a first run, with --no-save, or when a scope, search or filter narrows what the
+   tile counts (its number then differs from the whole run's). kind: "problem" (errors and warnings: up is worse),
+   "score" (readiness points: up is better), anything else stays gray. */
+function lastRunChange(group, key, shown, kind) {
+  var L = D.meta.lastRun;
+  if (!L || !L.then || !L.now || !L.then[group] || !L.now[group]) return null;
+  var was = L.then[group][key], now = L.now[group][key];
+  if (was == null || now == null || now !== shown) return null;
+  var d = now - was, n = Math.abs(d), txt, tone = "";
+  if (!d) txt = "Same as last run";
+  else if (kind === "score") txt = n + (n === 1 ? " point " : " points ") + (d > 0 ? "up" : "down") + " since last run";
+  else txt = n + (d > 0 ? " more" : " fewer") + " than last run";
+  if (d && kind === "problem") tone = d > 0 ? " tb-kpi__change--worse" : " tb-kpi__change--better";
+  if (d && kind === "score") tone = d > 0 ? " tb-kpi__change--better" : " tb-kpi__change--worse";
+  return h("span", {"class": "tb-kpi__change hchange" + tone, title: "Since run " + L.number + ", " + L.when}, txt);
+}
 function buildRuleView(docId, rules, cats, sevSet, withScore, catNotes) {
   syncRuleNav(docId, rules, withScore);
   rules = rules.filter(function (r) { return r.checked; }).map(function (r) {
@@ -9401,6 +9519,7 @@ function buildRuleView(docId, rules, cats, sevSet, withScore, catNotes) {
     return kept.length === r.items.length ? r : Object.assign({}, r, {items: kept});
   });
   var tally = {1: 0, 2: 0, 3: 0}, passed = 0, scored = 0, scoredPassed = 0, q = state.query;
+  var area = docId === "aiDoc" ? "ai" : "health";
   rules.forEach(function (r) {
     if (!r.items.length) passed++;
     if (r.scored === false) return;
@@ -9427,7 +9546,8 @@ function buildRuleView(docId, rules, cats, sevSet, withScore, catNotes) {
                     "stroke-dasharray": score + " 100", transform: "rotate(-90 28 28)"})]);
     stats.push(h("div", {"class": "hstat card plain hscore", "data-k": "score", style: "--c:" + sc,
                          title: "Share of scored rules with no findings. It checks how the model is set up, not whether Copilot answers correctly."},
-      [h("span", {"class": "bar"}), ring, h("span", {"class": "hstat-t"}, [h("b", null, score + "%"), h("small", null, "structural readiness")]),
+      [h("span", {"class": "bar"}), ring, h("span", {"class": "hstat-t"}, [h("b", null, score + "%"), h("small", null, "structural readiness"),
+        lastRunChange("ai", "score", score, "score")]),
        // Its help sits behind an info icon in the tile's corner (the design system's tb-kpi__hint), shown under the tiles.
        catNotes && catNotes[""] ? h("button", {"class": "tb-hint tb-kpi__hint hscore-hint", type: "button", "aria-expanded": String(!!state.aiHint),
          "aria-controls": "aiScoreHint", "aria-label": "About structural readiness", title: "About structural readiness"}, icon("ui_info", 14, "tb-icon")) : null]));
@@ -9436,12 +9556,14 @@ function buildRuleView(docId, rules, cats, sevSet, withScore, catNotes) {
     var sv = HSEV[x[0]], n = tally[x[0]];
     stats.push(h("button", {"class": "hstat card" + (sevSet.has(x[0]) ? " on" : "") + (n ? "" : " zero"), "data-sev": x[0], "data-k": x[1], style: "--c:" + sv.c},
       [h("span", {"class": "bar"}), h("b", null, n), h("small", {"class": "tb-kpi__label", title: plural(n, x[1], x[1] + (x[0] === 1 ? "" : "s"))},
-        [icon(sv.ic, 14, "tb-icon"), h("span", {"class": "tb-sev__word"}, x[1] + (x[0] === 1 || n === 1 ? "" : "s"))])]));
+        [icon(sv.ic, 14, "tb-icon"), h("span", {"class": "tb-sev__word"}, x[1] + (x[0] === 1 || n === 1 ? "" : "s"))]),
+       lastRunChange(area, x[1], n, x[0] === 1 ? "" : "problem")]));
   });
   if (!state.issueEntity)
     stats.push(h("div", {"class": "hstat card plain", "data-k": "pass", style: "--c:var(--column)"},
       [h("span", {"class": "bar"}), h("b", null, passed), h("small", {"class": "tb-kpi__label", title: plural(passed, "rule", "rules") + " passed"},
-        [icon("sev_pass", 14, "tb-icon"), h("span", {"class": "tb-sev__word"}, "rule" + (passed === 1 ? "" : "s") + " passed")])]));
+        [icon("sev_pass", 14, "tb-icon"), h("span", {"class": "tb-sev__word"}, "rule" + (passed === 1 ? "" : "s") + " passed")]),
+       lastRunChange(area, "pass", passed, "")]));
   var out = [h("div", {"class": "hstats", style: "grid-template-columns:repeat(" + cols + ",minmax(0,1fr))"}, stats)];
   if (withScore && catNotes && catNotes[""]) out.push(h("p", {"class": "tb-hint__text hscore-note", id: "aiScoreHint", hidden: !state.aiHint}, catNotes[""]));
   if (state.ruleView === "item") {
@@ -9736,7 +9858,8 @@ function buildSummary() {
   };
   fill($("sumDoc"), [
     h("div", {"class": "sum-top"}, [
-      h("p", {"class": "muted"}, "The size and shape of what was analysed." + (S.total.autoDate ? " " + plural(S.total.autoDate, "automatic date table is", "automatic date tables are") + " left out." : "")),
+      // The view header says what Summary is for; only the automatic date tables' note stays here.
+      S.total.autoDate ? h("p", {"class": "muted"}, plural(S.total.autoDate, "automatic date table is", "automatic date tables are") + " left out.") : null,
       // The Summary board: the anonymized copy first, then Copy summary as the one primary button.
       button("Copy anonymized summary", "The same figures, with Model 1 and Report 1 instead of names", function () { return summaryText(S, true); }),
       button("Copy summary", "Copies the figures as text, with the names of the semantic models and reports", function () { return summaryText(S, false); }, true)
@@ -10100,7 +10223,7 @@ $("wsZIn").addEventListener("click", function () { wsSetZoom(WSV.zoom * 1.25); }
 $("wsZOut").addEventListener("click", function () { wsSetZoom(WSV.zoom / 1.25); });
 $("wsZLevel").addEventListener("click", function () { wsSetZoom(1); });
 $("wsZFit").addEventListener("click", wsFitZoom);
-/* Rounded at every corner; the kind's 3px stripe is clipped to it (#wsClip). */
+/* Rounded at every corner. */
 function wsCardPath(w, hh, r) {
   return "M" + r + ",0H" + (w - r) + "A" + r + "," + r + " 0 0 1 " + w + "," + r +
          "V" + (hh - r) + "A" + r + "," + r + " 0 0 1 " + (w - r) + "," + hh +
@@ -10232,8 +10355,7 @@ function wsTip(it) {
 }
 function wsCard(it, p) {
   var name = it.name || it.label, kids = [], flag = [], flagW = 0;
-  kids.push(sg("path", {"class": "box", d: wsCardPath(WS_W, WS_H, WS_R)}),
-            sg("rect", {"class": "bar", width: 3, height: WS_H, "clip-path": "url(#wsClip)"}));
+  kids.push(sg("path", {"class": "box", d: wsCardPath(WS_W, WS_H, WS_R)}));   // no colored side bar (30 Dec)
   if (state.dense === "compact") {
     var ca = wsActs(it, (WS_H - 24) / 2);
     kids.push(iconG(it.icon || "db", {"class": "ico", transform: "translate(13," + ((WS_H - 16) / 2) + ") scale(" + (16 / 24) + ")"}),

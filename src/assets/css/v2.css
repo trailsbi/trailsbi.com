@@ -83,7 +83,7 @@
 .h-live-kind { font-size: var(--tb-caption-size); color: var(--tb-text-subtle); }
 .h-live-sel { border-color: var(--tb-text-emphasis); box-shadow: 0 0 0 1px var(--tb-text-emphasis); }
 .h-live-visuals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.h-live-visuals li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; background: var(--tb-surface); border: 1px solid var(--tb-border); border-left: 3px solid var(--tb-danger); border-radius: var(--tb-radius-md); font-size: var(--tb-caption-size); }
+.h-live-visuals li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md); font-size: var(--tb-caption-size); }
 .h-inset-shot { display: block; width: 100%; height: auto; border-radius: var(--tb-radius-md) var(--tb-radius-md) 0 0; border: 1px solid var(--tb-border); border-bottom: 0; }
 .h-tool { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .h-logo { display: inline-flex; }

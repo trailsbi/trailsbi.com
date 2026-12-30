@@ -609,7 +609,7 @@
   .tb-report__body > :last-child{ margin-bottom: 0 }
 }
 
-/* Model view list: a semantic model is one card, like a table card (tb-row with the model's stripe, chevron, icon,
+/* Model view list: a semantic model is one card, like a table card (tb-row with the chevron, icon,
    name and counts). Its tables follow it as cards of their own, indented one step, and a table's columns follow it
    the same way. Nothing wraps a model's contents in an outer card.
      <div class="tb-modellist"><div class="tb-row tb-modellist__model" style="--k: var(--tb-entity-model)">..</div>
@@ -833,25 +833,41 @@
 .tb-page-header__actions{ display: flex; gap: 8px; margin-left: auto }
 .tb-toolbar{ position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 20px; border-bottom: 1px solid var(--tb-border-subtle) }
 .tb-toolbar__gap{ flex: 1 }
-/* Ribbon layout. The toolbar sits above the view and draws nothing of its own: the controls sit on the
-   page with their own backgrounds. The --tb-ribbon-* variables are kept (transparent, 0) so a theme can bring a strip back. Under it, 8px apart, the view:
-     <main class="tb-main tb-main--ribbon"><div class="tb-toolbar tb-ribbon"/>
+/* View container (30 Dec, after Cal.com: "every view has a main container on the right and everything is inside
+   it"). Every Lineage view (Lineage, Model, Reports, Health, AI readiness, Summary, Workspace) puts its header,
+   toolbar and content in one container beside the sidebar: the surface, a 1px border and the 2xl radius, on the
+   shell's ground, so the sidebar and the app bar stay apart from the work. Scan and Diff pages already work this way.
+     <main class="tb-main tb-main--view">
+       <div class="tb-viewhead"/>                         title and one line of purpose
+       <div class="tb-toolbar tb-ribbon"/>                the view's controls, with a hairline under them
        <div class="tb-view"><div class="tb-canvas"/><aside class="tb-pane"/></div></main>
-   - A view that draws a map or graph (Lineage, Workspace) puts it in .tb-canvas, which is a card of its own.
-     The Details pane beside it is a separate card, 8px away, like the Filters panel in Reports; collapsed, it
-     is a narrow card of its own too.
-   - A view that lists things (Model, Reports, Health, AI readiness, Summary) puts .tb-content straight in the
-     view, with no card and no background of its own: its cards sit on the page ground, lined up with the toolbar.
-   A .tb-panel wrapper around .tb-view, from the first ribbon version, is kept but draws nothing. */
-.tb-main--ribbon{ gap: 8px; overflow: visible; background: transparent; border: 0; border-radius: 0 }
-.tb-toolbar.tb-ribbon{ flex: none; padding: var(--tb-ribbon-pad, 0); border: 1px solid var(--tb-ribbon-border, transparent); border-radius: var(--tb-radius-xl); background: var(--tb-ribbon-bg, transparent) }
-.tb-main--ribbon > .tb-panel{ flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; overflow: visible; background: transparent; border: 0; border-radius: 0 }
-.tb-main--ribbon .tb-view{ gap: 8px; overflow: visible }
-.tb-main--ribbon .tb-view > .tb-canvas{ border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl); background: var(--tb-surface-muted) }
-.tb-main--ribbon .tb-view > .tb-pane{ border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl); overflow: hidden }
-.tb-main--ribbon .tb-view > .tb-pane--collapsed{ flex-basis: 44px }
-.tb-main--ribbon .tb-view > .tb-content{ background: transparent }
-.tb-main--ribbon .tb-view > .tb-content > .tb-content__inner{ padding: 0 0 48px }
+   - Lineage and Workspace: the map fills the view edge to edge on surface-muted, so its white nodes read. It has
+     no border or radius of its own: the container is the frame, and the Lineage card size rule now reads as the
+     container's size.
+   - Model, Reports, Health, AI readiness, Summary: .tb-content sits on the container's surface, and its cards keep
+     their own borders.
+   - The Details pane (and Filters in Reports) sits inside the container, against its right edge, with a hairline
+     on its left. Collapsed, it is the 44px side tab.
+   tb-main--ribbon, the name from the first 2.0 version, means the same thing, so old markup gets the container. */
+.tb-main--view, .tb-main--ribbon{ gap: 0; overflow: hidden; background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl) }
+:is(.tb-main--view, .tb-main--ribbon) > .tb-viewhead{ padding: 14px 16px 6px }
+:is(.tb-main--view, .tb-main--ribbon) .tb-toolbar.tb-ribbon,
+:is(.tb-main--view, .tb-main--ribbon) > .tb-toolbar{ flex: none; padding: 4px 16px 12px; border: 0; border-bottom: 1px solid var(--tb-border); border-radius: 0; background: transparent }
+:is(.tb-main--view, .tb-main--ribbon) > .tb-panel{ flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: transparent; border: 0; border-radius: 0 }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view{ gap: 0; overflow: hidden }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-canvas{ border: 0; border-radius: 0; background: var(--tb-surface-muted) }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-pane{ border: 0; border-left: 1px solid var(--tb-border); border-radius: 0; overflow: hidden; background: var(--tb-surface) }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-pane--collapsed{ flex-basis: 44px }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-content{ background: var(--tb-surface) }
+:is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-content > .tb-content__inner{ padding: 20px 20px 48px }
+:is(.tb-main--view, .tb-main--ribbon).tb-view--diagram .tb-content__inner,
+:is(.tb-main--view, .tb-main--ribbon) .tb-view--diagram > .tb-content > .tb-content__inner{ padding: 16px 16px 48px }
+@media (max-width: 600px){
+  .tb-main--view, .tb-main--ribbon{ margin: 0 6px 6px 0; border-radius: var(--tb-radius-xl) }
+  :is(.tb-main--view, .tb-main--ribbon) > .tb-viewhead{ padding: 12px 12px 4px }
+  :is(.tb-main--view, .tb-main--ribbon) .tb-toolbar.tb-ribbon, :is(.tb-main--view, .tb-main--ribbon) > .tb-toolbar{ padding: 4px 12px 10px }
+  :is(.tb-main--view, .tb-main--ribbon) .tb-view > .tb-content > .tb-content__inner{ padding: 12px 10px 32px }
+}
 .tb-view{ flex: 1 1 0; display: flex; min-height: 0; overflow: hidden }
 .tb-content{ flex: 1 1 600px; min-width: 0; min-height: 0; overflow: auto; background: var(--tb-surface-muted) }
 .tb-content__inner{ max-width: var(--tb-content-max); margin: 0 auto; padding: 24px 28px 48px }
@@ -899,22 +915,23 @@
 .tb-inline-code{ padding: 1px 6px; border-radius: var(--tb-radius-sm); background: var(--tb-surface-subtle); color: var(--tb-text-emphasis); font: .88em var(--tb-font-mono) }
 
 /* ---------- Lineage nodes (cards on the map) and list rows ----------
-   The 3px stripe is the only entity color on a node. Mono has no stripe: the side is the same 1px border as the rest. */
+   Cards carry no colored side bar (30 Dec): every side is the same 1px border, and the entity icon alone
+   names the kind. Color, Mono only changes the icon's color. */
 .tb-node{
   position: relative; display: flex; flex-direction: column; width: var(--tb-card-width); padding: 0; text-align: left; cursor: pointer;
-  background: var(--tb-surface); border: 1px solid var(--tb-border); border-left: var(--tb-stripe-width, 3px) solid var(--tb-stripe, var(--k)); border-radius: var(--tb-radius-lg);
+  background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-lg);
   box-shadow: var(--tb-shadow-card); font-size: var(--tb-ui-s-size); color: var(--tb-text-emphasis);
   transition: opacity var(--tb-duration-base) var(--tb-ease-standard);
 }
-.tb-node:hover{ border-color: var(--tb-border-control); border-left-color: var(--tb-stripe-hover, var(--tb-stripe, var(--k))) }
+.tb-node:hover{ border-color: var(--tb-border-control) }
 /* Connected: a card on the selected card's path. Its stroke is a step stronger than hover (text-subtle against
    border-control), so the path reads at a glance without competing with the selection ring. */
-.tb-node--connected, .tb-node--connected:hover{ border-color: var(--tb-text-subtle); border-left-color: var(--tb-stripe-connected, var(--tb-stripe, var(--k))) }
-.tb-node:is(.tb-node--selected, [aria-pressed="true"]){ border-color: var(--tb-text-emphasis); border-left-color: var(--tb-stripe-selected, var(--k)); box-shadow: 0 0 0 1px var(--tb-text-emphasis), var(--tb-shadow-selected) }
+.tb-node--connected, .tb-node--connected:hover{ border-color: var(--tb-text-subtle) }
+.tb-node:is(.tb-node--selected, [aria-pressed="true"]){ border-color: var(--tb-text-emphasis); box-shadow: 0 0 0 1px var(--tb-text-emphasis), var(--tb-shadow-selected) }
 .tb-node--dimmed{ opacity: .38 }
 .tb-node--hidden .tb-node__name{ font-style: italic }
-.tb-node--unused{ border-style: dashed; border-color: var(--tb-warning-border); border-left-style: solid }
-.tb-node--external{ border-style: dashed; border-left-style: solid }
+.tb-node--unused{ border-style: dashed; border-color: var(--tb-warning-border) }
+.tb-node--external{ border-style: dashed }
 .tb-node__head{ display: flex; align-items: center; gap: 8px; padding: 9px 10px 0 }
 .tb-node__name{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600 }
 .tb-node__sub{ padding: 1px 10px 0 34px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--tb-caption-size); color: var(--tb-text-subtle) }
@@ -932,7 +949,7 @@
 
 .tb-row{
   display: flex; align-items: center; gap: 8px; min-height: var(--tb-row-height); padding: 0 10px;
-  background: var(--tb-surface); border: 1px solid var(--tb-border); border-left: var(--tb-stripe-width, 3px) solid var(--tb-stripe, var(--k, var(--tb-border))); border-radius: var(--tb-radius-md);
+  background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md);
   font-size: var(--tb-ui-s-size); color: var(--tb-text-emphasis); text-decoration: none;
 }
 :is(a, button).tb-row{ cursor: pointer } :is(a, button).tb-row:hover{ background-color: var(--tb-surface-muted); color: var(--tb-text-emphasis) }
@@ -1291,7 +1308,7 @@
   .tb-viewhead__desc{ display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
   .tb-viewhead__actions{ margin-left: 0 }
 }
-/* Change since the last saved run, under a tile's label. Problem counts (errors, warnings) that went up use
+/* Change since the last saved run, under a tile's label, on the Health and AI readiness tiles only (not Summary). Problem counts (errors, warnings) that went up use
    warning, down use success; every other count stays gray. Left out on the first run and with --no-save.
      <p class="tb-kpi__change tb-kpi__change--better" title="Since run 13, 28 Dec 18:20">2 fewer than last run</p> */
 .tb-kpi__change{ margin: 4px 0 0; font-size: var(--tb-caption-size); line-height: var(--tb-caption-line); color: var(--tb-text-subtle); font-variant-numeric: tabular-nums }
