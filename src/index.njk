@@ -54,7 +54,7 @@ bodyClass: home
         <p class="h-tool"><span class="h-logo">{% include "partials/logo.svg.njk" %}</span><span class="h-tool-name">{{ c.t | capitalize }}</span><span class="vh">TrailsBI {{ c.t | capitalize }}</span></p>
         <h3 class="h-card-q">{{ c.q }}</h3>
         <p class="tb-card__text">{{ c.text }}</p>
-        <p class="h-cmd"><span aria-hidden="true">$ </span><code>{{ c.cmd }}</code></p>
+        <p class="h-cmd" tabindex="0"><span aria-hidden="true">$ </span><code>{{ c.cmd }}</code></p>
         <a class="tb-card__link" href="/{{ c.t }}/">See {{ c.t | capitalize }} <span aria-hidden="true">→</span></a>
       </div>
     </article>

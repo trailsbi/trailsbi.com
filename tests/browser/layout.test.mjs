@@ -470,7 +470,7 @@ for (const w of [320, 375, 414]) {
   test(`header at ${w}px: the Install button shows and the header fits on one row`, async () => {
     const { page, context } = await open("/", { viewport: { width: w, height: 800 } });
     const r = await page.evaluate(() => {
-      const btn = document.querySelector(".top .btn-install"), b = btn.getBoundingClientRect(), wrap = document.querySelector(".top .wrap").getBoundingClientRect();
+      const btn = document.querySelector(".top .btn-install"), b = btn.getBoundingClientRect(), wrap = document.querySelector(".top .tb-topnav").getBoundingClientRect();
       const kids = [...document.querySelectorAll(".top .brand, .top .right > *")].filter((k) => getComputedStyle(k).display !== "none").map((k) => k.getBoundingClientRect());
       return { visible: getComputedStyle(btn).display !== "none" && b.width > 0, right: Math.max(...kids.map((k) => k.right)), wrapRight: wrap.right, tops: new Set(kids.map((k) => Math.round(k.top + k.height / 2))).size, scroll: document.documentElement.scrollWidth };
     });

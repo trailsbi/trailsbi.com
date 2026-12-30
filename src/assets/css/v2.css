@@ -157,7 +157,8 @@
 .p-term { margin: 0; padding: 16px 18px; border-radius: var(--tb-radius-xl); background: var(--tb-code-surface); color: var(--tb-code-text); font: 12.5px/1.65 var(--mono); overflow-x: auto; white-space: pre; }
 .p-term b { color: var(--tb-text-inverted); font-weight: 600; }
 :root[data-theme="dark"] .p-term b { color: var(--tb-text-emphasis); }
-.p-ps, .p-dim { color: var(--tb-text-muted); }
+/* On the code panel, which is dark in both themes: dim text mixed from the panel's own text, so it keeps 4.5:1. */
+.p-ps, .p-dim { color: color-mix(in srgb, var(--tb-code-text) 68%, var(--tb-code-surface)); }
 .p-run { color: var(--tb-code-text); }
 .p-red { color: var(--tb-danger-emphasis); }
 .p-window-s { width: 100%; aspect-ratio: 5 / 3; }
@@ -170,7 +171,11 @@
 .p-badge { background: var(--tb-warning-subtle); color: var(--tb-warning); }
 .p-dax { margin: 0; padding: 12px 14px; border-radius: var(--tb-radius-md); background: var(--tb-code-surface); color: var(--tb-code-text); font: 12.5px/1.6 var(--mono); overflow-x: auto; white-space: pre; }
 .p-del { color: var(--tb-danger-emphasis); }
+/* Added lines: the light-theme success fill is a pale green, readable on the dark panel; in dark the fill is
+   dark, so the dark theme's success text is used instead. */
 .p-add { color: var(--tb-success-subtle); }
+:root[data-theme="dark"] .p-add { color: var(--tb-success); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .p-add { color: var(--tb-success); } }
 .p-effect { margin: 10px 0 0; font-size: var(--tb-ui-size); color: var(--tb-warning); font-weight: 500; }
 .p-health ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--tb-ui-s-size); color: var(--tb-text); }
 .p-new { background: var(--tb-danger-subtle); color: var(--tb-danger); }

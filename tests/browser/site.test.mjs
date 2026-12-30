@@ -20,7 +20,7 @@ test("every page: no overflow at 320px, nothing past the content edge at 1440px"
     if (w > 320) problems.push(`${u}: scrollWidth ${w} at 320px`);
     await pw.goto(ctx.base + u);
     const edge = await pw.evaluate(() => {
-      const wrap = document.querySelector(".top .wrap");
+      const wrap = document.querySelector(".top .tb-topnav"); // the 2.0 header bar spans the content column
       const pad = parseFloat(getComputedStyle(wrap).paddingRight);
       const limit = wrap.getBoundingClientRect().right - pad + 1;
       const out = [];

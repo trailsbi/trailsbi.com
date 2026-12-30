@@ -236,8 +236,8 @@ for (const w of [861, 900, 1024]) {
   test(`header at ${w}px: with Docs in it, everything fits on one row`, { skip }, async () => {
     const { page, context } = await open(HOME, { viewport: { width: w, height: 800 } });
     const r = await page.evaluate(() => {
-      const wrap = document.querySelector(".top .wrap").getBoundingClientRect();
-      const kids = [...document.querySelectorAll(".top .brand, .top nav a, .top .right > *")].filter((k) => k.getBoundingClientRect().width).map((k) => k.getBoundingClientRect());
+      const wrap = document.querySelector(".top .tb-topnav").getBoundingClientRect();
+      const kids = [...document.querySelectorAll(".top .brand, .top .tb-topnav__links a, .top .right > *")].filter((k) => k.getBoundingClientRect().width).map((k) => k.getBoundingClientRect());
       return { right: Math.max(...kids.map((k) => k.right)), edge: wrap.right, lines: Math.max(...kids.map((k) => k.height)) };
     });
     assert.ok(r.right <= r.edge + 0.5, `runs to ${r.right} of ${r.edge}`);
