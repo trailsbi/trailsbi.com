@@ -24,6 +24,7 @@
 
 /* The product window */
 .h-switch { display: flex; width: max-content; margin: 0 auto 20px; }
+.h-switch[hidden] { display: none; } /* without JavaScript the switch would do nothing */
 .h-switch button { gap: 6px; }
 .h-window { position: relative; width: 1200px; max-width: 100%; margin: 0 auto; aspect-ratio: 5 / 3; }
 .h-pane { display: none; position: absolute; inset: 0; }

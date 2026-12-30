@@ -66,10 +66,11 @@ test("every inner page on a laptop: frame lines at the content edges, from the h
       const f = getComputedStyle(main, "::before"), mb = main.getBoundingClientRect();
       const header = document.querySelector(".top").getBoundingClientRect().bottom, foot = document.querySelector(".foot").getBoundingClientRect().top;
       const reach = Math.abs(mb.top - header) <= 1 && Math.abs(mb.bottom - foot) <= 1;
-      return reach && f.content !== "none" && f.borderLeftWidth === "1px" && f.borderRightWidth === "1px" &&
+      const ok = reach && f.content !== "none" && f.borderLeftWidth === "1px" && f.borderRightWidth === "1px" &&
         Math.abs(mb.left + parseFloat(f.left) - wrap.left) <= 1 && Math.abs(mb.right - parseFloat(f.right) - wrap.right) <= 1;
+      return ok ? "" : JSON.stringify({ main: [Math.round(mb.top), Math.round(mb.bottom)], header: Math.round(header), foot: Math.round(foot), line: f.content, left: [Math.round(mb.left + parseFloat(f.left)), Math.round(wrap.left)], right: [Math.round(mb.right - parseFloat(f.right)), Math.round(wrap.right)] });
     })()`);
-    if (!frame) problems.push(`${u}: no frame lines from the header to the footer`);
+    if (frame) problems.push(`${u}: no frame lines from the header to the footer: ${frame}`);
   }
   await context.close();
   assert.deepEqual(problems, []);
@@ -222,7 +223,10 @@ test("no page requests anything from another origin; images are sized; pages sta
     await p.goto(ctx.base + u, { waitUntil: "networkidle" });
     const bytes = (await Promise.all(bodies)).reduce((a, b) => a + b, 0);
     // 200 KB uncompressed (the user, 9 Dec 2026): the shared stylesheet and live.js put the largest pages at about 185.
-    if (bytes > 200 * 1024) problems.push(`${u}: ${Math.round(bytes / 1024)} KB of HTML, CSS and JS`);
+    // The sample Scan and Diff pages, which show a 2.0 report of 200 to 270 KB in a frame, get 400 KB (the user,
+    // 30 Dec 2026).
+    const limit = /^\/samples\/[^/]+\/(scan|diff)\/$/.test(u) ? 400 : 200;
+    if (bytes > limit * 1024) problems.push(`${u}: ${Math.round(bytes / 1024)} KB of HTML, CSS and JS`);
     const bad = await p.evaluate(() => [...document.querySelectorAll("img")]
       .filter((i) => !i.getAttribute("width") || !i.getAttribute("height") || !i.hasAttribute("alt")).map((i) => i.src));
     for (const b of bad) problems.push(`${u}: image without width, height or alt: ${b}`);

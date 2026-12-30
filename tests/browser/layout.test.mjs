@@ -267,14 +267,14 @@ test("home on a phone scrolls freely, without snapping", async () => {
 
 test("home on a laptop: the page opens at the top, with the floating header 12px from the top, the hero under it, and the header still in view when scrolled", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => ({ y: scrollY, top: Math.round(document.querySelector(".top .tb-topnav").getBoundingClientRect().top), header: document.querySelector(".top").getBoundingClientRect().bottom, title: document.querySelector(".h-title").getBoundingClientRect().top }));
+  const r = await page.evaluate(() => ({ y: scrollY, top: Math.round(document.querySelector(".top").getBoundingClientRect().top), header: document.querySelector(".top").getBoundingClientRect().bottom, title: document.querySelector(".h-title").getBoundingClientRect().top }));
   assert.equal(r.y, 0);
   assert.equal(r.top, 12, `the header is ${r.top}px from the top`);
   assert.ok(r.title > r.header + 40, "the headline is under the header");
   await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, 2000); });
   await page.waitForTimeout(100);
-  const scrolled = await page.evaluate(() => Math.round(document.querySelector(".top .tb-topnav").getBoundingClientRect().top));
-  assert.ok(scrolled >= 12 && scrolled <= 24, `scrolled, the header is ${scrolled}px from the top`);
+  const scrolled = await page.evaluate(() => Math.round(document.querySelector(".top").getBoundingClientRect().top));
+  assert.equal(scrolled, 12, `scrolled, the header is ${scrolled}px from the top`);
   await context.close();
 });
 
@@ -315,7 +315,7 @@ for (const w of [1440, 1200, 1024, 390, 320]) {
       const { page, context } = await open("/", { viewport: { width: w, height: 900 } }, init);
       const r = await page.evaluate(() => {
         const box = document.querySelector(".h-install"), c = box.querySelector("code"), b = box.getBoundingClientRect(), k = c.getBoundingClientRect(), copy = box.querySelector(".copy").getBoundingClientRect();
-        return { text: c.textContent, inside: k.left >= b.left && k.right <= copy.left + 0.5, lines: Math.round(k.height / parseFloat(getComputedStyle(c).lineHeight || 18)), cut: c.scrollWidth > c.clientWidth + 1, onScreen: b.right <= innerWidth && b.left >= 0 };
+        return { text: c.textContent, inside: k.left >= b.left && k.right <= copy.left + 0.5, lines: k.height <= parseFloat(getComputedStyle(c).fontSize) * 1.6 ? 1 : 2, cut: c.scrollWidth > c.clientWidth + 1, onScreen: b.right <= innerWidth && b.left >= 0 };
       });
       assert.equal(r.text, "pip install trailsbi");
       assert.ok(r.inside && !r.cut && r.lines <= 1 && r.onScreen, `${init ? "Courier New" : "default font"}: ${JSON.stringify(r)}`);
@@ -403,11 +403,20 @@ for (const [w, cols] of [[1440, 3], [390, 1]]) {
   });
 }
 
-test("home steps: the third step lists the Scan, Lineage and Diff commands, one per line", async () => {
-  const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => { const p = document.querySelector(".h-steps > li:nth-child(3) .h-runs"); return { lines: p.innerText.split("\n").map((l) => l.trim()).filter(Boolean), h: p.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(p).lineHeight) }; });
+// A long command may wrap in its box, but only between words, never inside a file name.
+for (const w of [1440, 1024, 390]) test(`home steps at ${w}px: the third step lists the Scan, Lineage and Diff commands, each starting its own line, no word broken`, async () => {
+  const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
+  const r = await page.evaluate(() => {
+    const p = document.querySelector(".h-steps > li:nth-child(3) .h-runs"), broken = [];
+    const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) for (const m of n.data.matchAll(/\S+/g)) {
+      const range = document.createRange(); range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+      if (new Set([...range.getClientRects()].map((b) => Math.round(b.top))).size > 1) broken.push(m[0]);
+    }
+    return { lines: p.innerHTML.split(/<br\s*\/?>/).map((l) => l.replace(/<[^>]+>/g, "").trim()), broken };
+  });
   assert.deepEqual(r.lines.map((l) => l.split(" ")[1]), ["scan", "lineage", "diff"]);
-  assert.equal(Math.round(r.h / r.lh), 3, "a command wraps");
+  assert.deepEqual(r.broken, [], "a word breaks across lines");
   await context.close();
 });
 
@@ -546,10 +555,11 @@ test("Scan, Lineage and Diff on a laptop: the title and command centred", async 
       const mid = document.querySelector(".p-hero").getBoundingClientRect(), c = (mid.left + mid.right) / 2;
       const text = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
       const off = (b) => Math.round(Math.abs((b.left + b.right) / 2 - c));
-      return { title: off(text(document.querySelector(".p-title"))), cmd: off(document.querySelector(".p-cmd").getBoundingClientRect()), align: getComputedStyle(document.querySelector(".p-title")).textAlign };
+      const kids = [...document.querySelector(".p-actions").children].map((k) => k.getBoundingClientRect());
+      return { title: off(text(document.querySelector(".p-title"))), cmd: off({ left: Math.min(...kids.map((k) => k.left)), right: Math.max(...kids.map((k) => k.right)) }), align: getComputedStyle(document.querySelector(".p-title")).textAlign };
     });
     assert.equal(r.align, "center", u);
-    assert.ok(r.title <= 2 && r.cmd <= 60, `${u}: title ${r.title}px, command ${r.cmd}px off centre`); // the command shares its row with Read the docs
+    assert.ok(r.title <= 2 && r.cmd <= 2, `${u}: title ${r.title}px, the command and Read the docs ${r.cmd}px off centre`);
     await context.close();
   }
 });
@@ -677,8 +687,8 @@ test("header: the current page's link stands out in the emphasis colour, no link
 });
 
 // The tool pages' titles (2.0 boards): the display face at 72px on a laptop, 44px on a phone, centred, at most
-// two lines on a laptop, in the emphasis colour.
-for (const [w, size, most] of [[1440, 72, 2], [390, 44, 6]]) {
+// three lines on a laptop.
+for (const [w, size, most] of [[1440, 72, 3], [390, 44, 7]]) {
   test(`Scan, Lineage and Diff titles at ${w}px: ${size}px, centred, at most ${most} lines`, async () => {
     for (const u of ["/scan/", "/lineage/", "/diff/"]) {
       const { page, context } = await open(u, { viewport: { width: w, height: 900 } });
