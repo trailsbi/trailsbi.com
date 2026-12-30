@@ -14,7 +14,7 @@ const TOOL = process.env.TRAILSBI_DIR || "../trailsbi";
 
 test("hero: the headline, the line under it, the install command and a sample", () => {
   const m = home();
-  assert.equal(norm(m.querySelector("h1").text), "Tracing data back to its source used to take days. Now it takes minutes.");
+  assert.equal(norm(m.querySelector("h1").text), "Tracing data back to its source used to take days. Now it takes seconds.");
   assert.equal(m.querySelectorAll("h1").length, 1);
   assert.equal(m.querySelector(".h-install code").text, "pip install trailsbi");
   assert.ok(m.querySelector('.h-install button.copy[data-copy="cmd-hero"]'));
