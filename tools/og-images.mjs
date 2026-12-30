@@ -4,7 +4,7 @@
 // (trailsbi-social/2.0-kit, 30 Dec 2026): the 2.0 design system's tokens and fonts, light theme, the logo top left,
 // the tool's name in the site's quiet badge top right, the headline in Plus Jakarta Sans 800, the picture in the
 // site's product window, "Free · Open source" bottom left and trailsbi.com in the accent colour bottom right.
-// Writes src/img/og/<slug>.jpg and manifest.json; the build tests fail if the questions change without re-running this.
+// Writes src/img/og/<slug>.jpg, src/og.jpg (home) and manifest.json; the build tests fail if the questions change without re-running this.
 // Drawn at 2x (2400 x 1260) and saved as JPEG: LinkedIn shrinks a 1200 x 630 PNG into a blurred card, so the
 // Diff, Scan and Lineage cards came out soft (Adnaan, 15 Dec 2026). The page is still laid out at 1200 x 630.
 // Usage: npm run og   (needs Playwright's Chromium: npx playwright install chromium)
@@ -23,6 +23,13 @@ const components = JSON.parse(read("src/_data/components.json"));
 const toolFor = (q) => (components.find((c) => (c.answers || []).includes(q.q)) || { short: "Lineage" }).short;
 const images = [...live.map((q) => ({ slug: q.slug, h: q.q, p: q.a, chip: `TrailsBI ${toolFor(q)}` })),
   ...components.map((c) => ({ slug: c.slug, h: c.name, p: c.line.replace(/ (\S+)$/, "\u00a0$1"), chip: "Free tool", tool: true }))];
+// The home page's image (src/og.jpg, the default for every page without its own): the home headline and lead,
+// read from src/index.njk so the image says what the page says (Adnaan, 30 Dec 2026).
+const home = read("src/index.njk");
+const homeH = home.match(/<h1 class="h-title">([^<]*)<span>([^<]*)<\/span><\/h1>/);
+const homeP = home.match(/<p class="h-lead">([^<]*)<\/p>/);
+const strip = (s) => s.replace(/&#39;|&rsquo;/g, "\u2019").replace(/'/g, "\u2019").trim();
+images.push({ slug: "home", h: strip(homeH[1]), h2: strip(homeH[2]), p: strip(homeP[1]), chip: "Scan · Lineage · Diff", home: true });
 // Each image's picture of the 2.0 tool (light theme) and the part of it to keep in view: [x0, y0, x1, y1] in the
 // picture's own pixels, small enough that the picture reads at link-preview size. The window crops the rest,
 // keeping that part whole.
@@ -36,6 +43,7 @@ const PICTURES = {
   "lineage": ["src/samples/img/ss-trace.jpg", [560, 480, 1600, 900]],
   "scan": ["src/img/tool/scan-light.jpg", [40, 100, 1100, 560]],
   "diff": ["src/img/tool/diff-light.jpg", [0, 60, 1100, 560]],
+  "home": ["src/samples/img/ss-trace.jpg", [200, 480, 1290, 900]],
 };
 const fileUrl = (p) => pathToFileURL(fileURLToPath(new URL(p, root))).href;
 const font = (f) => fileUrl(`src/assets/fonts/${f}`);
@@ -66,7 +74,8 @@ function jpegSize(path) {
   }
   throw new Error(`no size in ${path}`);
 }
-const WIN = { w: 600 - 20, h: 406 - 20 };  // the product window's picture, inside its 10px frame
+const WIN = { w: 600 - 20, h: 406 - 20 };
+const WIN_HOME = { w: 500 - 20, h: 406 - 20 };  // the product window's picture, inside its 10px frame
 
 const css = `
 @font-face { font-family: "Inter"; font-weight: 100 900; src: url("${font("inter-latin-wght.woff2")}"); }
@@ -90,6 +99,10 @@ body { margin: 0; }
 .og .pic { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 12px; border: 1px solid var(--tb-border); background: var(--tb-surface); }
 .og .pic img { position: absolute; max-width: none; }
 .og.tool h1 { font-size: 46px; }
+.og.home h1 { font-size: 40px; line-height: 1.1; }
+.og.home h1 span { color: var(--tb-text-subtle); }
+.og.home p { font-size: 19px; }
+.og.home .win { width: 500px; }
 .og.tool p { font-size: 20px; }
 .og .foot { display: flex; justify-content: space-between; align-items: baseline; }
 .og .free { color: var(--tb-text-subtle); font-weight: 600; font-size: 21px; }
@@ -105,17 +118,19 @@ try {
   for (const q of images) {
     const file = join(tmp, `${q.slug}.html`);
     const [src, focus] = PICTURES[q.slug] || PICTURES.lineage;
-    const pos = placement(jpegSize(src), focus, WIN.w, WIN.h);
+    const win = q.home ? WIN_HOME : WIN;
+    const pos = placement(jpegSize(src), focus, win.w, win.h);
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><style>${css}</style>
-<div class="og${q.tool ? " tool" : ""}">
+<div class="og${q.tool ? " tool" : ""}${q.home ? " home" : ""}">
 <div class="top">${logo}<span class="chip">${esc(q.chip)}</span></div>
-<div class="mid"><div class="text"><h1>${nb(q.h)}</h1><p>${nb(q.p)}</p></div><div class="win"><div class="pic"><img src="${fileUrl(src)}" alt="" style="${pos}"></div></div></div>
+<div class="mid"><div class="text"><h1>${nb(q.h)}${q.h2 ? ` <span>${nb(q.h2)}</span>` : ""}</h1><p>${nb(q.p)}</p></div><div class="win"><div class="pic"><img src="${fileUrl(src)}" alt="" style="${pos}"></div></div></div>
 <div class="foot"><span class="free">Free · Open source</span><span class="site">trailsbi.com</span></div></div>`);
     await page.goto(pathToFileURL(file).href);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(200);
-    await page.screenshot({ path: fileURLToPath(new URL(`${q.slug}.jpg`, out)), type: "jpeg", quality: 90 });
-    console.log(`src/img/og/${q.slug}.jpg`);
+    const dest = q.home ? new URL("src/og.jpg", root) : new URL(`${q.slug}.jpg`, out);
+    await page.screenshot({ path: fileURLToPath(dest), type: "jpeg", quality: 90 });
+    console.log(fileURLToPath(dest).replace(fileURLToPath(root), ""));
   }
 } finally {
   await browser.close();
