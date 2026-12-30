@@ -62,3 +62,29 @@ test("no stylesheet has or uses the plus mark", () => {
     assert.ok(!s.includes("M5.5 0v11M0 5.5h11"), `${basename(f)} still draws a plus`);
   }
 });
+
+// Every bundle a page loads still parses: each selector closes its brackets, and every rule the design system
+// keeps is whole (the bundle once split ":is(a, b)" at its comma, and the browser dropped the rest of the file).
+test("every page stylesheet is whole: brackets close in each selector and block", async () => {
+  const { bundles } = await import("../lib/css-bundles.js");
+  for (const { name, css: text } of bundles()) {
+    let depth = 0;
+    for (const m of text.replace(/"[^"]*"|'[^']*'/g, '""').matchAll(/([^{}]*)([{}])/g)) {
+      if (m[2] === "{") {
+        const sel = m[1];
+        const opens = (sel.match(/[([]/g) || []).length, closes = (sel.match(/[)\]]/g) || []).length;
+        assert.equal(opens, closes, `${name}.css: brackets don't close in "${sel.trim().slice(0, 80)}"`);
+        depth++;
+      } else depth--;
+      assert.ok(depth >= 0, `${name}.css: a block closes twice`);
+    }
+    assert.equal(depth, 0, `${name}.css: a block is left open`);
+  }
+});
+
+test("the page stylesheets keep the design system's :is() and :where() rules whole", async () => {
+  const { bundles } = await import("../lib/css-bundles.js");
+  const v2 = bundles().find((b) => b.name === "site-v2").css;
+  assert.ok(v2.includes('.tb-segment>button:is([aria-pressed="true"],[aria-selected="true"]){'), "the segment's pressed rule is whole");
+  assert.doesNotMatch(v2, /:(is|where|not)\([^)]*\{/);
+});
