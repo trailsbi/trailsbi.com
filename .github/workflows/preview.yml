@@ -1,0 +1,93 @@
+# TrailsBI 2.0 site work: on every push to the 2.0 branch, builds the site against the tool's 2.0 branch,
+# runs every check, and keeps screenshots of the main pages in light and dark as a workflow artifact.
+# It deploys nothing: the live site still comes only from main (pages.yml).
+name: 2.0 preview checks
+
+on:
+  push:
+    branches: ["2.0"]
+  workflow_dispatch:
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # only to push the screenshots to the preview-shots branch (see the last step)
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: trailsbi/trailsbi
+          ref: "2.0"
+          path: trailsbi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          TRAILSBI_DIR: trailsbi
+      - name: Test the built site
+        id: tests
+        continue-on-error: true
+        run: npm test 2>&1 | tee tests.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+        env:
+          TRAILSBI_DIR: trailsbi
+      - name: Check internal links
+        id: links
+        continue-on-error: true
+        run: node tools/check-links.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install chromium
+      - name: Browser checks (layout, accessibility, no external requests)
+        continue-on-error: true
+        run: npm run test:browser 2>&1 | tee browser-tests.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+        env:
+          TRAILSBI_DIR: trailsbi
+      - name: Pictures of the 2.0 tool (src/img/tool/)
+        continue-on-error: true
+        run: node tools/tool-screens.mjs
+      - name: Pictures of the samples (src/samples/img/)
+        continue-on-error: true
+        run: node tools/sample-screens.mjs
+      - name: Screenshots
+        run: node tools/shots.mjs / /scan/ /lineage/ /diff/ /docs/ /setup/ /support/ /blog/ /trust/ /blog/impact-analysis-which-visuals-break/ /problems/ /power-bi-where-used/ /rules/ /rules/add-data-category-for-columns/ /changelog/ /compare/power-bi-lineage-view/ /design-partners/ /feedback/ /samples/ /privacy/ /docs/first-report/ /lineage/graph/
+        env:
+          SHOT_WIDTHS: "1440,390"
+          SHOT_JPEG: "1"
+      # The screenshots as small JPEGs on an orphan preview-shots branch (one commit, replaced each run), so
+      # they can be read with git where workflow artifacts can't be downloaded.
+      - name: Push the screenshots to preview-shots
+        run: |
+          mkdir -p /tmp/shots/tool && cp browser-tests.txt tests.txt /tmp/shots/ 2>/dev/null || true
+          cp src/img/tool/*.jpg /tmp/shots/tool/ 2>/dev/null || true
+          mkdir -p /tmp/shots/samples && cp src/samples/img/*.jpg .superpowers/sample-facts.json /tmp/shots/samples/ 2>/dev/null || true
+          cp .shots/*.jpg /tmp/shots/
+          cd /tmp/shots && git init -q && git checkout -q -b preview-shots
+          git -c user.name="TrailsBI Dev" -c user.email="60972788+trailsbi-dev@users.noreply.github.com" add -A
+          git -c user.name="TrailsBI Dev" -c user.email="60972788+trailsbi-dev@users.noreply.github.com" commit -q -m "Screenshots of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: |
+            .shots/
+            browser-tests.txt
+            tests.txt
+          retention-days: 7
+      # Screenshots are kept either way; the run still fails when a check failed.
+      - name: Fail when a check failed
+        if: steps.tests.outcome == 'failure' || steps.links.outcome == 'failure'
+        run: exit 1

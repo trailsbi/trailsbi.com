@@ -20,7 +20,7 @@ test("every page: no overflow at 320px, nothing past the content edge at 1440px"
     if (w > 320) problems.push(`${u}: scrollWidth ${w} at 320px`);
     await pw.goto(ctx.base + u);
     const edge = await pw.evaluate(() => {
-      const wrap = document.querySelector(".top .wrap");
+      const wrap = document.querySelector(".top .tb-topnav"); // the 2.0 header bar spans the content column
       const pad = parseFloat(getComputedStyle(wrap).paddingRight);
       const limit = wrap.getBoundingClientRect().right - pad + 1;
       const out = [];
@@ -46,45 +46,59 @@ test("every page: no overflow at 320px, nothing past the content edge at 1440px"
   assert.deepEqual(problems, []);
 });
 
-// The hairline pattern from the home page, on every page at laptop width: frame lines at the content
-// column's edges, and boxes with square corners. Controls keep their rounding (buttons, chips, the copy
-// button and the pip/uv switch), as on the home page.
-test("every page on a laptop: frame lines at the content edges, and no rounded boxes", async () => {
+// The inner pages keep the hairline frame: lines at the content column's edges, from the header to the
+// footer. Home, the tool pages, the docs, the pages with the docs' menu, Articles and the articles have none
+// (the user, 7 to 10 Dec 2026). The column is the site's .wrap, measured on the page.
+const wrapBox = () => { const probe = document.createElement("div"); probe.className = "wrap"; document.querySelector("main").append(probe); const b = probe.getBoundingClientRect(); probe.remove(); return b; };
+test("every inner page on a laptop: frame lines at the content edges, from the header to the footer", async () => {
   const context = await ctx.browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await context.newPage();
   const problems = [];
   for (const u of ALL) {
     await p.goto(ctx.base + u);
-    // No side lines on home and the tool pages (the user, 7 and 8 Dec 2026), nor on the docs, the pages
-    // with the docs' menu, Articles and the articles (the user, 9 Dec 2026).
     const bare = ["/", "/scan/", "/diff/", "/lineage/"].includes(u) || u.startsWith("/blog/") || await p.evaluate(() => !!document.querySelector("main :is(.docs, .article)") || document.body.classList.contains("no-frame")); // pages that drop the frame lines on purpose (Samples, Feedback, Design partners; the user, 9 Dec 2026)
     if (bare) {
       if (await p.evaluate(() => getComputedStyle(document.querySelector("main"), "::before").content !== "none")) problems.push(`${u}: side lines`);
       continue;
     }
-    const r = await p.evaluate(() => {
-      const main = document.querySelector("main"), wrap = document.querySelector(".top .wrap").getBoundingClientRect();
+    const frame = await p.evaluate(`(() => {
+      const wrap = (${wrapBox})(), main = document.querySelector("main");
       const f = getComputedStyle(main, "::before"), mb = main.getBoundingClientRect();
       const header = document.querySelector(".top").getBoundingClientRect().bottom, foot = document.querySelector(".foot").getBoundingClientRect().top;
-      const reach = Math.abs(mb.top - header) <= 1 && Math.abs(mb.bottom - foot) <= 1;
-      const frame = reach && f.content !== "none" && f.borderLeftWidth === "1px" && f.borderRightWidth === "1px" &&
+      // The 2.0 header floats 12px down over the page, so the lines start under it, with no gap below it.
+      const reach = mb.top <= header + 1 && Math.abs(mb.bottom - foot) <= 1;
+      const ok = reach && f.content !== "none" && f.borderLeftWidth === "1px" && f.borderRightWidth === "1px" &&
         Math.abs(mb.left + parseFloat(f.left) - wrap.left) <= 1 && Math.abs(mb.right - parseFloat(f.right) - wrap.right) <= 1;
-      const rounded = [];
-      for (const el of main.querySelectorAll("*")) {
-        if (el.closest("button, .btn, .chip, .tag, .copy, .switch, input, select, textarea, .la, svg, .pins, kbd")) continue;
-        const cs = getComputedStyle(el);
-        if (parseFloat(cs.borderTopLeftRadius) === 0 || cs.display === "inline") continue;
-        const boxed = ["Top", "Right", "Bottom", "Left"].every((sd) => parseFloat(cs[`border${sd}Width`]) > 0) || cs.backgroundColor !== "rgba(0, 0, 0, 0)" || el.matches(".shot");
-        if (boxed && el.getBoundingClientRect().width > 120) rounded.push(`${el.tagName.toLowerCase()}.${[...el.classList].join(".")}`);
-      }
-      return { frame, rounded: [...new Set(rounded)].slice(0, 4) };
-    });
-    if (!r.frame) problems.push(`${u}: no frame lines from the header to the footer`);
-    if (r.rounded.length) problems.push(`${u}: rounded ${r.rounded.join(", ")}`);
+      return ok ? "" : JSON.stringify({ main: [Math.round(mb.top), Math.round(mb.bottom)], header: Math.round(header), foot: Math.round(foot), line: f.content, left: [Math.round(mb.left + parseFloat(f.left)), Math.round(wrap.left)], right: [Math.round(mb.right - parseFloat(f.right)), Math.round(wrap.right)] });
+    })()`);
+    if (frame) problems.push(`${u}: no frame lines from the header to the footer: ${frame}`);
   }
   await context.close();
   assert.deepEqual(problems, []);
 });
+
+// 2.0 (the boards, 26 Dec 2026): boxes have the design system's rounded corners, on a laptop and a phone.
+const ROUNDED = {
+  "/": [".h-new", ".h-install", ".h-switch", ".h-window", ".h-card", ".h-panel", ".h-verdicts", ".h-mcp", ".h-box", ".h-facts", ".h-steps > li", ".tb-band"],
+  "/scan/": [".p-cmd", ".h-window", ".h-box", ".p-term", ".h-facts", ".h-steps > li", ".p-also-card", ".tb-band"],
+  "/lineage/": [".p-cmd", ".h-window", ".h-box", ".p-view", ".h-facts", ".h-steps > li", ".tb-band"],
+  "/diff/": [".p-cmd", ".h-window", ".h-box", ".h-verdicts", ".p-dax", ".p-pr", ".h-facts", ".h-steps > li", ".tb-band"],
+  "/support/": [".cmd"],
+};
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  test(`home, the tool pages and Support at ${w}px: windows, cards, panels and boxes have rounded corners`, async () => {
+    const context = await ctx.browser.newContext({ viewport: { width: w, height: h } });
+    const p = await context.newPage();
+    const problems = [];
+    for (const [u, sels] of Object.entries(ROUNDED)) {
+      await p.goto(ctx.base + u);
+      const square = await p.evaluate((sels) => sels.filter((s) => { const el = document.querySelector(`main ${s}`); return !el || parseFloat(getComputedStyle(el).borderTopLeftRadius) < 4; }), sels);
+      if (square.length) problems.push(`${u}: ${square.join(", ")}`);
+    }
+    await context.close();
+    assert.deepEqual(problems, [], "missing or square");
+  });
+}
 
 test("inner pages on a laptop: grids and lists are hairline cells from frame to frame, with no gaps", async () => {
   const context = await ctx.browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -93,12 +107,12 @@ test("inner pages on a laptop: grids and lists are hairline cells from frame to 
   const problems = [];
   for (const [u, sel] of Object.entries(GRIDS)) {
     await p.goto(ctx.base + u);
-    const r = await p.evaluate((sel) => {
-      const el = document.querySelector(`main ${sel}`), wrap = document.querySelector(".top .wrap").getBoundingClientRect(), b = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    const r = await p.evaluate(`((sel) => {
+      const el = document.querySelector("main " + sel), wrap = (${wrapBox})(), b = el.getBoundingClientRect(), cs = getComputedStyle(el);
       const menu = document.querySelector(".docs-main"); // on a page with the docs' menu, from the line beside it
       const from = menu ? menu.getBoundingClientRect().left + parseFloat(getComputedStyle(menu, "::before").left) : wrap.left;
       return { left: Math.round(b.left - from), right: Math.round(wrap.right - b.right), gap: [cs.rowGap, cs.columnGap].filter((g) => g !== "normal" && g !== "0px") };
-    }, sel);
+    })(${JSON.stringify(sel)})`);
     if (Math.abs(r.left) > 1 || Math.abs(r.right) > 1) problems.push(`${u} ${sel}: ${r.left}px / ${r.right}px from the frame`);
     if (r.gap.length) problems.push(`${u} ${sel}: gap ${r.gap.join(" ")}`);
   }
@@ -133,7 +147,6 @@ for (const scheme of ["dark"]) {
   });
 }
 
-
 // Articles (the user, 9 Dec 2026): the latest article, each card and each row is one link.
 test("articles: clicking anywhere in the latest article or a card opens its page; on a laptop the cards are two to a row and on a phone one", async () => {
   for (const [w, h] of [[1440, 900], [390, 844]]) {
@@ -158,44 +171,21 @@ test("articles: clicking anywhere in the latest article or a card opens its page
   }
 });
 
-// The site and the report TrailsBI writes share one dark palette: the site's surfaces and text use the
-// report's own values, read from a generated sample page.
-test("dark mode: the site uses the report's background, panel, line and text colours", async () => {
+// The site and the report TrailsBI writes share the 2.0 design system: in dark mode both use the same
+// surface, line, text and accent tokens, read from a generated sample report.
+test("dark mode: the site uses the report's design system colours", async () => {
   const context = await ctx.browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "dark" });
   const p = await context.newPage();
+  const TOKENS = ["--tb-surface", "--tb-surface-ground", "--tb-surface-subtle", "--tb-border", "--tb-text", "--tb-text-emphasis", "--tb-text-subtle", "--tb-accent", "--tb-danger", "--tb-warning", "--tb-info"];
+  const read = () => p.evaluate((t) => { const cs = getComputedStyle(document.documentElement); return Object.fromEntries(t.map((k) => [k, cs.getPropertyValue(k).trim().toLowerCase()])); }, TOKENS);
   await p.goto(ctx.base + "/samples/live/cma.html");
-  const report = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement); return Object.fromEntries(["--ground", "--paper", "--card-line", "--ink", "--muted", "--brand-ink"].map((k) => [k, cs.getPropertyValue(k).trim().toLowerCase()])); });
+  const report = await read();
   await p.goto(ctx.base + "/");
-  const site = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement); return Object.fromEntries(["--paper", "--paper-2", "--line", "--ink", "--muted", "--teal"].map((k) => [k, cs.getPropertyValue(k).trim().toLowerCase()])); });
+  const site = await read();
   await context.close();
-  assert.deepEqual(
-    { page: site["--paper"], panel: site["--paper-2"], line: site["--line"], ink: site["--ink"], muted: site["--muted"], teal: site["--teal"] },
-    { page: report["--ground"], panel: report["--paper"], line: report["--card-line"], ink: report["--ink"], muted: report["--muted"], teal: report["--brand-ink"] });
-});
-
-
-// Phones and tablets use the same square, hairline look as laptops: no rounded boxes on any page.
-test("every page on a phone: no rounded boxes", async () => {
-  const context = await ctx.browser.newContext({ viewport: { width: 390, height: 844 } });
-  const p = await context.newPage();
-  const problems = [];
-  for (const u of ALL) {
-    await p.goto(ctx.base + u);
-    const rounded = await p.evaluate(() => {
-      const out = [];
-      for (const el of document.querySelector("main").querySelectorAll("*")) {
-        if (el.closest("button, .btn, .chip, .tag, .copy, .switch, .pm, input, select, textarea, svg, .pins, .play, kbd, summary")) continue;
-        const cs = getComputedStyle(el);
-        if (parseFloat(cs.borderTopLeftRadius) === 0 || cs.display === "inline" || cs.display === "none") continue;
-        const boxed = ["Top", "Right", "Bottom", "Left"].every((sd) => parseFloat(cs[`border${sd}Width`]) > 0) || cs.backgroundColor !== "rgba(0, 0, 0, 0)" || el.matches(".shot, img");
-        if (boxed && el.getBoundingClientRect().width > 120) out.push(`${el.tagName.toLowerCase()}.${[...el.classList].join(".")}`);
-      }
-      return [...new Set(out)].slice(0, 6);
-    });
-    if (rounded.length) problems.push(`${u}: ${rounded.join(", ")}`);
-  }
-  await context.close();
-  assert.deepEqual(problems, []);
+  assert.ok(Object.values(report).every(Boolean), `the report lacks a token: ${JSON.stringify(report)}`);
+  assert.deepEqual(site, report);
+  assert.equal(site["--tb-surface"], "#17181b", "the site is not dark");
 });
 
 for (const scheme of ["dark"]) {
@@ -234,7 +224,10 @@ test("no page requests anything from another origin; images are sized; pages sta
     await p.goto(ctx.base + u, { waitUntil: "networkidle" });
     const bytes = (await Promise.all(bodies)).reduce((a, b) => a + b, 0);
     // 200 KB uncompressed (the user, 9 Dec 2026): the shared stylesheet and live.js put the largest pages at about 185.
-    if (bytes > 200 * 1024) problems.push(`${u}: ${Math.round(bytes / 1024)} KB of HTML, CSS and JS`);
+    // The sample Scan and Diff pages, which show a 2.0 report of 200 to 270 KB in a frame, get 400 KB (the user,
+    // 30 Dec 2026).
+    const limit = /^\/samples\/[^/]+\/(scan|diff)\/$/.test(u) ? 400 : 200;
+    if (bytes > limit * 1024) problems.push(`${u}: ${Math.round(bytes / 1024)} KB of HTML, CSS and JS`);
     const bad = await p.evaluate(() => [...document.querySelectorAll("img")]
       .filter((i) => !i.getAttribute("width") || !i.getAttribute("height") || !i.hasAttribute("alt")).map((i) => i.src));
     for (const b of bad) problems.push(`${u}: image without width, height or alt: ${b}`);

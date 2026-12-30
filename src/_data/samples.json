@@ -36,37 +36,37 @@
   "views": [
    {
     "img": "/samples/img/cma-lineage.jpg",
-    "label": "Lineage · Compact View",
+    "label": "Lineage · Map, Compact",
     "sub": "The whole model on one screen",
     "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
    },
    {
     "img": "/samples/img/cma-trace.jpg",
-    "label": "Lineage · Detailed View",
+    "label": "Lineage · Map, Detailed",
     "sub": "Trace any item from source to visual",
-    "caption": "<strong>Revenue</strong> selected: navy lines show it comes from <code>Sales[Revenue]</code> via one SQL source; teal lines show the 10 measures and the visuals built on it. The Details panel lists everything upstream and downstream."
+    "caption": "<strong>Revenue</strong> selected: it comes from <code>Sales[Revenue]</code> via one SQL source, and the 10 measures and the visuals built on it light up too. The Details panel lists everything upstream and downstream."
    },
    {
     "img": "/samples/img/cma-graph.jpg",
-    "label": "Lineage · Graph View",
+    "label": "Lineage · Graph",
     "sub": "The whole project in rings",
-    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Units YoY Change %</strong> selected: it reaches 11 visuals on 4 pages, in teal, and what it depends on shows in navy."
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Units YoY Change %</strong> selected: it reaches 11 visuals on 4 pages, and what it depends on lights up with them."
    },
    {
     "img": "/samples/img/cma-model.jpg",
-    "label": "Model · Detail View",
+    "label": "Model · Details",
     "sub": "Every table, column and measure",
     "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
    },
    {
     "img": "/samples/img/cma-diagram.jpg",
-    "label": "Model · Diagram View",
+    "label": "Model · Diagram",
     "sub": "Relationships laid out automatically",
     "caption": "<strong>Product</strong> selected: its 3 relationships light up and the Details panel lists its columns and relationships. The relationship diagram laid out automatically: 8 relationships, cardinality on each end, filter direction on each line."
    },
    {
     "img": "/samples/img/cma-reports.jpg",
-    "label": "Reports View",
+    "label": "Reports",
     "sub": "Pages, canvas layout and filters",
     "caption": "Executive Overview page: the canvas layout, each visual's fields by role, and the page and report filters."
    },
@@ -78,9 +78,9 @@
    },
    {
     "img": "/samples/img/cma-ai.jpg",
-    "label": "AI Readiness",
+    "label": "AI readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 38%: technical names on visible objects, duplicate column names across tables and no AI instructions yet."
+    "caption": "Structural readiness at 38%: technical names on visible objects, duplicate column names across tables and no AI instructions yet."
    },
    {
     "img": "/samples/img/cma-export.jpg",
@@ -116,7 +116,7 @@
    },
    {
     "n": "38%",
-    "label": "AI Readiness Score"
+    "label": "AI readiness"
    }
   ],
   "area": "b1",
@@ -166,37 +166,37 @@
   "views": [
    {
     "img": "/samples/img/hr-lineage.jpg",
-    "label": "Lineage · Compact View",
+    "label": "Lineage · Map, Compact",
     "sub": "The whole model on one screen",
     "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
    },
    {
     "img": "/samples/img/hr-trace.jpg",
-    "label": "Lineage · Detailed View",
+    "label": "Lineage · Map, Detailed",
     "sub": "Trace any item from source to visual",
     "caption": "<strong>EmpCount</strong> selected: it reads <code>EmplID</code> and <code>PeriodNumber</code>, and 11 measures and 22 items in total depend on it. The Details panel lists everything upstream and downstream."
    },
    {
     "img": "/samples/img/hr-graph.jpg",
-    "label": "Lineage · Graph View",
+    "label": "Lineage · Graph",
     "sub": "The whole project in rings",
-    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Actives</strong> selected: it reaches 8 visuals on 3 pages, in teal, and what it depends on shows in navy."
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Actives</strong> selected: it reaches 8 visuals on 3 pages, and what it depends on lights up with them."
    },
    {
     "img": "/samples/img/hr-model.jpg",
-    "label": "Model · Detail View",
+    "label": "Model · Details",
     "sub": "Every table, column and measure",
     "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
    },
    {
     "img": "/samples/img/hr-diagram.jpg",
-    "label": "Model · Diagram View",
+    "label": "Model · Diagram",
     "sub": "Relationships laid out automatically",
     "caption": "<strong>Employee</strong> selected: its 8 relationships light up and the Details panel lists its columns and relationships. The star schema drawn for you: Employee in the middle, every dimension filtering into it."
    },
    {
     "img": "/samples/img/hr-reports.jpg",
-    "label": "Reports View",
+    "label": "Reports",
     "sub": "Pages, canvas layout and filters",
     "caption": "New Hires page: combo, line, pie and waterfall charts with the fields each one uses, and 8 page-level filters."
    },
@@ -208,9 +208,9 @@
    },
    {
     "img": "/samples/img/hr-ai.jpg",
-    "label": "AI Readiness",
+    "label": "AI readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 50%, the second best of the five samples."
+    "caption": "Structural readiness at 50%, the second best of the five samples."
    },
    {
     "img": "/samples/img/hr-export.jpg",
@@ -246,7 +246,7 @@
    },
    {
     "n": "50%",
-    "label": "AI Readiness Score"
+    "label": "AI readiness"
    }
   ],
   "area": "s1",
@@ -296,37 +296,37 @@
   "views": [
    {
     "img": "/samples/img/rs-lineage.jpg",
-    "label": "Lineage · Compact View",
+    "label": "Lineage · Map, Compact",
     "sub": "The whole model on one screen",
     "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
    },
    {
     "img": "/samples/img/rs-trace.jpg",
-    "label": "Lineage · Detailed View",
+    "label": "Lineage · Map, Detailed",
     "sub": "Trace any item from source to visual",
     "caption": "<strong>Revenue Won</strong> selected: one Excel workbook feeds it through <code>Status</code> and <code>Value</code>; 36 items depend on it. The Details panel lists everything upstream and downstream."
    },
    {
     "img": "/samples/img/rs-graph.jpg",
-    "label": "Lineage · Graph View",
+    "label": "Lineage · Graph",
     "sub": "The whole project in rings",
-    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Revenue Won</strong> selected: it reaches 26 visuals on 6 pages, in teal, and what it depends on shows in navy."
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Revenue Won</strong> selected: it reaches 26 visuals on 6 pages, and what it depends on lights up with them."
    },
    {
     "img": "/samples/img/rs-model.jpg",
-    "label": "Model · Detail View",
+    "label": "Model · Details",
     "sub": "Every table, column and measure",
     "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
    },
    {
     "img": "/samples/img/rs-diagram.jpg",
-    "label": "Model · Diagram View",
+    "label": "Model · Diagram",
     "sub": "Relationships laid out automatically",
     "caption": "<strong>Opportunities</strong> selected: its 5 relationships light up and the Details panel lists its columns and relationships. Opportunities at the centre with accounts, owners, products, campaigns and territories around it."
    },
    {
     "img": "/samples/img/rs-reports.jpg",
-    "label": "Reports View",
+    "label": "Reports",
     "sub": "Pages, canvas layout and filters",
     "caption": "Sales Overview has 13 data visuals under 68 overlay buttons and 10 shapes. TrailsBI draws the buttons underneath so the charts stay readable."
    },
@@ -338,9 +338,9 @@
    },
    {
     "img": "/samples/img/rs-ai.jpg",
-    "label": "AI Readiness",
+    "label": "AI readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 44%, with 62 warnings to work through before Copilot sees this model."
+    "caption": "Structural readiness at 44%, with 62 warnings to work through before Copilot sees this model."
    },
    {
     "img": "/samples/img/rs-export.jpg",
@@ -376,7 +376,7 @@
    },
    {
     "n": "44%",
-    "label": "AI Readiness Score"
+    "label": "AI readiness"
    }
   ],
   "area": "s2",
@@ -426,37 +426,37 @@
   "views": [
    {
     "img": "/samples/img/ra-lineage.jpg",
-    "label": "Lineage · Compact View",
+    "label": "Lineage · Map, Compact",
     "sub": "The whole model on one screen",
     "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
    },
    {
     "img": "/samples/img/ra-trace.jpg",
-    "label": "Lineage · Detailed View",
+    "label": "Lineage · Map, Detailed",
     "sub": "Trace any item from source to visual",
     "caption": "<strong>TotalSales</strong> selected: two Sales columns and two measures feed it; this-year and last-year sales, margins and averages are built on it. The Details panel lists everything upstream and downstream."
    },
    {
     "img": "/samples/img/ra-graph.jpg",
-    "label": "Lineage · Graph View",
+    "label": "Lineage · Graph",
     "sub": "The whole project in rings",
-    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>TotalSalesTY</strong> selected: it reaches 11 visuals on 3 pages, in teal, and what it depends on shows in navy."
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>TotalSalesTY</strong> selected: it reaches 11 visuals on 3 pages, and what it depends on lights up with them."
    },
    {
     "img": "/samples/img/ra-model.jpg",
-    "label": "Model · Detail View",
+    "label": "Model · Details",
     "sub": "Every table, column and measure",
     "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
    },
    {
     "img": "/samples/img/ra-diagram.jpg",
-    "label": "Model · Diagram View",
+    "label": "Model · Diagram",
     "sub": "Relationships laid out automatically",
     "caption": "<strong>Sales</strong> selected: its 3 relationships light up and the Details panel lists its columns and relationships. Sales at the centre, filtered by Item, Store and Time, with District hanging off Store."
    },
    {
     "img": "/samples/img/ra-reports.jpg",
-    "label": "Reports View",
+    "label": "Reports",
     "sub": "Pages, canvas layout and filters",
     "caption": "Four report pages, each visual listed with the fields it uses."
    },
@@ -468,9 +468,9 @@
    },
    {
     "img": "/samples/img/ra-ai.jpg",
-    "label": "AI Readiness",
+    "label": "AI readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 38%."
+    "caption": "Structural readiness at 38%."
    },
    {
     "img": "/samples/img/ra-export.jpg",
@@ -506,7 +506,7 @@
    },
    {
     "n": "38%",
-    "label": "AI Readiness Score"
+    "label": "AI readiness"
    }
   ],
   "area": "s3",
@@ -556,37 +556,37 @@
   "views": [
    {
     "img": "/samples/img/ss-lineage.jpg",
-    "label": "Lineage · Compact View",
+    "label": "Lineage · Map, Compact",
     "sub": "The whole model on one screen",
     "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
    },
    {
     "img": "/samples/img/ss-trace.jpg",
-    "label": "Lineage · Detailed View",
+    "label": "Lineage · Map, Detailed",
     "sub": "Trace any item from source to visual",
     "caption": "<strong>Total Sales Var</strong> selected: <code>[Sales TY]-[Sales LY]</code>, with 10 items feeding it and 20 depending on it. The Details panel lists everything upstream and downstream."
    },
    {
     "img": "/samples/img/ss-graph.jpg",
-    "label": "Lineage · Graph View",
+    "label": "Lineage · Graph",
     "sub": "The whole project in rings",
-    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Sales TY</strong> selected: it reaches 13 visuals on 3 pages, in teal, and what it depends on shows in navy."
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Sales TY</strong> selected: it reaches 13 visuals on 3 pages, and what it depends on lights up with them."
    },
    {
     "img": "/samples/img/ss-model.jpg",
-    "label": "Model · Detail View",
+    "label": "Model · Details",
     "sub": "Every table, column and measure",
     "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
    },
    {
     "img": "/samples/img/ss-diagram.jpg",
-    "label": "Model · Diagram View",
+    "label": "Model · Diagram",
     "sub": "Relationships laid out automatically",
     "caption": "<strong>Sales</strong> selected: its 4 relationships light up and the Details panel lists its columns and relationships. The inactive relationship to Fiscal calendar is dashed. Sales[ReportingPeriodID] relates to both Date and Fiscal calendar."
    },
    {
     "img": "/samples/img/ss-reports.jpg",
-    "label": "Reports View",
+    "label": "Reports",
     "sub": "Pages, canvas layout and filters",
     "caption": "Three report pages and the fields behind each visual."
    },
@@ -598,9 +598,9 @@
    },
    {
     "img": "/samples/img/ss-ai.jpg",
-    "label": "AI Readiness",
+    "label": "AI readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 67%, the best of the five samples."
+    "caption": "Structural readiness at 67%, the best of the five samples."
    },
    {
     "img": "/samples/img/ss-export.jpg",
@@ -636,7 +636,7 @@
    },
    {
     "n": "67%",
-    "label": "AI Readiness Score"
+    "label": "AI readiness"
    }
   ],
   "area": "s4",
@@ -682,9 +682,9 @@
   "views": [
    {
     "img": "/samples/img/ws-overview.jpg",
-    "label": "Workspace View",
+    "label": "Workspace",
     "sub": "Data source to model to report",
-    "caption": "Every data source, semantic model and report in both workspaces. <strong>Competitive Marketing Analysis</strong> selected: its two sources in navy, and its three reports in teal, with the workspace of each on its card."
+    "caption": "Every data source, semantic model and report in both workspaces. <strong>Competitive Marketing Analysis</strong> selected: its two sources and its three reports light up, with the workspace of each on its card."
    },
    {
     "img": "/samples/img/ws-scope.jpg",

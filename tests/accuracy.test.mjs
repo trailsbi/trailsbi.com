@@ -66,11 +66,12 @@ test("while the Copilot pages are drafts, hub and feed descriptions don't promis
   assert.ok(!/copilot/i.test(subtitle), "feed subtitle mentions Copilot");
 });
 
-// The tool links to /lineage/#visual; with the embed section hidden (the user, 8 Dec 2026) init.js sends it to
-// the visual's page, which has the manual steps.
+// The tool links to /lineage/#visual; with the embed section hidden (the user, 8 Dec 2026) visual-link.js, on
+// home and /lineage/, sends it to the visual's page, which has the manual steps.
 test("the #visual links the tool writes lead to the visual's manual steps", () => {
-  const init = readFileSync(new URL("../src/assets/js/init.js", import.meta.url), "utf8");
-  assert.match(init, /\/lineage\/power-bi-visual\/#get-the-visual/);
+  const js = readFileSync(new URL("../src/assets/js/visual-link.js", import.meta.url), "utf8");
+  assert.match(js, /\/lineage\/power-bi-visual\/#get-the-visual/);
+  for (const u of ["/", "/lineage/"]) assert.ok(page(u).querySelector('script[src="/assets/js/visual-link.js"]'), `${u} doesn't load visual-link.js`);
   const steps = page("/lineage/power-bi-visual/").querySelector("main").text;
   assert.match(steps, /TrailsBI\.pbiviz/);
   assert.match(steps, /Visualizations pane/);

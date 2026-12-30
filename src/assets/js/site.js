@@ -119,13 +119,15 @@
       s.removeAllRanges();
       s.addRange(r);
     }
-    // A teal tick in place of the icon (components.css); the button keeps its size, and a screen
+    // A tick in place of the icon (components.css): teal, or the install box's own text colour on home; the button keeps its size, and a screen
     // reader hears "Copied".
+    // Its own label comes back after, like "Copy install command" on home.
     function copied() {
       clearTimeout(cp.copiedTimer);
+      if (!cp.hasAttribute("data-label")) cp.setAttribute("data-label", cp.getAttribute("aria-label") || "Copy");
       cp.classList.add("done");
       cp.setAttribute("aria-label", "Copied");
-      cp.copiedTimer = setTimeout(function () { cp.classList.remove("done"); cp.setAttribute("aria-label", "Copy"); }, 1500);
+      cp.copiedTimer = setTimeout(function () { cp.classList.remove("done"); cp.setAttribute("aria-label", cp.getAttribute("data-label")); }, 1500);
     }
     try {
       navigator.clipboard.writeText(text).then(copied, select);
@@ -253,5 +255,18 @@
       fit();
       try { new ResizeObserver(fit).observe(frame.contentDocument.documentElement); } catch (e) { /* fitted once */ }
     });
+  });
+})();
+
+// The 2.0 product windows (home and the tool pages): a Scan, Lineage, Diff switch above the window shows one
+// tool's picture at a time. Without JavaScript the switch stays hidden and the first open pane shows.
+(function () {
+  document.querySelectorAll("[data-show]").forEach(function (b) { b.closest("[hidden]") && b.closest("[hidden]").removeAttribute("hidden"); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-show]");
+    if (!b) return;
+    var stage = b.closest("section"), name = b.getAttribute("data-show");
+    stage.querySelectorAll("[data-show]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    stage.querySelectorAll("[data-pane]").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-pane") === name); });
   });
 })();

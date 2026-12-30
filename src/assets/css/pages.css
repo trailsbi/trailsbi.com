@@ -9,7 +9,7 @@
 .hero .install .cmd { flex: 0 1 auto; }
 /* Home: the headline, the line per tool and the install row centred over a teal glow rising from the
    bottom edge (the one gradient on the site, spec 2026-12-02-live-site-design.md 4). */
-:is(.home, .tool-page) .hero { position: relative; background: radial-gradient(60% 55% at 50% 100%, color-mix(in srgb, var(--teal) 20%, transparent), transparent 70%); }
+:is(.home, .tool-page) .hero { position: relative; } /* no glow in 2.0: the boards keep the hero plain */
 .home .hero > .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 .home .hero-text { width: 100%; }
 .home .hero h1 { max-width: 13em; margin-inline: auto; margin-bottom: 24px; }

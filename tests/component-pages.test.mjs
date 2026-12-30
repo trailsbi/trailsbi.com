@@ -2,9 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { parse } from "node-html-parser";
 import { exists, fileFor, jpegSize, page } from "./helpers.mjs";
 const live = JSON.parse(readFileSync(new URL("../src/_data/live.json", import.meta.url), "utf8"));
-const screens = JSON.parse(readFileSync(new URL("../src/_data/liveScreens.json", import.meta.url), "utf8"));
+const pages2 = JSON.parse(readFileSync(new URL("../src/_data/productPages.json", import.meta.url), "utf8"));
 
 const DATA = new URL("../src/_data/components.json", import.meta.url);
 const components = () => {
@@ -28,25 +29,22 @@ test("there are three components, in the order Scan, Lineage, Diff", () => {
   });
 });
 
-test("each component has its page", () => {
+test("each component has its page, with the 2.0 boards' headline, its command, its questions and Also check", () => {
   const all = components();
   for (const c of all) {
     const url = `/${c.slug}/`;
     assert.ok(exists(url), `${url} is missing`);
     const doc = page(url);
-    // The hero title is the tool's line, starting with its name (the user, 8 Dec 2026).
-    assert.equal(doc.querySelector("h1").text.trim(), `TrailsBI ${c.pitch}`, url);
+    assert.equal(doc.querySelector("h1").text.trim(), pages2[c.slug].h1, url);
+    assert.equal(doc.querySelector("main .tb-eyebrow").text.trim(), c.name, url);
     assert.equal(doc.querySelector("title").text, c.title, url);
     assert.equal(doc.querySelector('meta[name="description"]').getAttribute("content"), c.description, url);
-    const box = doc.querySelectorAll(".hero .cmd").find((b) => b.querySelector("code").text === c.command);
-    assert.ok(box, `${url}: no command box with ${c.command}`);
-    assert.ok(box.querySelector("button.copy"), `${url}: the command has no Copy button`);
-    assert.match(c.command, new RegExp(`^trailsbi ${c.slug}( |$)`));
+    assert.equal(doc.querySelector(".p-hero .p-cmd code").text, pages2[c.slug].command, url);
+    assert.match(pages2[c.slug].command, new RegExp(`^trailsbi ${c.slug} `));
     const links = hrefs(doc);
     for (const other of all.filter((o) => o !== c)) assert.ok(links.includes(`/${other.slug}/`), `${url}: no link to /${other.slug}/`);
     assert.ok(links.includes("/trust/"), `${url}: no link to /trust/`);
-    // More (docs, problems, the other tools) is gone; Also Check has the other two tools (the user, 9 Dec 2026).
-    for (const id of ["answers", "faq", "also"]) assert.ok(doc.querySelector(`#${id}-h`), `${url}: no #${id}-h section`);
+    for (const id of ["faq", "also"]) assert.ok(doc.querySelector(`#${id}-h`), `${url}: no #${id}-h section`);
     assert.equal(doc.querySelectorAll(".faq details").length, c.faq.length, url);
   }
 });
@@ -79,11 +77,9 @@ test("each page has its own share image, 1200 x 630 at 2x", () => {
   }
 });
 
-// The tour links its five views; Workspace is in the docs' menu (What's in it is gone: the user, 9 Dec 2026).
-test("Lineage links its views' pages from the tour", () => {
+test("Lineage links each view's page", () => {
   const links = hrefs(page("/lineage/"));
-  for (const f of ["lineage", "model", "reports", "health", "ai-readiness"]) {
-    const url = `/lineage/${f === "lineage" ? "graph" : f}/`;
+  for (const url of ["/lineage/graph/", "/lineage/model/", "/lineage/reports/", "/lineage/health/", "/lineage/ai-readiness/", "/lineage/workspace/"]) {
     assert.ok(links.includes(url), `no link to ${url}`);
   }
 });
@@ -101,56 +97,19 @@ test("/lineage/ has no How it works (the user, 8 Dec 2026)", () => {
   assert.equal(page("/lineage/").querySelector("#how-h"), null);
 });
 
-// The user, 8 Dec 2026: Scan and Diff are the same page. A hero over the home hero's field and glow with
-// a title ("TrailsBI Scan traces ...") and its command; what it answers; the whole sample report it wrote
-// (the user, 8 Dec 2026: no animation on these pages); the security band from home, and home's setup with only its own command in step 3; then the
-// questions and More as before. Built from home's parts, not copies.
-// Lineage too (the user, 8 Dec 2026), with what only it has after More, before the footer, for now.
-test("Scan, Diff and Lineage pages: home's tool section as the hero, what it answers, the security band, the setup", () => {
+// 2.0 (the site boards, 26 Dec 2026): a hero with the tool's name, headline, line and command; the product
+// window; the boards' feature rows; then home's security facts, its steps with this tool's command in step 3,
+// the questions, Also check and the closing band. Built from home's parts (src/_includes/v2/), not copies.
+test("Scan, Diff and Lineage pages: hero, window, feature rows, then home's security facts, steps and band", () => {
   const home = page("/");
-  // Lineage: the tour in place of the sample report, and the demo back after More (the user, 8 Dec 2026).
-  // Then the demo, before the security band (the user, 8 Dec 2026).
-  const sample = { lineage: ["demo-h", "tour-h"] };
-  // No How it works, the embed section hidden, Offline and private in the hero (the user, 8 Dec 2026).
-  const extra = {}; // and no What's in it (the user, 9 Dec 2026)
   for (const c of components()) {
-    const p = page(`/${c.slug}/`), main = p.querySelector("main");
-    assert.ok(p.querySelector("body").classList.contains("tool-page"), c.slug);
-    const sections = main.querySelectorAll(":scope > section");
-    assert.deepEqual(sections.map((x) => x.getAttribute("aria-labelledby") ?? x.classList.value.join(" ")),
-      [`${c.slug}-h`, "answers-h", ...(sample[c.slug] ?? ["sec sample"]), "band-h", "steps-h", "faq-h", "also-h", ...(extra[c.slug] ?? [])], c.slug);
-    const hero = sections[0];
-    assert.ok(hero.classList.contains("hero") && hero.querySelector(":scope > canvas.field"), `${c.slug}: no field behind the hero`);
-    // "[TrailsBI logo] | Scan" above the title, not a heading itself (the user, 8 Dec 2026).
-    const brand = hero.querySelector("p.tool-h");
-    assert.ok(brand?.querySelector(".tool-logo svg") && brand.querySelector(".tool-bar"), `${c.slug}: no logo and divider above the title`);
-    assert.equal(brand.querySelector(".tool-name").text.trim(), c.short);
-    assert.ok(hero.toString().indexOf("tool-h") < hero.toString().indexOf("<h1"), `${c.slug}: the logo is not above the title`);
-    assert.equal(hero.querySelector(".lede"), null);
-    assert.equal(hero.querySelector("h1").text.trim(), `TrailsBI ${c.pitch}`);
-    assert.equal(hero.querySelector(".install .cmd code").text, c.command);
-    assert.equal(p.querySelector(".live-panel"), null, `${c.slug}: the page still plays a panel`);
-    // The live sample report itself, across the content width, with no heading or line above it (the user,
-    // 8 Dec 2026).
-    if (c.slug === "lineage") assert.equal(p.querySelector("iframe.sample-frame"), null, "Lineage still shows the sample report");
-    else {
-      const lv = live[c.slug], sample = sections[2], frame = sample.querySelector("iframe.sample-frame");
-      assert.equal(frame?.getAttribute("src"), lv.report, `${c.slug}: the sample section does not show the live report`);
-      assert.match(frame.getAttribute("title"), new RegExp(lv.from.replace(/[.']/g, ".")), `${c.slug}: the frame's title does not say what it is`);
-      assert.equal(sample.querySelector("h2, p, figure"), null, `${c.slug}: the sample section has more than the report`);
-      assert.equal(sample.getAttribute("aria-label"), "Sample report");
-    }
-    assert.equal(hero.querySelector(".tool-answers, .actions"), null, `${c.slug}: the hero has more than its heading, line and command`);
-    assert.equal(sections[1].querySelectorAll(".answers-grid > li").length, c.questions.length, c.slug);
-    const same = (sel) => assert.equal(p.querySelector(sel)?.toString(), home.querySelector(sel)?.toString(), `${c.slug}: ${sel} differs from home's`);
-    same("section.band .sheet");
-    same("#band-h");
-    same(".steps.setup .st-1");
-    same(".steps.setup .st-2");
-    const runs = p.querySelectorAll(".steps.setup .st-3 .runs > li");
-    assert.equal(runs.length, 1, `${c.slug}: step 3 shows ${runs.length} commands`);
-    assert.equal(runs[0].querySelector("code").text, `trailsbi ${c.slug} "Sales.pbip"`);
-    assert.equal(runs[0].querySelector("h4"), null, `${c.slug}: the tool's name is over its own command`); // the user, 8 Dec 2026
+    const p = page(`/${c.slug}/`);
+    assert.ok(p.querySelector("main .h-stage .h-window img"), `${c.slug}: no product window`);
+    assert.deepEqual(p.querySelectorAll(".p-row h3").map((h) => h.text.trim()), pages2[c.slug].rows.map((r) => r.h), c.slug);
+    assert.deepEqual(p.querySelectorAll(".h-facts h3").map((h) => h.text), home.querySelectorAll(".h-facts h3").map((h) => h.text), `${c.slug}: the security facts differ from home's`);
+    const run = p.querySelectorAll(".h-steps li")[2].querySelector("code");
+    assert.match(run.text, new RegExp(`^trailsbi ${c.slug} `), `${c.slug}: step 3 runs another tool`);
+    assert.ok(p.querySelector("main section:last-of-type .tb-band"), `${c.slug}: no closing band`);
   }
 });
 
@@ -160,24 +119,18 @@ test("the components' share images are up to date with their names, lines and dr
   assert.equal(manifest.components, ogComponentsHash(components()), "components changed: run npm run og");
 });
 
-// The user, 9 Dec 2026: in place of More, "Also Check": a card for each of the other two tools, the whole
-// card a link to its page, with its logo, name and line.
-test("each tool's page ends with Also Check: a card for each of the other two tools", () => {
+test("each tool's page has Also check: a card for each of the other two tools", () => {
   const all = components();
   for (const c of all) {
     const p = page(`/${c.slug}/`);
-    assert.equal(p.querySelector("#more-h"), null, `${c.slug}: More is still there`);
-    const sec = p.querySelector('section[aria-labelledby="also-h"]');
-    assert.equal(sec.querySelector("h2").text.trim(), "Also Check");
-    const cards = sec.querySelectorAll(".also-grid > li");
+    const cards = p.querySelectorAll(".p-also > a");
     const others = all.filter((o) => o !== c);
-    assert.equal(cards.length, 2, c.slug);
-    cards.forEach((li, k) => {
-      const o = others[k], a = li.querySelector(":scope > a");
-      assert.equal(a?.getAttribute("href"), `/${o.slug}/`, `${c.slug}: card ${k + 1} does not link to /${o.slug}/`);
-      assert.ok(a.querySelector(".tool-h .tool-logo svg"), `${c.slug}: no logo on the ${o.short} card`);
-      assert.equal(a.querySelector(".tool-name").text.trim(), o.short);
-      assert.equal(a.querySelector(".tool-h + p").text.trim(), o.line);
+    assert.equal(p.querySelector("#also-h").text.trim(), "Also check");
+    assert.deepEqual(cards.map((a) => a.getAttribute("href")), others.map((o) => `/${o.slug}/`), c.slug);
+    cards.forEach((a, k) => {
+      assert.ok(a.querySelector(".h-logo svg"), `${c.slug}: no logo on the ${others[k].short} card`);
+      assert.equal(a.querySelector(".h-tool-name").text.trim(), others[k].short);
+      assert.equal(a.querySelector(".h-tool + p").text.trim(), others[k].line);
     });
   }
 });
@@ -211,18 +164,15 @@ test("the sitemap and llms.txt list the component pages", () => {
   }
 });
 
-// The Scan, Lineage and Diff titles mark what each finds (the user, 9 Dec 2026: mockup C): a teal stroke under
-// each, which rises to fill the words on hover. The titles' words stay the same.
-test("tool titles mark what they find; the home title marks nothing", () => {
-  const marks = {
-    "/scan/": [["passwords", "keys", "typed data"], "TrailsBI Scan traces passwords, keys and typed data in your project, before you share it."],
-    "/lineage/": [["comes from", "where it goes", "model health", "AI readiness"], "TrailsBI Lineage shows where every field comes from and where it goes, model health and AI readiness."],
-    "/diff/": [["breaks", "before you publish"], "TrailsBI Diff tells you what a change breaks, before you publish your reports to a broader audience."],
-  };
-  for (const [u, [words, text]] of Object.entries(marks)) {
-    const h1 = page(u).querySelector("main h1");
-    assert.deepEqual(h1.querySelectorAll("span.find").map((s) => s.text), words, u);
-    assert.equal(h1.text.replace(/\s+/g, " ").trim(), text, u);
+test("the Scan and Diff pages show the tool's own Shop runs", () => {
+  const out = JSON.parse(readFileSync(new URL("./fixtures/shop-output.json", import.meta.url), "utf8"));
+  const norm = (t) => t.replace(/\s+/g, " ").trim();
+  for (const [slug, text] of [["scan", out.scan], ["diff", out.diff]]) {
+    const printed = text.split(/\r?\n/).map(norm);
+    const term = parse(page(`/${slug}/`).querySelector(".p-term").innerHTML); // a <pre>'s content is raw text to the parser
+    const lines = term.text.split("\n").map(norm).filter((l) => l && !l.startsWith("PS D:"));
+    for (const l of lines) assert.ok(printed.includes(l), `${slug}: "${l}" is not what the tool printed`);
   }
-  assert.equal(page("/").querySelector("main .find"), null, "/");
+  for (const td of page("/scan/").querySelectorAll(".h-table tbody td.tb-mono")) assert.match(td.text, /^.{2}\*{5}$/);
+  assert.ok(norm(out.diff).includes(norm(page("/diff/").querySelector(".h-v-bad").text)));
 });

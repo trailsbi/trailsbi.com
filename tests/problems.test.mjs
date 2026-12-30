@@ -63,9 +63,9 @@ test("Copilot page exists only in drafts builds and says structural readiness", 
   assert.match(doc.querySelector(".article-main").text, /structural readiness/);
 });
 
-test("problems hub heading matches the home question section, with no subtitle", () => {
+test("problems hub heading, with no subtitle", () => {
   const doc = page("/problems/");
-  assert.equal(doc.querySelector("h1").text.trim(), page("/").querySelector("#qs-h").text.trim());
+  assert.equal(doc.querySelector("h1").text.trim(), "Real Questions by Power BI Developers");
   assert.equal(doc.querySelector("h1 + .lede"), null);
 });
 

@@ -1,0 +1,66 @@
+{
+ "_note": "Pictures of the tool in the 2.0 site's product windows and cards, one per theme. src/img/tool/ comes from tools/tool-screens.mjs (the Shop test project); src/samples/img/ from tools/sample-screens.mjs (Microsoft's samples). Both are the 2.0 tool's own pages, drawn in CI.",
+ "lineage": {
+  "light": "/samples/img/ss-trace.jpg",
+  "dark": "/samples/img/ss-trace-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Store Sales sample in TrailsBI Lineage: Total Sales Var selected, with what feeds it and what depends on it."
+ },
+ "scan": {
+  "light": "/img/tool/scan-light.jpg",
+  "dark": "/img/tool/scan-dark.jpg",
+  "width": 1800,
+  "height": 1080,
+  "alt": "The page TrailsBI Scan wrote for the Shop test project: two secrets, two sets of typed rows and one filter with picked values, each with its file and line."
+ },
+ "diff": {
+  "light": "/img/tool/diff-light.jpg",
+  "dark": "/img/tool/diff-dark.jpg",
+  "width": 1800,
+  "height": 1080,
+  "alt": "The page TrailsBI Diff wrote for the Shop test project: 2 visuals and 1 report filter break, with each break under the change that caused it."
+ },
+ "health": {
+  "light": "/samples/img/ss-health.jpg",
+  "dark": "/samples/img/ss-health-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "Health in TrailsBI Lineage for Store Sales: errors, warnings and info, rule by rule."
+ },
+ "graph": {
+  "light": "/samples/img/ss-graph.jpg",
+  "dark": "/samples/img/ss-graph-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Graph view of Store Sales: the whole project as one network, with Sales TY traced to the visuals that use it."
+ },
+ "workspace": {
+  "light": "/samples/img/ws-overview.jpg",
+  "dark": "/samples/img/ws-overview-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Workspace view of the Multiple Workspaces sample: data sources, semantic models and reports, with Competitive Marketing Analysis picked."
+ },
+ "model": {
+  "light": "/samples/img/ss-model.jpg",
+  "dark": "/samples/img/ss-model-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Model view of Store Sales: tables, columns and measures."
+ },
+ "reports": {
+  "light": "/samples/img/ss-reports.jpg",
+  "dark": "/samples/img/ss-reports-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Reports view of Store Sales: pages, filters and the fields in each visual's wells."
+ },
+ "scan-clean": {
+  "light": "/img/tool/scan-clean-light.jpg",
+  "dark": "/img/tool/scan-clean-dark.jpg",
+  "width": 1800,
+  "height": 1080,
+  "alt": "The page TrailsBI Scan wrote for the Shop test project as it is: no secrets found in 18 files, and that finding nothing is no proof that there is nothing."
+ }
+}

@@ -6,7 +6,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.1"
+    "version": "2.0.0"
    },
    "project": "Competitive Marketing Analysis",
    "files": 85,
@@ -171,7 +171,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.1"
+    "version": "2.0.0"
    },
    "old": {
     "kind": "folder",
@@ -210,7 +210,7 @@
      "new": {
       "error": 2,
       "info": 2,
-      "warning": 5
+      "warning": 4
      },
      "fixed": {
       "info": 1,
@@ -771,17 +771,6 @@
       "severity": "warning"
      },
      {
-      "rule": "INTEGER_FORMATTING",
-      "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
-      "label": "Revenue per Product",
-      "table": "Calculations",
-      "note": "no format string",
-      "name": "Whole numbers should be formatted with thousands separators and no decimals",
-      "severity": "warning"
-     },
-     {
       "rule": "MEASURES_NOT_USED_IN_REPORTS",
       "area": "health",
       "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
@@ -837,7 +826,7 @@
       "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
       "label": "IsCompete",
       "table": "Product",
-      "note": " · calculated",
+      "note": "calculated",
       "name": "Columns not used in the report",
       "severity": "warning",
       "removed": false
@@ -881,8 +870,8 @@
     ]
    },
    "readiness": {
-    "old": 42,
-    "new": 42
+    "old": 38,
+    "new": 38
    },
    "checked": {
     "reports": [
@@ -904,7 +893,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.1"
+    "version": "2.0.0"
    },
    "project": "Human Resources Sample",
    "files": 72,
@@ -1045,7 +1034,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.1"
+    "version": "2.0.0"
    },
    "old": {
     "kind": "folder",
@@ -1082,11 +1071,9 @@
     "findings": {
      "new": {
       "error": 2,
-      "info": 1,
-      "warning": 11
+      "warning": 10
      },
      "fixed": {
-      "info": 1,
       "warning": 1
      }
     }
@@ -1612,17 +1599,6 @@
       "severity": "error"
      },
      {
-      "rule": "OBJECTS_WITH_NO_DESCRIPTION",
-      "area": "health",
-      "object": "semanticModel:a7f32b0f-3fc8-4438-9cfc-15195cbb2492/table:9dae2ec7-6a18-40c5-bf84-300e13db306e/measure:~Separation Rate",
-      "item": "semanticModel:a7f32b0f-3fc8-4438-9cfc-15195cbb2492",
-      "label": "Separation Rate",
-      "table": "Employee",
-      "note": "",
-      "name": "Visible objects with no description",
-      "severity": "info"
-     },
-     {
       "rule": "AI_UNUSED_VISIBLE",
       "area": "ai",
       "object": "semanticModel:a7f32b0f-3fc8-4438-9cfc-15195cbb2492/column:edc42f51-e120-45a8-a529-d9dd7175f20b",
@@ -1662,7 +1638,7 @@
       "item": "semanticModel:a7f32b0f-3fc8-4438-9cfc-15195cbb2492",
       "label": "BU Region",
       "table": "BU",
-      "note": " · calculated",
+      "note": "calculated",
       "name": "Columns not used in the report",
       "severity": "warning"
      },
@@ -1675,17 +1651,6 @@
       "table": "BU",
       "note": "",
       "name": "Columns not used in the report",
-      "severity": "warning"
-     },
-     {
-      "rule": "INTEGER_FORMATTING",
-      "area": "health",
-      "object": "semanticModel:a7f32b0f-3fc8-4438-9cfc-15195cbb2492/table:9dae2ec7-6a18-40c5-bf84-300e13db306e/measure:~Separation Rate",
-      "item": "semanticModel:a7f32b0f-3fc8-4438-9cfc-15195cbb2492",
-      "label": "Separation Rate",
-      "table": "Employee",
-      "note": "no format string",
-      "name": "Whole numbers should be formatted with thousands separators and no decimals",
       "severity": "warning"
      },
      {
@@ -1746,18 +1711,6 @@
     ],
     "fixed": [
      {
-      "rule": "OBJECTS_WITH_NO_DESCRIPTION",
-      "area": "health",
-      "object": "semanticModel:a7f32b0f-3fc8-4438-9cfc-15195cbb2492/measure:2a6083d1-6160-44fe-ba55-d1ab18aaad54",
-      "item": "semanticModel:a7f32b0f-3fc8-4438-9cfc-15195cbb2492",
-      "label": "Bad Hires YoY % Change",
-      "table": "Employee",
-      "note": "",
-      "name": "Visible objects with no description",
-      "severity": "info",
-      "removed": true
-     },
-     {
       "rule": "UNNECESSARY_MEASURES",
       "area": "health",
       "object": "semanticModel:a7f32b0f-3fc8-4438-9cfc-15195cbb2492/measure:2a6083d1-6160-44fe-ba55-d1ab18aaad54",
@@ -1772,8 +1725,8 @@
     ]
    },
    "readiness": {
-    "old": 54,
-    "new": 54
+    "old": 50,
+    "new": 50
    },
    "checked": {
     "reports": [
@@ -1795,7 +1748,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.1"
+    "version": "2.0.0"
    },
    "project": "Regional Sales Sample",
    "files": 980,
@@ -2144,7 +2097,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.1"
+    "version": "2.0.0"
    },
    "old": {
     "kind": "folder",
@@ -2183,7 +2136,7 @@
      "new": {
       "error": 3,
       "info": 1,
-      "warning": 6
+      "warning": 5
      },
      "fixed": {
       "info": 2,
@@ -3395,7 +3348,7 @@
       "item": "semanticModel:7a5ca080-eece-42d3-84e3-e963c18dde6e",
       "label": "Sales Stage",
       "table": "Opportunities",
-      "note": "7 use(s)",
+      "note": "9 use(s)",
       "name": "Fields missing from the semantic model",
       "severity": "error"
      },
@@ -3452,17 +3405,6 @@
       "table": "Opportunities",
       "note": "",
       "name": "Columns not used in the report",
-      "severity": "warning"
-     },
-     {
-      "rule": "INTEGER_FORMATTING",
-      "area": "health",
-      "object": "semanticModel:7a5ca080-eece-42d3-84e3-e963c18dde6e/table:574e7ea3-1c8d-44ef-8571-714b66f865c7/measure:~Revenue Lost",
-      "item": "semanticModel:7a5ca080-eece-42d3-84e3-e963c18dde6e",
-      "label": "Revenue Lost",
-      "table": "Opportunities",
-      "note": "no format string",
-      "name": "Whole numbers should be formatted with thousands separators and no decimals",
       "severity": "warning"
      },
      {
@@ -3563,7 +3505,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.1"
+    "version": "2.0.0"
    },
    "project": "Retail Analysis Sample",
    "files": 52,
@@ -3624,7 +3566,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.1"
+    "version": "2.0.0"
    },
    "old": {
     "kind": "folder",
@@ -3662,12 +3604,12 @@
      "new": {
       "error": 2,
       "info": 1,
-      "warning": 5
+      "warning": 4
      },
      "fixed": {
       "error": 1,
       "info": 1,
-      "warning": 3
+      "warning": 2
      }
     }
    },
@@ -4063,17 +4005,6 @@
       "severity": "warning"
      },
      {
-      "rule": "INTEGER_FORMATTING",
-      "area": "health",
-      "object": "semanticModel:1770812a-c1a2-427d-9ab2-faebb38814df/table:443577a6-3cd1-4d96-a4ef-8f16ead0480e/measure:~Sales per Store",
-      "item": "semanticModel:1770812a-c1a2-427d-9ab2-faebb38814df",
-      "label": "Sales per Store",
-      "table": "Store",
-      "note": "no format string",
-      "name": "Whole numbers should be formatted with thousands separators and no decimals",
-      "severity": "warning"
-     },
-     {
       "rule": "MEASURES_NOT_USED_IN_REPORTS",
       "area": "health",
       "object": "semanticModel:1770812a-c1a2-427d-9ab2-faebb38814df/table:443577a6-3cd1-4d96-a4ef-8f16ead0480e/measure:~Sales per Store",
@@ -4123,18 +4054,6 @@
       "removed": true
      },
      {
-      "rule": "INTEGER_FORMATTING",
-      "area": "health",
-      "object": "semanticModel:1770812a-c1a2-427d-9ab2-faebb38814df/measure:a524d033-26b9-4e49-83ca-e1de9a949abf",
-      "item": "semanticModel:1770812a-c1a2-427d-9ab2-faebb38814df",
-      "label": "New Stores Target",
-      "table": "Store",
-      "note": "no format string",
-      "name": "Whole numbers should be formatted with thousands separators and no decimals",
-      "severity": "warning",
-      "removed": true
-     },
-     {
       "rule": "MEASURES_NOT_USED_IN_REPORTS",
       "area": "health",
       "object": "semanticModel:1770812a-c1a2-427d-9ab2-faebb38814df/measure:a524d033-26b9-4e49-83ca-e1de9a949abf",
@@ -4149,8 +4068,8 @@
     ]
    },
    "readiness": {
-    "old": 42,
-    "new": 42
+    "old": 38,
+    "new": 38
    },
    "checked": {
     "reports": [
@@ -4172,7 +4091,7 @@
    "schemaVersion": "1.0",
    "generator": {
     "name": "TrailsBI",
-    "version": "1.9.1"
+    "version": "2.0.0"
    },
    "project": "Multiple Workspaces",
    "files": 1374,

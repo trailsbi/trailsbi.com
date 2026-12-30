@@ -1,27 +1,28 @@
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-  <a class="brand" href="/" aria-label="TrailsBI home">{% include "partials/logo.svg.njk" %}</a>
-  {#- nav.json items marked "right" (Docs, Articles) sit at the right end, before GitHub; the rest are the main menu.
-      Docs are there when the release has them. #}
-  <nav aria-label="Main">
-    {%- for item in nav %}{% if not item.right and (not item.docs or docs.pages.length) %}
-    <a href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>
-    {%- endif %}{% endfor %}
+{#- The 2.0 top bar (the site boards, 26 Dec 2026): a floating rounded bar, sticky 12px from the top, with the
+    logo, the main links, then GitHub and Install at the right. nav.json items marked "right" (Docs, Articles)
+    follow the tools, as on the boards. Docs are there when the release has them. #}
+<header class="top tb-topnav-bar">
+  <nav class="tb-topnav" aria-label="Main">
+    <a class="brand tb-topnav__logo" href="/" aria-label="TrailsBI home">{% include "partials/logo.svg.njk" %}</a>
+    <div class="tb-topnav__links">
+      {%- for item in nav %}{% if not item.docs or docs.pages.length %}
+      <a href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>
+      {%- endif %}{% endfor %}
+    </div>
+    <span class="tb-topnav__gap"></span>
+    <div class="right">
+      <a class="gh" href="{{ site.github }}">GitHub</a>
+      <a class="tb-btn tb-btn--primary tb-btn--nav btn-install" href="/setup/">Install</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          {%- for item in nav %}{% if not item.docs or docs.pages.length %}
+          <li><a href="{{ item.href }}">{{ item.text }}</a></li>
+          {%- endif %}{% endfor %}
+          <li><a href="{{ site.github }}">GitHub</a></li>
+        </ul>
+      </details>
+    </div>
   </nav>
-  <div class="right">
-    {%- for item in nav %}{% if item.right and (not item.docs or docs.pages.length) %}
-    <a class="gh" href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>
-    {%- endif %}{% endfor %}
-    <a class="gh" href="{{ site.github }}">GitHub</a>
-    <a class="btn small btn-install" href="/setup/">Install</a>
-    <details class="menu">
-      <summary>Menu</summary>
-      <ul>
-        {%- for item in nav %}{% if not item.docs or docs.pages.length %}
-        <li><a href="{{ item.href }}">{{ item.text }}</a></li>
-        {%- endif %}{% endfor %}
-        <li><a href="{{ site.github }}">GitHub</a></li>
-      </ul>
-    </details>
-  </div>
-</div></header>
+</header>

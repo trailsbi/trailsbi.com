@@ -50,7 +50,7 @@ test("no page has a form, and the security policy still blocks them", () => {
 });
 
 test("the footer links to it under Resources", () => {
-  const col = page("/").querySelectorAll("footer.foot .cols > div").find((d) => d.querySelector("h2")?.text === "Resources");
+  const col = page("/").querySelectorAll("footer.foot .tb-footer__cols > div").find((d) => d.querySelector("h2")?.text === "Resources");
   assert.ok(col.querySelectorAll("a").some((a) => a.getAttribute("href") === "/design-partners/" && a.text === "Design Partners"));
 });
 
@@ -79,8 +79,8 @@ test("the design partners page books a call first, then offers email", () => {
 
 test("home ends with the ask: a call to book and the design partners page", () => {
   const sec = page("/").querySelector("main").querySelectorAll("section").at(-1);
-  assert.equal(sec.querySelector("h2").text, "Help shape what TrailsBI does next");
-  assert.ok(sec.querySelector(`a.btn[href="${BOOK}"]`));
+  assert.equal(sec.querySelector("h2").text, "Bring the Power BI task you dread."); // the 2.0 boards
+  assert.ok(sec.querySelector(`a.tb-btn[href="${BOOK}"]`));
   assert.ok(sec.querySelector('a[href="/design-partners/"]'));
 });
 

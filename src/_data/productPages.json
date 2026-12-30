@@ -1,0 +1,265 @@
+{
+ "_note": "The 2.0 Scan, Lineage and Diff pages, from the site boards (26 Dec 2026). Figures and findings come from the tool's own runs (shopFacts.js, homeFacts.js); the words are the boards'.",
+ "scan": {
+  "h1": "Find passwords, keys and typed data before you share a project.",
+  "lead": "Scan looks through every file of a Power BI project and writes a report for a security check. It changes nothing, saves no run, and nothing leaves your machine.",
+  "command": "trailsbi scan \"D:\\Reports\\Shop\"",
+  "window": "scan",
+  "windowAlt": "The page TrailsBI Scan wrote for the Shop project, with two secrets, two sets of typed rows and one filter with picked values.",
+  "three": {
+   "h2": "Three things that should not be shared.",
+   "sub": "Each finding names the object it is in, and the file and line.",
+   "items": [
+    {
+     "h": "Secrets",
+     "bad": true,
+     "p": "Passwords, keys and tokens in Power Query, DAX, parameters, connection strings, addresses, descriptions, report texts and comments. Also the known shapes of keys, such as AWS, Azure, GitHub and OpenAI."
+    },
+    {
+     "h": "Typed rows",
+     "p": "Rows typed into queries with Enter data, #table or Table.FromRows, and into DATATABLE: data that sits in the project files."
+    },
+    {
+     "h": "Picked values",
+     "p": "The fields whose values are picked in filters, slicers and bookmarks, and how many."
+    }
+   ]
+  },
+  "rows": [
+   {
+    "h": "The report never holds a secret.",
+    "p": "Only the first two characters of a secret are shown, and none of a short one. Typed and picked values are counted, never copied. So the report itself is safe to pass on.",
+    "show": "secrets"
+   },
+   {
+    "h": "Every file, read as text.",
+    "p": "Every text file of the reports and models is searched, and the .pbip files next to them, apart from .git and custom visuals' own code. From .pbi folders only unappliedChanges.json, because that one can end up in Git. Imported data is never read.",
+    "show": "kpis"
+   },
+   {
+    "h": "In the terminal, as Markdown or JSON.",
+    "p": "The command prints what it found and writes the page. Add --md or --json for a file a build or a review can read, or -m, -w and -r for one model or report of a workspace.",
+    "show": "terminal"
+   },
+   {
+    "h": "Honest about what it cannot see.",
+    "p": "Scan knows the common ways to write these, so finding nothing is no proof that there is nothing. A password built from pieces, or a key with a name of your own, is not found.",
+    "show": "shot",
+    "shot": "scan-clean"
+   }
+  ]
+ },
+ "diff": {
+  "h1": "Know what a change breaks, before your users do.",
+  "lead": "Diff compares two versions of a Power BI project and says what changed, what breaks, what may show different numbers, and what was already broken.",
+  "command": "trailsbi diff \"D:\\Reports\\Shop\"",
+  "window": "diff",
+  "windowAlt": "The page TrailsBI Diff wrote for the Shop project after a column was removed, one renamed and a measure rewritten.",
+  "rows": [
+   {
+    "h": "One line tells you where you stand.",
+    "p": "Red when a visual or a filter breaks, amber when nothing breaks but numbers may change, green when the change is safe. The counts follow: changes, visuals touched and what was already broken.",
+    "show": "verdicts"
+   },
+   {
+    "h": "Cause first, then what it breaks.",
+    "p": "Each break is grouped under the change that caused it, down to the page and the visual. A rename is a rename, not a delete and an add, and reformatted DAX is no change at all.",
+    "show": "breaks"
+   },
+   {
+    "h": "The code that changed, and who sees it.",
+    "p": "A rewritten measure shows its old and new DAX, and opens the list of visuals that may now show different numbers.",
+    "show": "code"
+   },
+   {
+    "h": "Health that moves with the change.",
+    "p": "New and fixed findings from the health and AI readiness rules, so a review sees what a change cleaned up as well as what it added.",
+    "show": "health"
+   },
+   {
+    "h": "On every pull request.",
+    "p": "The Diff action posts the same report on each pull request. Run it in a build, or locally as Markdown or JSON, against a saved run or another folder.",
+    "show": "pr"
+   },
+   {
+    "h": "In the terminal too.",
+    "p": "The command prints the report and writes the page next to it. It saves no run and changes none of the project files.",
+    "show": "terminal"
+   }
+  ]
+ },
+ "lineage": {
+  "h1": "See where every field comes from, and where it goes.",
+  "lead": "One HTML page for a Power BI project: lineage, model, reports, health and AI readiness. It runs on your machine and reads only metadata.",
+  "command": "trailsbi lineage \"D:\\Reports\\Store Sales\"",
+  "window": "lineage",
+  "windowAlt": "The Store Sales sample in TrailsBI Lineage: Total Sales Var selected, with what feeds it and what depends on it.",
+  "rows": [
+   {
+    "h": "Map or Graph.",
+    "p": "The Map puts each item to the right of everything it uses, so arrows run left to right. The Graph shows the whole project as one network, and Local narrows it to what is around the selection.",
+    "show": "shot",
+    "shot": "graph",
+    "link": [
+     "/lineage/graph/",
+     "The Graph view"
+    ]
+   },
+   {
+    "h": "Cards that count what depends on them.",
+    "p": "Every card shows what feeds it and what depends on it, and for measures and columns how many measures and visuals use it. Hidden objects are in italic. Compact cards keep the map small.",
+    "show": "shot",
+    "shot": "lineage"
+   },
+   {
+    "h": "The whole chain in one pane.",
+    "p": "Select an item and the Details pane lists everything upstream and downstream, grouped by kind, with the DAX or the Power Query steps.",
+    "show": "shot",
+    "shot": "lineage"
+   },
+   {
+    "h": "Whole workspaces, with a Scope.",
+    "p": "Run it on a folder of projects to see every data source, semantic model and report together. Scope picks which models and reports the views read, and saves the choice as a filter file.",
+    "show": "shot",
+    "shot": "workspace",
+    "link": [
+     "/lineage/workspace/",
+     "The Workspace view"
+    ]
+   },
+   {
+    "h": "The model, as a list or a diagram.",
+    "p": "Tables, columns and measures with their health findings and code, or the relationships drawn the way the tool lays them out.",
+    "show": "shot",
+    "shot": "model",
+    "link": [
+     "/lineage/model/",
+     "The Model view"
+    ]
+   },
+   {
+    "h": "Reports, down to the field wells.",
+    "p": "Every visual lists its fields under the wells the report uses, and the Filters pane shows the visual, page and report filters for what you select.",
+    "show": "shot",
+    "shot": "reports",
+    "link": [
+     "/lineage/reports/",
+     "The Reports view"
+    ]
+   },
+   {
+    "h": "Light or dark, color or mono.",
+    "p": "Appearance switches the theme and turns entity color off when you want a quieter map. Trace lines and warnings keep their color.",
+    "show": "shot",
+    "shot": "lineage"
+   }
+  ],
+  "views": {
+   "h2": "One page. Every view of your project.",
+   "sub": "Lineage is one HTML file you open in a browser. These are its real views, from the Store Sales and Multiple Workspaces samples.",
+   "items": [
+    [
+     "Workspace",
+     "Every data source, semantic model and report across workspaces.",
+     "workspace",
+     "/lineage/workspace/"
+    ],
+    [
+     "Model",
+     "Tables, columns and measures, with each one's details and code.",
+     "model",
+     "/lineage/model/"
+    ],
+    [
+     "Reports",
+     "Pages, filters and the fields in every visual's field wells.",
+     "reports",
+     "/lineage/reports/"
+    ],
+    [
+     "Health",
+     "Best practice rules, with how to fix each finding.",
+     "health",
+     "/lineage/health/"
+    ]
+   ]
+  },
+  "parts": {
+   "h2": "Every part of a Power BI report and model.",
+   "sub": "A field is followed through queries, tables, measures, pages and visuals, so a change in one place shows up everywhere it lands.",
+   "groups": [
+    [
+     "In the semantic model",
+     [
+      [
+       "Parameters",
+       "Query parameters and field parameters, and what uses them."
+      ],
+      [
+       "Power Query queries",
+       "The M steps behind each table, step by step."
+      ],
+      [
+       "Data sources",
+       "Every connection the model reads from, with its connector."
+      ],
+      [
+       "Tables",
+       "Imported tables, with storage mode and source."
+      ],
+      [
+       "Calculated tables",
+       "DAX tables and what they are built from."
+      ],
+      [
+       "Columns",
+       "Every data column, hidden ones in italics."
+      ],
+      [
+       "Calculated columns",
+       "Their DAX, and every measure and visual that uses them."
+      ],
+      [
+       "Calculation groups",
+       "Each calculation item, its DAX and the measures it can change."
+      ],
+      [
+       "Hierarchies",
+       "Each level and the column behind it."
+      ],
+      [
+       "Measures",
+       "The DAX, what it reads and what reads it."
+      ]
+     ]
+    ],
+    [
+     "In the report",
+     [
+      [
+       "Pages",
+       "Each page with its size, visuals and filters."
+      ],
+      [
+       "Visuals",
+       "Every visual and the fields in each of its field wells."
+      ],
+      [
+       "Report filters",
+       "Report, page and visual level filters, with their state."
+      ],
+      [
+       "Report measures",
+       "Measures defined in the report rather than the model."
+      ]
+     ]
+    ]
+   ]
+  },
+  "health": {
+   "h2": "Health and AI readiness, rule by rule.",
+   "sub": "The Store Sales sample, checked against the best practice rules. Each finding names the object and links to how to fix it.",
+   "shot": "health"
+  }
+ }
+}

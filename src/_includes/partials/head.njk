@@ -19,7 +19,11 @@
 <meta property="og:image:height" content="{{ 1260 if ogImage else 630 }}">
 <meta property="og:image:alt" content="{{ title }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E151E">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181B" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+{#- Appearance first, so the page draws in the right theme (theme.js). #}
+<script src="/assets/js/theme.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="TrailsBI blog" href="/blog/feed.xml">
@@ -32,12 +36,16 @@
 {%- if page.outputPath and page.outputPath.endsWith(".html") and not draft and not eleventyExcludeFromCollections and page.url != "/404.html" %}
 <link rel="alternate" type="text/markdown" href="{{ page.url | markdownUrl }}">
 {%- endif %}
-<link rel="preload" href="/assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 {#- Pages of the site that keep the docs menu also need docs.css. #}
 {%- set sheets = extraCss or [] %}{% if page.url in docs.linked and "docs.css" not in sheets %}{% set sheets = sheets.concat(["docs.css"]) %}{% endif %}
 <link rel="stylesheet" href="/assets/css/{{ sheets | cssBundle }}.css">
 {%- if livePage %}
 <script src="/assets/js/init.js"></script>
+{%- endif %}
+{%- if page.url == "/" or page.url == "/lineage/" %}
+<script src="/assets/js/visual-link.js"></script>
 {%- endif %}
 {%- for block in jsonldFor({ kind: jsonld or 'page', url: page.url, title: question or title, description: description, site: site, release: release, faq: faq, breadcrumbs: breadcrumbs, updated: updated, published: published, author: author, image: ogImage, component: component }) %}
 <script type="application/ld+json">{{ block | ldjson | safe }}</script>

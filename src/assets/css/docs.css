@@ -106,11 +106,9 @@
 .docs-steps span { display: block; color: var(--muted); font-size: 13.5px; font-weight: 400; }
 .docs-next { grid-column: 2; text-align: right; }
 
-/* The rules: a list with a filter, and the line under a rule's name. */
-.sev { flex: none; padding: 0 7px; border: 1px solid var(--c); border-radius: 4px; color: var(--c); font-size: 12.5px; font-weight: 600; line-height: 20px; }
-.sev-error { --c: var(--bad); }
-.sev-warning { --c: var(--t-calc); }
-.sev-info { --c: var(--t-table); }
+/* The rules: a list with a filter, and the line under a rule's name. A severity is the design system's
+   tb-badge--severity (sev() in macros/components.njk), so it reads as it does in the tool. */
+.sev { flex: none; }
 .rule-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 20px; color: var(--muted); font-size: var(--fs-small); }
 .rule-meta code { overflow-wrap: anywhere; font-size: 13px; }
 .rule-page h1 { font-size: clamp(28px, 3vw, 36px); overflow-wrap: break-word; }
@@ -162,4 +160,47 @@
   .docs { display: block; }
   .docs-main::before { content: none; }
   .docs-body pre, .docs-body .cmd code { overflow: visible; white-space: pre-wrap; }
+}
+
+/* TrailsBI 2.0 (the site boards' DocsHome, DocsArticle, DocsView and Setup): the menu as soft rows with
+   the open page filled, the text at 16px, headlines in the display face, commands as dark panels, and
+   "On this page" as a line that marks where you are. */
+.docs-nav { font-size: 14px; }
+.docs-nav h2 { margin: 18px 0 6px; padding: 0 10px; color: var(--tb-text-subtle); font: 600 12px var(--sans); letter-spacing: .02em; }
+.docs-nav ul { display: grid; gap: 1px; }
+.docs-nav a { padding: 6px 10px; border-left: 0; border-radius: 7px; color: var(--tb-text); line-height: 1.35; }
+.docs-nav a:hover { background: var(--tb-surface-subtle); color: var(--tb-text-emphasis); text-decoration: none; }
+.docs-nav a[aria-current="page"] { background: var(--tb-surface-subtle); color: var(--tb-text-emphasis); font-weight: 500; }
+.docs-search input { height: 38px; border-color: var(--tb-border); border-radius: 8px; font-size: 14px; }
+.docs .crumbs { margin-bottom: 14px; font-size: 13px; color: var(--tb-text-subtle); }
+.docs h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 3.8vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: var(--tb-text-emphasis); }
+.docs .lede, .docs-body > p:first-child { margin: 14px 0 28px; color: var(--tb-text-subtle); font-size: 19px; line-height: 1.55; }
+.docs-body { font-size: 16px; line-height: 1.65; color: var(--tb-text); }
+.docs-body h2 { margin: 40px 0 14px; font-size: 24px; line-height: 1.25; font-weight: 700; color: var(--tb-text-emphasis); }
+.docs-body h3 { margin: 28px 0 8px; font-size: 18px; font-weight: 600; color: var(--tb-text-emphasis); }
+.docs-body > :is(ul, ol) { display: flex; flex-direction: column; gap: 8px; }
+.docs-body li { margin-bottom: 0; }
+.docs-body :not(pre) > code { padding: 1px 6px; border-radius: 6px; background: var(--tb-surface-subtle); color: var(--tb-text-emphasis); font-size: .88em; }
+.docs-body pre, :is(.docs-body, .prose) .cmd { border: 0; border-radius: 12px; background: var(--tb-code-surface); color: var(--tb-code-text); }
+.docs-body pre { padding: 16px 18px; font-size: 13px; line-height: 1.65; }
+:is(.docs-body, .prose) .cmd { min-height: 48px; padding: 8px 10px 8px 18px; }
+:is(.docs-body, .prose) .cmd code { padding: 0; background: none; color: var(--tb-code-text); font-size: 13px; }
+:is(.docs-body, .prose) .cmd .copy { width: 28px; height: 28px; border-radius: 7px; background: color-mix(in srgb, var(--tb-code-text) 10%, transparent); color: var(--tb-code-text); }
+:is(.docs-body, .prose) .cmd .copy:hover { background: color-mix(in srgb, var(--tb-code-text) 20%, transparent); }
+.docs-body table { font-size: 14px; }
+.docs-body th { background: var(--tb-surface-subtle); }
+.docs-cards > li { border-color: var(--tb-border); border-radius: 12px; background: var(--tb-surface); overflow: hidden; }
+.docs-cards > li:hover { background: var(--tb-surface-subtle); }
+.docs-big .docs-art { background: var(--tb-surface-subtle); }
+.docs-toc .side-h { font-size: 12px; color: var(--tb-text-subtle); margin-bottom: 10px; }
+.docs-toc .toc { gap: 0; }
+.docs-toc .toc a { display: block; padding: 5px 0 5px 12px; border-left: 1px solid var(--tb-border); color: var(--tb-text-subtle); font-size: 13px; }
+.docs-toc .toc a:hover, .docs-toc .toc a[aria-current] { border-left-color: var(--tb-accent); color: var(--tb-text-emphasis); text-decoration: none; }
+@media (min-width: 1024px) {
+  .docs { grid-template-columns: 220px minmax(0, 1fr); column-gap: 48px; }
+  .docs-main::before { content: none; }
+  .docs-nav { margin-right: 0; padding-right: 6px; }
+}
+@media (min-width: 1200px) {
+  .docs { grid-template-columns: 248px minmax(0, 760px) 200px; column-gap: 48px; justify-content: space-between; }
 }

@@ -210,7 +210,8 @@ for (const w of [1024, 1280, 1440]) {
       await page.goto(ctx.base + href);
       const out = await page.evaluate(() => {
         const main = document.querySelector(".docs-main");
-        const line = main.getBoundingClientRect().left + parseFloat(getComputedStyle(main, "::before").left), wrap = document.querySelector(".top .wrap").getBoundingClientRect().right;
+        const line = main.getBoundingClientRect().left + parseFloat(getComputedStyle(main, "::before").left);
+        const probe = document.createElement("div"); probe.className = "wrap"; document.querySelector("main").append(probe); const wrap = probe.getBoundingClientRect().right; probe.remove(); // the site's content column
         return [...document.querySelectorAll(".docs-main *")].filter((el) => !el.closest(".cmd code, pre, .table-wrap")).filter((el) => {
           const r = el.getBoundingClientRect();
           return r.width && (r.left < line - 0.5 || r.right > wrap + 0.5);
@@ -236,8 +237,8 @@ for (const w of [861, 900, 1024]) {
   test(`header at ${w}px: with Docs in it, everything fits on one row`, { skip }, async () => {
     const { page, context } = await open(HOME, { viewport: { width: w, height: 800 } });
     const r = await page.evaluate(() => {
-      const wrap = document.querySelector(".top .wrap").getBoundingClientRect();
-      const kids = [...document.querySelectorAll(".top .brand, .top nav a, .top .right > *")].filter((k) => k.getBoundingClientRect().width).map((k) => k.getBoundingClientRect());
+      const wrap = document.querySelector(".top .tb-topnav").getBoundingClientRect();
+      const kids = [...document.querySelectorAll(".top .brand, .top .tb-topnav__links a, .top .right > *")].filter((k) => k.getBoundingClientRect().width).map((k) => k.getBoundingClientRect());
       return { right: Math.max(...kids.map((k) => k.right)), edge: wrap.right, lines: Math.max(...kids.map((k) => k.height)) };
     });
     assert.ok(r.right <= r.edge + 0.5, `runs to ${r.right} of ${r.edge}`);
@@ -249,7 +250,7 @@ for (const w of [861, 900, 1024]) {
 test("docs: the menu's scrollbar is a thin bar without a background or arrows, and takes no room from the text", { skip }, async () => {
   const browser = await chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] }); // Playwright hides them
   const r = {};
-  for (const height of [1040, 480]) {
+  for (const height of [1600, 480]) { // 2.0: the menu has more pages, so a tall screen is 1600px
     const page = await browser.newPage({ viewport: { width: 1280, height } });
     await page.goto(ctx.base + PAGE);
     r[height] = await page.evaluate(() => {
@@ -262,8 +263,8 @@ test("docs: the menu's scrollbar is a thin bar without a background or arrows, a
     });
   }
   await browser.close();
-  assert.deepEqual([r[1040].scrolls, r[480].scrolls], [false, true]);
+  assert.deepEqual([r[1600].scrolls, r[480].scrolls], [false, true]);
   assert.ok(r[480].bar > 0 && r[480].bar <= 6, `the bar is ${r[480].bar}px wide`);
   assert.deepEqual([r[480].track, r[480].buttons], ["rgba(0, 0, 0, 0)", "none"]);
-  assert.ok(r[480].lines <= r[1040].lines, "a label wraps because of the bar");
+  assert.ok(r[480].lines <= r[1600].lines, "a label wraps because of the bar");
 });

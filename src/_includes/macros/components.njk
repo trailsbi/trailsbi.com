@@ -102,3 +102,15 @@
 </section>
 {%- endif %}
 {%- endmacro %}
+
+{#- A tool icon, drawn inline from icons.json (the tool's own icons, tools/sync-icons.mjs), in the 2.0 stroke. -#}
+{% macro icon(name, cls="") -%}
+<svg class="tb-icon {{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ icons.icons[name] | safe }}</svg>
+{%- endmacro %}
+
+{#- A rule's severity, as in the tool: the one palette (error red, warning orange, info blue) with its icon
+    before the word. Import "with context", for the icons. -#}
+{% macro sev(level) -%}
+{%- set tone = {"error": "danger", "warning": "warning", "info": "info"}[level] or "info" -%}
+<span class="tb-badge tb-badge--severity tb-badge--{{ tone }} sev">{{ icon("sev_" + level) }}<span class="tb-sev__word">{{ level | capitalize }}</span></span>
+{%- endmacro %}

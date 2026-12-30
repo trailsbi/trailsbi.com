@@ -1,0 +1,7 @@
+{#- A picture of the tool, in the page's theme: the light picture, and the dark one when the page is dark
+    (screens.json). cls sets how it sits in its frame. -#}
+{% macro screen(key, cls="", eager=false) -%}
+{%- set s = screens[key] -%}
+<img class="shot-light {{ cls }}" src="{{ s.light }}" alt="{{ s.alt }}" width="{{ s.width }}" height="{{ s.height }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+{%- if s.dark != s.light %}<img class="shot-dark {{ cls }}" src="{{ s.dark }}" alt="" width="{{ s.width }}" height="{{ s.height }}" loading="lazy" decoding="async">{% endif %}
+{%- endmacro %}

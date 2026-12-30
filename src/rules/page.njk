@@ -4,11 +4,12 @@ extraCss: [pages.css, docs.css]
 pagination: { data: docs.rules, size: 1, alias: doc, addAllPagesToCollections: true }
 permalink: "{{ doc.url }}"
 ---
+{% from "macros/components.njk" import sev with context %}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a> / <a href="/rules/">Rules</a> / {{ doc.category }}</nav>
 <article class="rule-page">
 <h1>{{ doc.title }}</h1>
 <p class="rule-meta">
-  <span class="sev sev-{{ doc.severity }}">{{ doc.severity | capitalize }}</span>
+  {{ sev(doc.severity) }}
   <a href="/lineage/{{ 'ai-readiness' if doc.view == 'ai' else 'health' }}/">{{ doc.viewName }}</a>
   <span>{{ "Microsoft's Best Practice Analyzer rule" if doc.source == "bpa" else ("TrailsBI lineage check" if doc.source == "lineage" else "TrailsBI check") }}</span>
   {%- if doc.needsStatistics %}<span>Needs VertiPaq statistics</span>{% endif %}

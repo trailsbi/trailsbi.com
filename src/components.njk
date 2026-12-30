@@ -1,17 +1,16 @@
 ---js
 {
-  // The landing page of each component, /lineage/, /scan/ and /diff/, from src/_data/components.json.
+  // The 2.0 page of each tool, /scan/, /lineage/ and /diff/, from the site boards (26 Dec 2026). The words
+  // are in productPages.json; the figures and findings are the tool's own runs (shopFacts.js).
   layout: "layouts/base.njk",
   pagination: { data: "components", size: 1, alias: "c", addAllPagesToCollections: true },
   permalink: (data) => `/${data.c.slug}/`,
-  extraCss: ["pages.css", "live.css"],
-  livePage: true,
+  extraCss: ["v2.css"],
   jsonld: "component",
   eleventyComputed: {
     title: (data) => data.c.title,
     description: (data) => data.c.description,
-    // Scan, Diff and Lineage are one page design, from home's parts (the user, 8 Dec 2026).
-    bodyClass: "component tool-page",
+    bodyClass: (data) => `component product product-${data.c.slug}`,
     faq: (data) => data.c.faq,
     ogImage: (data) => `/img/og/${data.c.slug}.jpg`,
     breadcrumbs: (data) => [{ name: data.c.name, url: `/${data.c.slug}/` }],
@@ -19,49 +18,173 @@
   },
 }
 ---
-{% from "macros/components.njk" import cmd, faq as faqList, figure with context %}
-{#- Scan, Diff and Lineage (the user, 8 Dec 2026): a hero over the home hero's field and glow with "[logo] | Scan"
-    above the title ("TrailsBI Scan traces ...") and the command; what it answers; the sample report; what it answers; home's security band; home's setup with only this tool in step 3; then the
-    questions and More, as on every tool's page. #}
-<section class="hero tool-sec tool-{{ c.slug }}" aria-labelledby="{{ c.slug }}-h"><canvas class="field" width="0" height="0" aria-hidden="true"></canvas><div class="wrap">
-  <div class="tool-text">
-    {% set tag = "p" %}{% include "partials/tool-heading.njk" %}{% set tag = null %}
-    <h1 id="{{ c.slug }}-h">TrailsBI {{ c.pitch | markFinds(c.finds) | safe }}</h1>
-    <div class="install">{{ cmd("cmd-" + c.slug, c.command, wrap=true) }}</div>
-    {#- Offline and private, moved here from Lineage's band, on every tool's page (the user, 8 Dec 2026). "Imported":
-        Scan reports what was typed into the project. #}
-    <p class="hero-note">{{ c.name }} runs on your machine. It makes no network calls, sends no telemetry and needs no sign-in, and it reads your project's metadata, never its imported data. <a href="/trust/">Visit our trust page</a></p>
+{%- from "macros/components.njk" import cmd, icon, faq as faqList with context %}
+{%- from "macros/screen.njk" import screen with context %}
+{%- set pg = productPages[c.slug] %}
+{%- set f = shopFacts %}
+
+<section class="h-hero p-hero">
+  <p class="tb-eyebrow">{{ c.name }}</p>
+  <h1 class="h-title p-title">{{ pg.h1 }}</h1>
+  <p class="h-lead">{{ pg.lead }}</p>
+  <div class="h-actions p-actions">
+    <p class="p-cmd tb-mono"><span aria-hidden="true">$ </span><code id="cmd-{{ c.slug }}">{{ pg.command }}</code></p>
+    {%- if docs.pages.length %}<a class="btn quiet" href="{{ c.docs }}">Read the docs</a>{% endif %}
   </div>
-</div></section>
+</section>
 
-<section class="sec" aria-labelledby="answers-h"><div class="wrap">
-  <h2 id="answers-h">What it answers</h2>
-  <ul class="qs answers-grid">
-    {%- for q in c.questions %}
-    <li class="card"><h3>{% if q.href %}<a href="{{ q.href }}">{{ q.q }}</a>{% else %}{{ q.q }}{% endif %}</h3><p>{{ q.a }}</p></li>
+<section class="h-stage" aria-label="{{ c.name }} at work">
+  <figure class="h-window tb-window">
+    <div class="h-pane on">{{ screen(pg.window, "h-shot", eager=true) }}</div>
+    <figcaption class="vh">{{ pg.windowAlt }}</figcaption>
+  </figure>
+</section>
+
+{%- if pg.three %}
+<section class="h-sec">
+  <h2 class="h-h2">{{ pg.three.h2 }}</h2>
+  <p class="h-sub">{{ pg.three.sub }}</p>
+  <div class="h-grid3">
+    {%- for i in pg.three.items %}
+    <div class="h-box"><h3 class="p-kind{% if i.bad %} p-bad{% endif %}">{{ i.h }}</h3><p>{{ i.p }}</p></div>
     {%- endfor %}
-  </ul>
-</div></section>
-
-{#- The live page the tool wrote for the sample, across the content width; live.js makes the frame as tall as
-    the report, so the page scrolls rather than the frame (the user, 8 Dec 2026). Lineage shows its tour of
-    the five views here instead (the user, 8 Dec 2026), after its demo (the user, 9 Dec 2026). #}
-{%- if c.slug == "lineage" %}
-{% include "partials/lineage-demo.njk" %}
-
-{% include "partials/lineage-tour.njk" %}
-{%- else %}
-{%- set lv = live[c.slug] %}
-<section class="sec sample" aria-label="Sample report"><div class="wrap">
-  <iframe class="sample-frame" src="{{ lv.report }}" scrolling="no" title="The page {{ c.name }} wrote for {{ lv.from }}" loading="lazy"></iframe>
-</div></section>
+  </div>
+</section>
 {%- endif %}
 
-{% include "partials/security-band.njk" %}
+{%- for r in pg.rows %}
+<section class="h-sec p-row{% if loop.index is even %} h-flip{% endif %}">
+  <div class="h-feature">
+    <div class="h-feature-text">
+      <h3 class="h-h3 p-h3">{{ r.h }}</h3>
+      <p>{{ r.p }}</p>
+      {%- if r.link %}<a class="tb-card__link" href="{{ r.link[0] }}">{{ r.link[1] }} <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+    <div class="p-show">
+      {%- if r.show == "secrets" %}
+      <div class="tb-table-wrap"><table class="tb-table h-table">
+        <thead><tr><th scope="col">Secrets <span class="tb-count">{{ f.secrets.length }}</span></th><th scope="col">Where</th><th scope="col">Found</th></tr></thead>
+        <tbody>{% for s in f.secrets %}<tr><td>{{ s.kind }}</td><td><span class="h-where">{{ s.where }}</span> <span class="tb-mono h-file">{{ s.file }}</span></td><td class="tb-mono">{{ s.found }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {%- elif r.show == "kpis" %}
+      <div class="h-kpis p-kpis">{% for k in f.scanKpis %}<div class="tb-kpi{% if k.bad %} h-kpi-bad{% endif %}"><p class="tb-kpi__value">{{ k.n }}</p><p class="tb-kpi__label">{{ k.label }}</p></div>{% endfor %}</div>
+      {%- elif r.show == "terminal" %}
+      {%- set lines = f.scanLines if c.slug == "scan" else f.diffLines %}
+      <pre class="tb-codeblock p-term" tabindex="0"><span class="p-ps">PS D:\Reports&gt; </span><span class="p-run">{{ (f.scanCommand if c.slug == "scan" else f.diffCommand) }}</span>
+{% for l in lines %}{% if l == "Secrets" or l == "Broken by this change" or l == "What changed" or l == "Health" or l == "Already broken before" or l == "What this report checked" or loop.first %}<b>{{ l }}</b>{% elif "secrets found" in l or "break" in l and loop.index < 6 %}<span class="p-red">{{ l }}</span>{% elif "Scan knows" in l %}<span class="p-dim">{{ l }}</span>{% else %}{{ l }}{% endif %}
+{% endfor %}</pre>
+      <p class="h-from">{% if c.slug == "scan" %}What the tool printed for the Shop test project, with made-up secrets planted.{% else %}The start of what the tool printed for the Shop test project. The health list and what it checked follow.{% endif %}</p>
+      {%- elif r.show == "shot" %}
+      <figure class="h-window tb-window p-window-s">{{ screen(r.shot, "h-shot") }}</figure>
+      {%- elif r.show == "verdicts" %}
+      <div class="h-verdicts">
+        <p class="h-verdict h-v-bad">{{ icon("missing") }}<span>{{ f.diffHeadline }}</span></p>
+        <p class="h-verdict h-v-warn"><span>Nothing TrailsBI checks breaks. 3 visuals may show different numbers.</span></p>
+        <p class="h-verdict h-v-ok"><span>Nothing TrailsBI checks breaks.</span></p>
+        <ul class="p-counts">{% for l in f.diffSummary %}{% if not l.startsWith("Health") %}<li>{{ l }}</li>{% endif %}{% endfor %}</ul>
+      </div>
+      {%- elif r.show == "breaks" %}
+      <div class="h-panel p-breaks">
+        <p class="p-panel-h">Broken by this change</p>
+        {%- for b in f.breaks %}
+        <div class="p-break"><p class="p-cause">{{ b.cause }} breaks:</p><ul>{% for w in b.what %}<li>{{ w }}</li>{% endfor %}</ul></div>
+        {%- endfor %}
+      </div>
+      {%- elif r.show == "code" %}
+      {%- for ch in f.changes %}{% if ch.code.length %}
+      <div class="h-panel p-change">
+        <p class="p-panel-h"><span class="tb-badge p-badge">{{ ch.verb }}</span> {{ ch.what }}</p>
+        <pre class="tb-codeblock p-dax" tabindex="0">{% for l in ch.code %}<span class="{{ 'p-del' if l.startsWith('-') else 'p-add' }}">{{ l }}</span>
+{% endfor %}</pre>
+        <p class="p-effect">{{ ch.effect | capitalize }}</p>
+      </div>
+      {%- endif %}{% endfor %}
+      {%- elif r.show == "health" %}
+      <div class="h-panel p-health">
+        <ul>{% for l in f.health %}{% if loop.index <= 8 %}{% set parts = l.split(": ") %}<li><span class="tb-badge {{ 'p-new' if parts[0] == 'New' else 'p-fixed' }}">{{ parts[0] }}</span> {{ parts.slice(1).join(": ") }}</li>{% endif %}{% endfor %}</ul>
+        <p class="h-from">{{ f.health.length - 8 }} more in the report.</p>
+      </div>
+      {%- elif r.show == "pr" %}
+      <div class="p-pr">
+        <p class="p-pr-head"><span class="p-pr-bot">TrailsBI Diff</span> commented</p>
+        <div class="p-pr-body">
+          <p class="p-pr-title">{{ f.diffHeadline }}</p>
+          <p class="p-panel-h">Broken by this change</p>
+          {%- for b in f.breaks %}<p class="p-cause">{{ b.cause }} breaks:</p><ul>{% for w in b.what %}<li>{{ w }}</li>{% endfor %}</ul>{% endfor %}
+        </div>
+        <p class="h-from">A shortened example of the comment. The action posts the whole report.</p>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endfor %}
 
-{% set setupTools = [c] %}{% include "partials/setup-steps.njk" %}
+{%- if c.slug == "lineage" %}
+{%- from "macros/components.njk" import figure with context %}
+<section class="h-sec demo" aria-labelledby="demo-h">
+  <h2 class="h-h2" id="demo-h">See it in Action</h2>
+  <div class="p-demo">
+  {{ figure("/img/demo-lineage.jpg", "TrailsBI lineage view of Microsoft's Competitive Marketing Analysis sample with Units YoY Change selected: what it reads on the left, the visuals and pages that use it on the right", 1600, 900,
+    [{x: 8.5, y: 24, text: "The data source, then the tables, columns and measures the selected measure reads."},
+     {x: 58.5, y: 27, text: "The selected measure, Units YoY Change. Click any card to highlight its lineage."},
+     {x: 78.3, y: 42.2, text: "Every visual and page that would change if you edited it."}],
+    "", 1, site.demo, false, site.demoId) }}
+  </div>
+</section>
+{%- endif %}
 
-{% include "partials/component-end.njk" %}
-{#- Lineage's extras are gone: How it works, What's in it and Offline and private (now in the hero); the embed
-    section (partials/embed.njk) is hidden until every view is in the visual, and init.js sends the tool's
-    #visual links to the visual's page (the user, 8 and 9 Dec 2026). #}
+{%- if pg.views %}
+<section class="h-sec">
+  <h2 class="h-h2">{{ pg.views.h2 }}</h2>
+  <p class="h-sub">{{ pg.views.sub }}</p>
+  <div class="h-cards p-views">
+    {%- for v in pg.views.items %}
+    <a class="tb-card h-card p-view" href="{{ v[3] }}">
+      <div class="tb-card__inset h-inset">{{ screen(v[2], "h-inset-shot") }}</div>
+      <div class="tb-card__body"><h3 class="tb-card__title">{{ v[0] }}</h3><p class="tb-card__text">{{ v[1] }}</p></div>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if pg.parts %}
+<section class="h-sec">
+  <h2 class="h-h2">{{ pg.parts.h2 }}</h2>
+  <p class="h-sub">{{ pg.parts.sub }}</p>
+  {%- for g in pg.parts.groups %}
+  <h3 class="p-group">{{ g[0] }}</h3>
+  <div class="h-grid4 p-parts">{% for i in g[1] %}<div class="h-box"><h4>{{ i[0] }}</h4><p>{{ i[1] }}</p></div>{% endfor %}</div>
+  {%- endfor %}
+</section>
+{%- endif %}
+
+{%- if pg.health %}
+<section class="h-sec">
+  <h2 class="h-h2">{{ pg.health.h2 }}</h2>
+  <p class="h-sub">{{ pg.health.sub }}</p>
+  <figure class="h-window tb-window p-health-window">{{ screen(pg.health.shot, "h-shot") }}</figure>
+  <p class="h-from"><a href="/lineage/health/">The Health view</a> · <a href="/lineage/ai-readiness/">The AI Readiness view</a> · <a href="/rules/">Every rule</a></p>
+</section>
+{%- endif %}
+
+{% include "v2/security.njk" %}
+
+{% set stepsTool = c.slug %}{% include "v2/steps.njk" %}
+
+<section class="h-sec">
+  <h2 class="h-h2" id="faq-h">Questions</h2>
+  <div class="p-faq">{{ faqList(c.faq) }}</div>
+</section>
+
+<section class="h-sec">
+  <h2 class="h-h2" id="also-h">Also check</h2>
+  <div class="h-grid3 p-also">
+    {%- for o in components %}{% if o.slug != c.slug %}
+    <a class="h-box p-also-card" href="/{{ o.slug }}/"><p class="h-tool"><span class="h-logo">{% include "partials/logo.svg.njk" %}</span><span class="h-tool-name">{{ o.short }}</span><span class="vh">TrailsBI {{ o.short }}</span></p><p>{{ o.line }}</p></a>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+
+{% include "v2/band.njk" %}
