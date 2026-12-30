@@ -67,6 +67,8 @@ jobs:
         env:
           SHOT_WIDTHS: "1440,390"
           SHOT_JPEG: "1"
+      - name: The README picture
+        run: node tools/readme-hero.mjs
       # The screenshots as small JPEGs on an orphan preview-shots branch (one commit, replaced each run), so
       # they can be read with git where workflow artifacts can't be downloaded.
       - name: Push the screenshots to preview-shots
