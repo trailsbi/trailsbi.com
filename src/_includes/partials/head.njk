@@ -44,6 +44,9 @@
 {%- if livePage %}
 <script src="/assets/js/init.js"></script>
 {%- endif %}
+{%- if page.url == "/" or page.url == "/lineage/" %}
+<script src="/assets/js/visual-link.js"></script>
+{%- endif %}
 {%- for block in jsonldFor({ kind: jsonld or 'page', url: page.url, title: question or title, description: description, site: site, release: release, faq: faq, breadcrumbs: breadcrumbs, updated: updated, published: published, author: author, image: ogImage, component: component }) %}
 <script type="application/ld+json">{{ block | ldjson | safe }}</script>
 {%- endfor %}

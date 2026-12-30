@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { open } from "./setup.mjs";
 
 const blockStorage = () => {
@@ -37,46 +38,68 @@ test("with the clipboard denied, Copy selects the command instead", async () => 
   await context.close();
 });
 
-// Copy (the user, 3 Dec 2026): a teal tick shows in the button instead of the word "Copied"; the button
-// keeps its size, and a screen reader hears "Copied".
+// Copy (the user, 3 Dec 2026; 2.0 boards): a tick shows in the button in place of its icon, at the same size,
+// and a screen reader hears "Copied", then the button's own label again. In home's dark install box the tick
+// is the box's own text colour; in a light command box it is teal.
 const allowClipboard = () => {
   Object.defineProperty(navigator, "clipboard", { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } });
 };
-test("Copy shows a teal tick in place of its word, at the same size, then goes back", async () => {
-  const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } }, allowClipboard);
-  const btn = page.locator(".hero [data-copy]").first();
-  const look = () => btn.evaluate((b) => {
-    const probe = document.createElement("i"); probe.style.setProperty("color", "var(--teal)"); document.body.append(probe);
-    const teal = getComputedStyle(probe).color; probe.remove();
-    const tick = getComputedStyle(b, "::after"), box = b.getBoundingClientRect();
-    return { text: b.textContent.trim(), label: b.getAttribute("aria-label"), w: Math.round(box.width), h: Math.round(box.height),
-      word: getComputedStyle(b).color, tick: tick.content, tickColor: tick.borderBottomColor, tickW: tick.borderBottomWidth, teal };
+for (const [u, sel, tone] of [["/", ".h-install [data-copy]", "--tb-brand-text"], ["/support/", ".cmd [data-copy]", "--teal"]]) {
+  test(`Copy on ${u} shows a tick in place of its icon, at the same size, then goes back`, async () => {
+    const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } }, allowClipboard);
+    const btn = page.locator(sel).first();
+    await btn.scrollIntoViewIfNeeded();
+    const look = () => btn.evaluate((b, tone) => {
+      const probe = document.createElement("i"); probe.style.setProperty("color", `var(${tone})`); b.parentElement.append(probe);
+      const want = getComputedStyle(probe).color; probe.remove();
+      const tick = getComputedStyle(b, "::after"), box = b.getBoundingClientRect();
+      return { label: b.getAttribute("aria-label"), w: Math.round(box.width), h: Math.round(box.height),
+        icon: getComputedStyle(b).color, tick: tick.content, tickColor: tick.borderBottomColor, tickW: tick.borderBottomWidth, want };
+    }, tone);
+    const before = await look();
+    assert.match(before.label, /^Copy/);
+    await btn.click();
+    await page.waitForTimeout(150);
+    const after = await look();
+    assert.equal(await page.evaluate(() => window.__copied), (await page.textContent("#" + (await btn.getAttribute("data-copy")))).trim());
+    assert.equal(after.label, "Copied", "a screen reader is not told it copied");
+    assert.equal(after.icon, "rgba(0, 0, 0, 0)", "the icon still shows next to the tick");
+    assert.ok(after.tick !== "none" && after.tick !== "normal", "no tick drawn");
+    assert.equal(after.tickColor, after.want, `the tick is not ${tone}`);
+    assert.notEqual(after.tickW, "0px");
+    assert.deepEqual([after.w, after.h], [before.w, before.h], "the button changed size");
+    await page.mouse.move(2, 2);
+    await page.waitForTimeout(1700);
+    const back = await look();
+    assert.equal(back.label, before.label, "the button's own label did not come back");
+    assert.equal(back.icon, before.icon, "the icon did not come back");
+    assert.ok(back.tick === "none" || back.tick === "normal", "the tick stays");
+    await context.close();
   });
-  const before = await look();
-  await btn.click();
-  await page.waitForTimeout(150);
-  const after = await look();
-  assert.equal(await page.evaluate(() => window.__copied), (await page.textContent("#" + (await btn.getAttribute("data-copy")))).trim());
-  assert.notEqual(after.text, "Copied", "the button still says Copied");
-  assert.equal(after.label, "Copied", "a screen reader is not told it copied");
-  assert.equal(after.word, "rgba(0, 0, 0, 0)", "the word still shows next to the tick");
-  assert.ok(after.tick !== "none" && after.tick !== "normal", "no tick drawn");
-  assert.equal(after.tickColor, after.teal, "the tick is not teal");
-  assert.notEqual(after.tickW, "0px");
-  assert.deepEqual([after.w, after.h], [before.w, before.h], "the button changed size");
-  await page.mouse.move(2, 2);
-  await page.waitForTimeout(1700);
-  const back = await look();
-  assert.equal(back.label, "Copy");
-  assert.equal(back.word, before.word, "the word did not come back");
-  assert.ok(back.tick === "none" || back.tick === "normal", "the tick stays");
-  await context.close();
-});
+}
 
-test("the site is dark without JavaScript, even in a light system", async () => {
-  const { page, context } = await open("/support/", { colorScheme: "light", javaScriptEnabled: false });
-  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  assert.equal(bg, "rgb(14, 21, 30)"); // #0E151E, the report's dark background
+// 2.0 (the user's boards, 26 Dec 2026): light by default. Without JavaScript the site follows the system,
+// light in a light system and dark in a dark one, with the design system's surface colours.
+for (const [scheme, bg] of [["light", "rgb(255, 255, 255)"], ["dark", "rgb(23, 24, 27)"]]) {
+  test(`without JavaScript the site is ${scheme} in a ${scheme} system`, async () => {
+    for (const u of ["/", "/support/"]) {
+      const { page, context } = await open(u, { colorScheme: scheme, javaScriptEnabled: false });
+      assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), bg, u); // --tb-surface
+      await context.close();
+    }
+  });
+}
+
+// The footer's Appearance switch: System, Light or Dark; the choice holds on the next page.
+test("the footer's Appearance switch picks Dark, then Light, and the next page keeps it", async () => {
+  const { page, context } = await open("/", { colorScheme: "light", viewport: { width: 1440, height: 900 } });
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.locator('[data-theme-switch] [data-theme-choice="dark"]').click();
+  assert.equal(await bg(), "rgb(23, 24, 27)");
+  await page.goto(page.url().replace(/\/$/, "/support/"));
+  assert.equal(await bg(), "rgb(23, 24, 27)", "the next page went back to light");
+  await page.locator('[data-theme-switch] [data-theme-choice="light"]').click();
+  assert.equal(await bg(), "rgb(255, 255, 255)");
   await context.close();
 });
 
@@ -90,42 +113,46 @@ for (const path of ["/support/", "/"]) {
 }
 
 for (const w of [1440, 390]) {
-  test(`home hero at ${w}px: the offline note sits under the install command, centred, smaller, as on the tool pages`, async () => {
+  test(`home hero at ${w}px: the offline note sits under the install row, centred, smaller than the lede`, async () => {
     const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
     const r = await page.evaluate(() => {
-      const box = (s) => document.querySelector(s).getBoundingClientRect();
-      const c = box(".hero .install .cmd"), f = document.querySelector(".hero .hero-note"), b = f.getBoundingClientRect();
+      const c = document.querySelector(".h-hero .h-actions").getBoundingClientRect(), f = document.querySelector(".h-hero .h-small"), b = f.getBoundingClientRect();
+      const range = document.createRange(); range.selectNodeContents(f); const t = range.getBoundingClientRect();
+      const hero = document.querySelector(".h-hero").getBoundingClientRect();
       const mid = (k) => k.left + k.width / 2, size = (el) => parseFloat(getComputedStyle(el).fontSize);
-      return { gap: b.top - c.bottom, dx: Math.abs(mid(b) - mid(c)), w: b.width, align: getComputedStyle(f).textAlign,
-        smaller: size(f) < size(document.querySelector(".hero .lede")) };
+      return { gap: b.top - c.bottom, dx: Math.abs(mid(t) - mid(hero)), align: getComputedStyle(f).textAlign,
+        smaller: size(f) < size(document.querySelector(".h-hero .h-lead")) };
     });
-    assert.ok(r.gap >= 24 && r.gap <= 56, `the note is ${r.gap}px under the command`);
+    assert.ok(r.gap >= 8 && r.gap <= 40, `the note is ${r.gap}px under the install row`);
     assert.ok(r.dx < 2, `the note is ${r.dx}px off centre`);
-    assert.ok(r.w <= 640, `the note is ${r.w}px wide`);
     assert.equal(r.align, "center");
     assert.ok(r.smaller, "the note is not smaller than the lede");
     await context.close();
   });
 }
 
-
-test("home setup intro fits on one line at 1440px", async () => {
+test("home steps intro fits on one line at 1440px", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
   const lines = await page.evaluate(() => {
-    const p = document.querySelector("#steps-h + .intro");
+    const p = [...document.querySelectorAll(".h-sec")].find((s) => s.querySelector(".h-steps")).querySelector(".h-sub");
     return Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight));
   });
   assert.equal(lines, 1);
   await context.close();
 });
 
-test("home security intro fits on one line at 1440px", async () => {
+// The security section on a laptop: its heading and the trust page link on one row, the link at the right.
+test("home security heading and its trust page link share one row at 1440px", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const lines = await page.evaluate(() => {
-    const p = document.querySelector("#band-h + .intro");
-    return Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight));
+  const r = await page.evaluate(() => {
+    const row = document.querySelector(".h-head-row"), h = row.querySelector("h2").getBoundingClientRect(), a = row.querySelector("a").getBoundingClientRect();
+    const lines = Math.round(h.height / parseFloat(getComputedStyle(row.querySelector("h2")).lineHeight));
+    return { lines, sameRow: a.top < h.bottom && a.bottom > h.top, right: Math.round(row.getBoundingClientRect().right - a.right), href: row.querySelector("a").getAttribute("href") };
   });
-  assert.equal(lines, 1);
+  assert.equal(r.lines, 1, "the heading wraps");
+  assert.ok(r.sameRow, "the link is not beside the heading");
+  assert.ok(Math.abs(r.right) <= 1, `the link is ${r.right}px from the right`);
+  assert.equal(r.href, "/trust/");
   await context.close();
 });
 
@@ -148,96 +175,86 @@ for (const [w, side] of [[1440, true], [390, false]]) {
   });
 }
 
-// The questions are a stack of cards: the top one in full, two edges peeking out below it (drawn by the
-// stack, so they are not links too small to click), the other cards hidden; every card as tall as the
-// tallest, so the stack does not jump as it turns.
-for (const [w, h] of [[1440, 900], [390, 844]]) {
-  test(`home question stack at ${w}px: the top card, two edges peeking out below it, the other cards hidden`, async () => {
-    const { page, context } = await open("/", { viewport: { width: w, height: h } });
-    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; document.querySelector(".qstack").scrollIntoView({ block: "center" }); });
-    await page.mouse.move(2, 2);
-    await page.waitForTimeout(700);
-    const r = await page.evaluate(() => {
-      const ul = document.querySelector(".qstack"), lis = [...ul.children], at = (k) => lis.find((l) => l.classList.contains(k));
-      const box = (el) => { const b = el.getBoundingClientRect(); return { l: Math.round(b.left), t: Math.round(b.top), b: Math.round(b.bottom), w: Math.round(b.width), h: Math.round(b.height) }; };
-      const edge = (which) => { const cs = getComputedStyle(ul, which), u = ul.getBoundingClientRect(); return { b: Math.round(u.bottom - parseFloat(cs.bottom)), w: Math.round(u.width - parseFloat(cs.left) - parseFloat(cs.right)), content: cs.content }; };
-      return { s: [{ ...box(at("s0")), op: Number(getComputedStyle(at("s0")).opacity) }, edge("::before"), edge("::after")],
-        rest: lis.filter((l) => !l.classList.contains("s0")).map((l) => Number(getComputedStyle(l).opacity)),
-        heights: new Set(lis.map((l) => l.offsetHeight)).size, ul: box(ul), quoteSize: parseFloat(getComputedStyle(at("s0").querySelector(".quote p")).fontSize) };
-    });
-    const [a, b, c] = r.s;
-    assert.equal(a.op, 1, "the top card is not shown in full");
-    assert.ok(b.b - a.b >= 8 && c.b - b.b >= 8, `the cards behind do not peek out below: bottoms ${a.b}, ${b.b}, ${c.b}`);
-    assert.ok(b.w < a.w && c.w < b.w, "the cards behind are not smaller");
-    assert.ok(b.content !== "none" && c.content !== "none", "the edges behind are not drawn");
-    assert.ok(r.rest.every((o) => o === 0), `more than one card shows: ${r.rest}`);
-    assert.equal(r.heights, 1, "the cards are not all the same height");
-    assert.ok(r.ul.b >= c.b - 1, "the stack's box does not hold the peeking cards");
-    assert.ok(r.quoteSize >= 18, `the top quote is ${r.quoteSize}px`);
+// The three questions (2.0 boards): one card per tool, each with a picture of the tool's page, its logo and name,
+// the question, the command and a link to its page. Three in a row on a laptop, one under another on a phone.
+for (const [w, row] of [[1440, true], [390, false]]) {
+  test(`home's three questions at ${w}px: a card each for Scan, Lineage and Diff, ${row ? "in one row" : "one under another"}`, async () => {
+    const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
+    const r = await page.evaluate(() => [...document.querySelectorAll(".h-cards > .h-card")].map((c) => {
+      const b = c.getBoundingClientRect();
+      return { top: Math.round(b.top), left: Math.round(b.left), h: Math.round(b.height), q: c.querySelector("h3").textContent.trim(),
+        tool: c.querySelector(".h-tool-name").textContent.trim(), href: c.querySelector("a").getAttribute("href"),
+        img: !!c.querySelector(".h-inset img"), cmd: c.querySelector(".h-cmd code").textContent.trim() };
+    }));
+    assert.deepEqual(r.map((c) => c.tool), ["Scan", "Lineage", "Diff"]);
+    assert.deepEqual(r.map((c) => c.href), ["/scan/", "/lineage/", "/diff/"]);
+    for (const c of r) {
+      assert.ok(c.q.endsWith("?"), `${c.tool}: the heading is not a question`);
+      assert.ok(c.img, `${c.tool}: no picture`);
+      assert.ok(c.cmd.startsWith(`trailsbi ${c.tool.toLowerCase()} `), `${c.tool}: the command is ${c.cmd}`);
+    }
+    if (row) {
+      assert.ok(r.every((c) => c.top === r[0].top && c.h === r[0].h), `cards at ${r.map((c) => c.top)}, ${r.map((c) => c.h)}px tall`);
+    } else {
+      assert.ok(r.every((c) => c.left === r[0].left), `cards start at ${r.map((c) => c.left)}`);
+      assert.ok(r[1].top > r[0].top && r[2].top > r[1].top, "the cards are not one under another");
+    }
     await context.close();
   });
 }
 
-test("home question stack: clicking the top card opens its problem page", async () => {
-  const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; document.querySelector(".qstack").scrollIntoView({ block: "center" }); });
-  await page.click(".qstack > li.s0 blockquote");
-  await page.waitForURL("**/power-bi-where-used/");
-  await context.close();
+test("home's question cards: each card's link opens its tool's page", async () => {
+  for (const t of ["scan", "lineage", "diff"]) {
+    const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
+    const link = page.locator(`.h-card a[href="/${t}/"]`);
+    await link.scrollIntoViewIfNeeded();
+    await link.click();
+    await page.waitForURL(`**/${t}/`);
+    await context.close();
+  }
 });
 
-for (const [w, h] of [[1440, 900], [1470, 800], [1280, 720], [1024, 640]]) test(`home question stack fits the screen with its heading at ${w}x${h}`, async () => {
-  const { page, context } = await open("/", { viewport: { width: w, height: h } });
-  const r = await page.evaluate(async () => {
-    document.documentElement.style.scrollBehavior = "auto";
-    const sec = document.querySelector("[aria-labelledby=qs-h]");
-    scrollTo(0, scrollY + sec.getBoundingClientRect().top);
-    await new Promise((res) => setTimeout(res, 300));
-    return { h: Math.round(sec.getBoundingClientRect().height) };
-  });
-  assert.ok(r.h <= h, `the questions section is ${r.h}px tall on a ${h}px screen`);
-  await context.close();
-});
-
-test("home on a laptop: the hero and the tools section fill the screen, the rest fit their content, and scrolling snaps", async () => {
-  const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => ({
-    snap: getComputedStyle(document.documentElement).scrollSnapType,
-    header: Math.round(document.querySelector(".top").getBoundingClientRect().height),
-    sections: [...document.querySelectorAll("main > section")].map((s) => ({
-      label: s.getAttribute("aria-labelledby") ?? s.className,
-      h: Math.round(s.getBoundingClientRect().height),
-      inner: Math.round(s.querySelector(":scope > .wrap")?.getBoundingClientRect().height ?? 0),
-      pad: parseFloat(getComputedStyle(s).paddingTop) + parseFloat(getComputedStyle(s).paddingBottom),
-      align: getComputedStyle(s).scrollSnapAlign,
-    })),
-  }));
-  assert.match(r.snap, /y mandatory/);
-  assert.deepEqual(r.sections.map((s) => s.label), ["hero", "tools-h", "qs-h", "band-h", "steps-h", "dp-h"]); // dp-h: the design partner ask (the user, 13 Dec 2026)
-  const full = ["hero", "tools-h"]; // the tools section is full height (the user, 9 Dec 2026); questions, setup and trust fit their content
-  r.sections.forEach((s, i) => {
-    if (s.label === "hero") {
-      assert.doesNotMatch(s.align, /start/, "the hero snaps on its own and hides the header");
-      return;
+// The commands on the cards keep to one line and can be read whole: they scroll inside their box when the card
+// is narrow, never past it, in the default and a wide monospace font.
+for (const [w, h] of [[1440, 900], [1024, 640], [390, 844]]) {
+  test(`home's question cards at ${w}x${h}: each command stays inside its card on one line`, async () => {
+    for (const init of [null, WIDE_MONO]) {
+      const { page, context } = await open("/", { viewport: { width: w, height: h } }, init);
+      const bad = await page.evaluate(() => [...document.querySelectorAll(".h-card")].map((c) => {
+        const cmd = c.querySelector(".h-cmd"), b = cmd.getBoundingClientRect(), card = c.getBoundingClientRect();
+        const lines = Math.round(cmd.querySelector("code").getBoundingClientRect().height / parseFloat(getComputedStyle(cmd).lineHeight || 16));
+        return (b.right > card.right + 0.5 || b.left < card.left - 0.5 || cmd.clientHeight > 60) ? `${cmd.textContent.trim()}: ${Math.round(b.left)}-${Math.round(b.right)} in ${Math.round(card.left)}-${Math.round(card.right)}, ${cmd.clientHeight}px tall` : null;
+      }).filter(Boolean));
+      assert.deepEqual(bad, [], init ? "Courier New" : "default font");
+      await context.close();
     }
-    assert.match(s.align, /start/, `${s.label} does not snap`);
-    if (full.includes(s.label)) assert.ok(s.h >= 900 - 1, `${s.label} is ${s.h}px tall`);
-    else assert.ok(Math.abs(s.h - (s.inner + s.pad)) <= 1, `${s.label} is ${s.h}px tall for ${s.inner + s.pad}px of content`);
   });
-  await context.close();
-});
+}
 
-for (const [w, h] of [[1440, 900], [1280, 720]]) {
-  test(`home at ${w}x${h}: every section heading has the same size`, async () => {
+// 2.0 (the boards): home and the tool pages scroll freely, with no snapping, on a laptop and a phone; the
+// hero starts under the floating header, which stays 12px from the top.
+for (const u of ["/", "/scan/", "/lineage/", "/diff/"]) {
+  test(`${u} scrolls freely on a laptop and a phone, without snapping`, async () => {
+    for (const [w, h] of [[1440, 900], [390, 844]]) {
+      const { page, context } = await open(u, { viewport: { width: w, height: h } });
+      const r = await page.evaluate(() => ({ snap: getComputedStyle(document.documentElement).scrollSnapType, kids: [...document.querySelectorAll("main > section")].map((s) => getComputedStyle(s).scrollSnapAlign).filter((a) => a !== "none") }));
+      assert.doesNotMatch(r.snap, /mandatory|proximity/, `${u} at ${w}px`);
+      assert.deepEqual(r.kids, [], `${u} at ${w}px: sections snap`);
+      await context.close();
+    }
+  });
+}
+
+for (const [w, h] of [[1440, 900], [1280, 720], [390, 844]]) {
+  test(`home at ${w}x${h}: every section heading has the same size, and each section's text sits the same distance under it`, async () => {
     const { page, context } = await open("/", { viewport: { width: w, height: h } });
     const r = await page.evaluate(() => ({
-      sizes: [...document.querySelectorAll("main > section[aria-labelledby]")].map((s) => document.getElementById(s.getAttribute("aria-labelledby"))).filter((h) => !h.classList.contains("vh") && !h.classList.contains("tool-h")).map((h) => [h.id, getComputedStyle(h).fontSize]),
-      introGap: getComputedStyle(document.querySelector("#steps-h + .intro")).marginBottom,
-      qsGap: Math.round(document.querySelector("#qs-h + .qstack").getBoundingClientRect().top - document.querySelector("#qs-h").getBoundingClientRect().bottom),
+      sizes: [...document.querySelectorAll("main .h-h2")].map((h) => [h.textContent.trim().slice(0, 24), getComputedStyle(h).fontSize]),
+      gaps: [...document.querySelectorAll("main .h-h2 + .h-sub")].map((p) => Math.round(p.getBoundingClientRect().top - p.previousElementSibling.getBoundingClientRect().bottom)),
     }));
-    const qs = r.sizes.find(([id]) => id === "qs-h")[1];
-    for (const [id, size] of r.sizes) assert.equal(size, qs, `#${id} is ${size}, the questions heading ${qs}`);
-    assert.equal(`${r.qsGap}px`, r.introGap, "the question cards sit at a different distance from their heading");
+    assert.ok(r.sizes.length >= 5, `${r.sizes.length} section headings`);
+    for (const [t, size] of r.sizes) assert.equal(size, r.sizes[0][1], `"${t}" is ${size}, the first heading ${r.sizes[0][1]}`);
+    assert.ok(r.gaps.every((g) => g === r.gaps[0]), `the text under the headings is ${r.gaps}px under them`);
     await context.close();
   });
 }
@@ -248,171 +265,149 @@ test("home on a phone scrolls freely, without snapping", async () => {
   await context.close();
 });
 
-
-test("home on a laptop: the page opens and snaps back with the header in view", async () => {
+test("home on a laptop: the page opens at the top, with the floating header 12px from the top, the hero under it, and the header still in view when scrolled", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  await page.waitForTimeout(300);
-  assert.equal(await page.evaluate(() => Math.round(document.querySelector(".top").getBoundingClientRect().top)), 0);
-  assert.match(await page.evaluate(() => getComputedStyle(document.querySelector(".top")).scrollSnapAlign), /start/);
+  const r = await page.evaluate(() => ({ y: scrollY, top: Math.round(document.querySelector(".top .tb-topnav").getBoundingClientRect().top), header: document.querySelector(".top").getBoundingClientRect().bottom, title: document.querySelector(".h-title").getBoundingClientRect().top }));
+  assert.equal(r.y, 0);
+  assert.equal(r.top, 12, `the header is ${r.top}px from the top`);
+  assert.ok(r.title > r.header + 40, "the headline is under the header");
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, 2000); });
+  await page.waitForTimeout(100);
+  const scrolled = await page.evaluate(() => Math.round(document.querySelector(".top .tb-topnav").getBoundingClientRect().top));
+  assert.ok(scrolled >= 12 && scrolled <= 24, `scrolled, the header is ${scrolled}px from the top`);
   await context.close();
 });
 
-test("home on a laptop: scrolling up from the questions lands on the tools section", async () => {
+// The product window under the hero (2.0 boards): a Scan, Lineage, Diff switch above it shows one tool's
+// picture at a time, Lineage first. Without JavaScript the switch stays hidden and Lineage shows.
+test("home's product window: Lineage first, and the switch shows one tool's picture at a time", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  await page.evaluate(async () => {
-    document.documentElement.style.scrollBehavior = "auto";
-    scrollTo(0, scrollY + document.querySelector("[aria-labelledby=qs-h]").getBoundingClientRect().top);
-    await new Promise((r) => setTimeout(r, 300));
-  });
-  await page.keyboard.press("ArrowUp");
-  await page.waitForTimeout(1200);
-  assert.ok(Math.abs(await page.evaluate(() => document.querySelector("section.tools-sec").getBoundingClientRect().top)) < 1, "the tools section is not in view");
+  const state = () => page.evaluate(() => ({
+    pressed: [...document.querySelectorAll(".h-switch [data-show]")].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.show),
+    shown: [...document.querySelectorAll(".h-stage .h-pane")].filter((p) => getComputedStyle(p).display !== "none").map((p) => p.dataset.pane),
+    img: [...document.querySelectorAll(".h-stage .h-pane")].filter((p) => getComputedStyle(p).display !== "none").map((p) => [...p.querySelectorAll("img")].some((i) => i.getBoundingClientRect().height > 200 && i.complete && i.naturalWidth > 0)),
+    hidden: document.querySelector(".h-switch").hidden,
+  }));
+  const loaded = (t) => page.waitForFunction((t) => [...document.querySelectorAll(`.h-stage .h-pane[data-pane="${t}"] img`)].some((i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().height > 200), t);
+  await loaded("lineage");
+  assert.deepEqual(await state(), { pressed: ["lineage"], shown: ["lineage"], img: [true], hidden: false });
+  for (const t of ["scan", "diff", "lineage"]) {
+    await page.click(`.h-switch [data-show="${t}"]`);
+    await loaded(t);
+    assert.deepEqual(await state(), { pressed: [t], shown: [t], img: [true], hidden: false }, t);
+  }
   await context.close();
 });
 
-for (const w of [1024, 1200, 1440]) {
-  test(`home hero at ${w}px: both install commands show in full, in a wide monospace font too`, async () => {
-    for (const [font, init] of [["default", ""], ["wide", WIDE_MONO]]) {
-      for (const pm of ["pip", "uv"]) {
-        const { page, context } = await open("/", { viewport: { width: w, height: 800 } }, `${init} try { localStorage.setItem("trailsbi-installer", "${pm}"); } catch (e) {}`);
-        const r = await page.evaluate(() => {
-          const code = document.querySelector(".hero .install code");
-          const col = document.querySelector(".hero .hero-text").getBoundingClientRect(), row = [...document.querySelector(".hero .install").children].map((k) => k.getBoundingClientRect());
-          return { text: code.textContent.trim(), clipped: code.scrollWidth > code.clientWidth, overflow: Math.max(...row.map((k) => k.right)) > col.right + 0.5 };
-        });
-        assert.ok(r.text.startsWith(pm), `the ${pm} command is not shown`);
-        assert.ok(!r.clipped, `${font} font: "${r.text}" is cut off`);
-        assert.ok(!r.overflow, `${font} font: the install row runs past its column`);
-        await context.close();
-      }
+test("home's product window without JavaScript: no switch, and Lineage's picture shows", async () => {
+  const { page, context } = await open("/", { viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+  const r = await page.evaluate(() => ({
+    switch: getComputedStyle(document.querySelector(".h-switch")).display,
+    shown: [...document.querySelectorAll(".h-stage .h-pane")].filter((p) => getComputedStyle(p).display !== "none").map((p) => p.dataset.pane),
+  }));
+  assert.deepEqual(r, { switch: "none", shown: ["lineage"] });
+  await context.close();
+});
+
+for (const w of [1440, 1200, 1024, 390, 320]) {
+  test(`home hero at ${w}px: the install command shows in full on one line, in a wide monospace font too`, async () => {
+    for (const init of [null, WIDE_MONO]) {
+      const { page, context } = await open("/", { viewport: { width: w, height: 900 } }, init);
+      const r = await page.evaluate(() => {
+        const box = document.querySelector(".h-install"), c = box.querySelector("code"), b = box.getBoundingClientRect(), k = c.getBoundingClientRect(), copy = box.querySelector(".copy").getBoundingClientRect();
+        return { text: c.textContent, inside: k.left >= b.left && k.right <= copy.left + 0.5, lines: Math.round(k.height / parseFloat(getComputedStyle(c).lineHeight || 18)), cut: c.scrollWidth > c.clientWidth + 1, onScreen: b.right <= innerWidth && b.left >= 0 };
+      });
+      assert.equal(r.text, "pip install trailsbi");
+      assert.ok(r.inside && !r.cut && r.lines <= 1 && r.onScreen, `${init ? "Courier New" : "default font"}: ${JSON.stringify(r)}`);
+      await context.close();
     }
   });
 }
 
-test("home hero: the lede is dimmer than the headline", async () => {
+test("home hero: the lede and the headline's second sentence are dimmer than the headline", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => ({
-    h1: getComputedStyle(document.querySelector(".hero h1")).color,
-    lede: getComputedStyle(document.querySelector(".hero .lede")).color,
-  }));
-  assert.notEqual(r.lede, r.h1, "the lede is the same colour as the headline");
+  const r = await page.evaluate(() => {
+    const lum = (el) => { const [r, g, b] = getComputedStyle(el).color.match(/[\d.]+/g).map(Number); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const h1 = document.querySelector(".h-title");
+    return { h1: lum(h1), second: lum(h1.querySelector("span")), lede: lum(document.querySelector(".h-lead")) };
+  });
+  // Light theme: dimmer is lighter.
+  assert.ok(r.second > r.h1 + 20, `the second sentence is not dimmer: ${JSON.stringify(r)}`);
+  assert.ok(r.lede > r.h1 + 20, `the lede is not dimmer: ${JSON.stringify(r)}`);
   await context.close();
 });
 
-test("home hero: on desktop each tool's sentence in the lede takes exactly one line; on a phone they run on as one paragraph", async () => {
-  for (const [w, h, own] of [[1440, 900, true], [1280, 800, true], [1024, 768, true], [390, 844, false]]) {
-    const { page, context } = await open("/", { viewport: { width: w, height: h } });
-    const r = await page.evaluate(() => {
-      const lede = document.querySelector(".hero .lede");
-      const lh = parseFloat(getComputedStyle(lede).lineHeight);
-      return { lh, beats: [...lede.querySelectorAll(".beat")].map((b) => ({ display: getComputedStyle(b).display, height: b.getBoundingClientRect().height })),
-      };
-    });
-    assert.equal(r.beats.length, 3, `${w}px: three beats`);
-    for (const b of r.beats) {
-      if (own) assert.ok(b.display === "block" && b.height <= r.lh * 1.2, `${w}px: a beat is ${b.display}, ${b.height}px tall for a ${r.lh}px line`);
-      else assert.equal(b.display, "inline", `${w}px: a beat is ${b.display}`);
-    }
+// The lede (2.0 boards): at most 640px wide, two lines on a laptop.
+test("home hero: the lede is at most 640px wide and two lines on a laptop", async () => {
+  for (const [w, most] of [[1440, 2], [1280, 2]]) {
+    const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
+    const r = await page.evaluate(() => { const p = document.querySelector(".h-lead"), b = p.getBoundingClientRect(); return { w: b.width, lines: Math.round(b.height / parseFloat(getComputedStyle(p).lineHeight)) }; });
+    assert.ok(r.w <= 640.5, `${w}px: the lede is ${r.w}px wide`);
+    assert.ok(r.lines <= most, `${w}px: the lede takes ${r.lines} lines`);
     await context.close();
   }
 });
 
-test("home hero: the tool names in the lede stand out, brighter and bolder than the words around them", async () => {
+// The New pill above the headline leads to the MCP server's setup.
+test("home hero: the New pill above the headline is one link, to the AI assistant setup", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => {
-    const lede = getComputedStyle(document.querySelector(".hero .lede"));
-    const h1 = getComputedStyle(document.querySelector(".hero h1"));
-    return { lede: [lede.color, lede.fontWeight], h1: h1.color,
-      names: [...document.querySelectorAll(".hero .lede strong")].map((s) => [getComputedStyle(s).color, getComputedStyle(s).fontWeight]) };
-  });
-  assert.equal(r.names.length, 3);
-  for (const [color, weight] of r.names) {
-    assert.equal(color, r.h1, "a name is not the headline's bright ink");
-    assert.ok(Number(weight) >= 600 && Number(weight) > Number(r.lede[1]), `name weight ${weight}, lede ${r.lede[1]}`);
-  }
+  const r = await page.evaluate(() => { const a = document.querySelector(".h-hero .h-new"), b = a.getBoundingClientRect(), h = document.querySelector(".h-title").getBoundingClientRect(); return { href: a.getAttribute("href"), above: b.bottom <= h.top, badge: a.querySelector(".tb-badge")?.textContent.trim(), radius: parseFloat(getComputedStyle(a).borderTopLeftRadius) >= b.height / 2 - 1 }; });
+  assert.ok(r.href === "/docs/agents/" || r.href.startsWith("https://github.com/"), r.href);
+  assert.deepEqual([r.above, r.badge, r.radius], [true, "New", true]);
   await context.close();
 });
 
-test("home hero on a laptop: the headline, lede and install row are centred on the section, with no side panel", async () => {
+test("home hero on a laptop: the pill, headline, lede, install row and note are centred on the page", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => {
-    const cx = (b) => (b.left + b.right) / 2, box = (q) => document.querySelector(q).getBoundingClientRect();
-    const range = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); };
-    return { section: cx(box("section.hero")), h1: cx(range(document.querySelector(".hero h1"))), lede: cx(range(document.querySelector(".hero .lede"))),
-      install: cx(box(".hero .install")), panel: !!document.querySelector(".hero .answer, .hero figure") };
+  const off = await page.evaluate(() => {
+    const mid = innerWidth / 2 - (innerWidth - document.documentElement.clientWidth) / 2;
+    return [".h-new", ".h-title", ".h-lead", ".h-actions", ".h-hero .h-small"].map((s) => {
+      const el = document.querySelector(s), r = document.createRange(); r.selectNodeContents(el);
+      const b = s === ".h-actions" ? (() => { const kids = [...el.children].map((k) => k.getBoundingClientRect()); return { left: Math.min(...kids.map((k) => k.left)), right: Math.max(...kids.map((k) => k.right)) }; })() : (s === ".h-new" ? el.getBoundingClientRect() : r.getBoundingClientRect());
+      return [s, Math.round(Math.abs((b.left + b.right) / 2 - mid))];
+    }).filter(([, d]) => d > 2);
   });
-  for (const k of ["h1", "lede", "install"]) assert.ok(Math.abs(r[k] - r.section) <= 2, `${k} centre ${r[k]}, section centre ${r.section}`);
-  assert.equal(r.panel, false, "the hero still has a side panel");
+  assert.deepEqual(off, []);
   await context.close();
 });
 
-// Setup on a laptop: two rows of plain boxes, like the command boxes (the user, 3 Dec 2026: no plus
-// marks, no lines out to the frame). Steps 1 and 2 side by side, Step 3 below across the width.
-test("home setup on a laptop: Steps 1 and 2 side by side, Step 3 across the width below, as plain boxes", async () => {
-  const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => {
-    const ol = document.querySelector("[aria-labelledby=steps-h] .steps"), ps = (el, which) => getComputedStyle(el, which);
-    const box = (el) => { const b = el.getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(b.right), t: Math.round(b.top), b: Math.round(b.bottom) }; };
-    const lis = [...ol.children];
-    return { s: lis.map(box), wrap: box(ol),
-      borders: lis.map((li) => [ps(li).borderTopWidth, ps(li).borderRightWidth, ps(li).borderBottomWidth, ps(li).borderLeftWidth]),
-      bg: lis.map((li) => ps(li).backgroundColor), cmdBg: ps(document.querySelector(".tools-sec .install .cmd")).backgroundColor,
-      marks: [ps(ol, "::before").content, ps(ol, "::after").content, ...lis.flatMap((li) => [ps(li, "::before").content, ps(li, "::after").content])] };
+// Running in three steps (2.0 boards): three rounded boxes in one row on a laptop, one under another on a
+// phone; home's third step lists the three tools' commands, one per line.
+for (const [w, row] of [[1440, true], [390, false]]) {
+  test(`home steps at ${w}px: three numbered boxes ${row ? "in one row" : "one under another"}`, async () => {
+    const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
+    const r = await page.evaluate(() => [...document.querySelectorAll(".h-steps > li")].map((li) => { const b = li.getBoundingClientRect(); return { n: li.querySelector(".h-n").textContent, top: Math.round(b.top), left: Math.round(b.left), radius: parseFloat(getComputedStyle(li).borderTopLeftRadius) }; }));
+    assert.deepEqual(r.map((s) => s.n), ["01", "02", "03"]);
+    assert.ok(r.every((s) => s.radius > 0), "a step has square corners");
+    if (row) assert.ok(r.every((s) => s.top === r[0].top), `steps at ${r.map((s) => s.top)}`);
+    else assert.ok(r.every((s) => s.left === r[0].left) && r[1].top > r[0].top, `steps at ${r.map((s) => [s.left, s.top])}`);
+    await context.close();
   });
-  const [a, b, c] = r.s;
-  assert.equal(a.t, b.t, "steps 1 and 2 are not side by side");
-  assert.ok(Math.abs((a.r - a.l) - (b.r - b.l)) <= 2, "steps 1 and 2 are not the same width");
-  assert.ok(b.l - a.r >= 12 && c.t - a.b >= 12, "the boxes touch");
-  assert.ok(Math.abs(c.l - a.l) <= 1 && Math.abs(c.r - b.r) <= 1, `step 3 runs ${c.l} to ${c.r}, not ${a.l} to ${b.r}`);
-  assert.ok(a.l >= r.wrap.l && b.r <= r.wrap.r, "a box reaches past the page frame");
-  for (const bd of r.borders) assert.deepEqual(bd, ["1px", "1px", "1px", "1px"], "a step is not a box");
-  assert.deepEqual(r.bg, [r.cmdBg, r.cmdBg, r.cmdBg], "the steps are not the command boxes' colour");
-  assert.ok(r.marks.every((m) => m === "none" || m === "normal"), `plus marks or lines are still drawn: ${r.marks}`);
-  await context.close();
-});
+}
 
-// The trust band and the embed section on a laptop: plain boxes like the command boxes (the user,
-// 3 Dec 2026: no plus marks, no lines out to the frame).
-const noMarks = (marks) => marks.every((m) => m === "none" || m === "normal");
-for (const scheme of ["dark"]) test("home trust band on a laptop: the six facts as plain boxes in three columns, in the band's colours", async () => {
-  const { page, context } = await open("/", { viewport: { width: 1440, height: 900 }, colorScheme: scheme });
-  const r = await page.evaluate(() => {
-    const band = document.querySelector("section.band"), sheet = band.querySelector(".sheet"), facts = band.querySelector(".facts"), ps = (el, which) => getComputedStyle(el, which);
-    const cells = [...facts.children], wrap = band.querySelector(":scope > .wrap").getBoundingClientRect();
-    return {
-      sheet: [ps(sheet).borderTopWidth, ps(sheet).backgroundColor],
-      cols: new Set(cells.map((c) => Math.round(c.getBoundingClientRect().left))).size, rows: new Set(cells.map((c) => Math.round(c.getBoundingClientRect().top))).size,
-      gap: Math.round(cells[1].getBoundingClientRect().left - cells[0].getBoundingClientRect().right),
-      borders: cells.map((c) => [ps(c).borderTopWidth, ps(c).borderRightWidth, ps(c).borderBottomWidth, ps(c).borderLeftWidth].join(" ")),
-      inside: cells.every((c) => { const b = c.getBoundingClientRect(); return b.left >= wrap.left - 1 && b.right <= wrap.right + 1; }),
-      marks: [sheet, facts, ...cells].flatMap((el) => [ps(el, "::before").content, ps(el, "::after").content]),
-      colours: { dt: ps(facts.querySelector("dt")).color, h2: ps(band.querySelector("h2")).color, dd: ps(facts.querySelector("dd")).color, intro: ps(band.querySelector(".intro")).color },
-    };
+// Built to pass a security review (2.0 boards): six facts as hairline cells in one rounded box, three columns
+// on a laptop and one on a phone.
+for (const [w, cols] of [[1440, 3], [390, 1]]) {
+  test(`home security facts at ${w}px: six facts in ${cols} column${cols > 1 ? "s" : ""}, hairline cells in one rounded box`, async () => {
+    const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
+    const r = await page.evaluate(() => {
+      const box = document.querySelector(".h-facts"), cs = getComputedStyle(box), cells = [...box.children].map((c) => c.getBoundingClientRect());
+      return { n: cells.length, cols: new Set(cells.map((c) => Math.round(c.left))).size, gap: cs.rowGap, radius: parseFloat(cs.borderTopLeftRadius), heads: [...box.querySelectorAll("h3")].map((h) => h.textContent) };
+    });
+    assert.equal(r.n, 6);
+    assert.equal(r.cols, cols);
+    assert.equal(r.gap, "1px");
+    assert.ok(r.radius > 0, "the box has square corners");
+    assert.ok(r.heads.includes("Runs offline") && r.heads.includes("Deterministic"), r.heads.join(", "));
+    await context.close();
   });
-  assert.equal(r.sheet[0], "0px", "the facts still sit in one sheet");
-  assert.deepEqual([r.cols, r.rows], [3, 2], "the facts are not three columns in two rows");
-  assert.ok(r.gap >= 12, "the boxes touch");
-  assert.ok(r.borders.every((b) => b === "1px 1px 1px 1px"), `a fact is not a box: ${r.borders}`);
-  assert.ok(r.inside, "a box reaches past the page frame");
-  assert.ok(noMarks(r.marks), `plus marks or lines are still drawn: ${r.marks}`);
-  assert.equal(r.colours.dt, r.colours.h2, "fact titles are not in the band's heading colour");
-  assert.equal(r.colours.dd, r.colours.intro, "fact text is not in the band's text colour");
-  await context.close();
-});
+}
 
-test("home setup on a laptop: Step 3's tools are three columns, each its name over its command box", async () => {
+test("home steps: the third step lists the Scan, Lineage and Diff commands, one per line", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => {
-    const runs = document.querySelector(".steps > .st-3 .runs"), lis = [...runs.children], ps = (el, which) => getComputedStyle(el, which);
-    return { cols: lis.map((li) => { const b = li.getBoundingClientRect(); return { t: Math.round(b.top), w: Math.round(b.width) }; }),
-      dividers: lis.map((li) => ps(li).borderLeftWidth), marks: [ps(runs, "::before").content, ps(runs, "::after").content],
-      cmds: lis.map((li) => { const c = li.querySelector(".cmd"), h = li.querySelector("h4"); return [ps(c).borderTopWidth, Math.round(c.getBoundingClientRect().top - h.getBoundingClientRect().bottom) >= 0]; }) };
-  });
-  assert.equal(new Set(r.cols.map((c) => c.t)).size, 1, "the tools are not on one row");
-  assert.ok(Math.max(...r.cols.map((c) => c.w)) - Math.min(...r.cols.map((c) => c.w)) <= 2, "the columns are not the same width");
-  assert.deepEqual(r.dividers, ["0px", "0px", "0px"], "lines divide the columns");
-  assert.ok(r.marks.every((m) => m === "none" || m === "normal"), "plus marks or lines are still drawn");
-  assert.deepEqual(r.cmds, [["1px", true], ["1px", true], ["1px", true]], "a command is not a box under its tool's name");
+  const r = await page.evaluate(() => { const p = document.querySelector(".h-steps > li:nth-child(3) .h-runs"); return { lines: p.innerText.split("\n").map((l) => l.trim()).filter(Boolean), h: p.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(p).lineHeight) }; });
+  assert.deepEqual(r.lines.map((l) => l.split(" ")[1]), ["scan", "lineage", "diff"]);
+  assert.equal(Math.round(r.h / r.lh), 3, "a command wraps");
   await context.close();
 });
 
@@ -430,12 +425,13 @@ for (const [w, h] of [[1440, 900], [1280, 720], [1024, 640], [820, 1100], [390, 
   });
 }
 
-for (const [w, h, size] of [[1440, 900, 68], [1280, 800, 64], [390, 844, 34]]) {
+// The headline is the boards' display size, 80px, down to 44px on a phone; the install row is on screen.
+for (const [w, h, size] of [[1440, 900, 80], [1280, 800, 80], [390, 844, 44]]) {
   test(`home hero at ${w}x${h}: the headline is ${size}px and the install row is still on screen`, async () => {
     const { page, context } = await open("/", { viewport: { width: w, height: h } });
-    const r = await page.evaluate(() => ({ fs: parseFloat(getComputedStyle(document.querySelector(".hero h1")).fontSize), install: document.querySelector(".hero .install").getBoundingClientRect().bottom }));
-    assert.ok(Math.abs(r.fs - size) <= 1, `headline is ${r.fs}px`);
-    assert.ok(r.install <= h, `install row ends at ${r.install}px on a ${h}px screen`);
+    const r = await page.evaluate(() => ({ size: parseFloat(getComputedStyle(document.querySelector(".h-title")).fontSize), bottom: document.querySelector(".h-actions").getBoundingClientRect().bottom }));
+    assert.equal(r.size, size);
+    assert.ok(r.bottom <= h, `the install row ends at ${r.bottom}px on a ${h}px screen`);
     await context.close();
   });
 }
@@ -481,24 +477,17 @@ for (const w of [320, 375, 414]) {
   });
 }
 
-for (const w of [390, 850]) {
-  test(`home at ${w}px: every section has space above and below its content, and sections meet without gaps`, async () => {
+// Sections (2.0 boards): 140px apart on a laptop and 80px on a phone; nothing in a section runs into the next.
+for (const [w, gap] of [[1440, 140], [850, 140], [390, 80]]) {
+  test(`home at ${w}px: sections are ${gap}px apart and don't overlap`, async () => {
     const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
     const r = await page.evaluate(() => {
-      const secs = [...document.querySelectorAll("main > section")];
-      const rows = secs.map((s) => {
-        const b = s.getBoundingClientRect(), inner = s.querySelector(":scope > .wrap, :scope > .tour-stick > .wrap").getBoundingClientRect();
-        return { id: s.getAttribute("aria-labelledby") ?? s.className, top: Math.round(inner.top - b.top), bottom: Math.round(b.bottom - inner.bottom), edge: [b.top, b.bottom] };
-      });
-      const foot = document.querySelector(".foot").getBoundingClientRect().top;
-      return { rows, gaps: rows.slice(1).map((r, i) => Math.round(r.edge[0] - rows[i].edge[1])), footGap: Math.round(foot - rows.at(-1).edge[1]) };
+      const secs = [...document.querySelectorAll("main > .h-sec")];
+      return { pads: secs.map((s) => getComputedStyle(s).paddingTop), overlap: secs.slice(1).map((s, i) => Math.round(s.getBoundingClientRect().top - secs[i].getBoundingClientRect().bottom)).filter((d) => d < 0) };
     });
-    for (const s of r.rows) {
-      assert.ok(s.top >= 32, `${s.id}: ${s.top}px above its content`);
-      assert.ok(s.bottom >= 32, `${s.id}: ${s.bottom}px below its content`);
-    }
-    assert.deepEqual(r.gaps, r.gaps.map(() => 0), `gaps between sections: ${r.gaps}`);
-    assert.equal(r.footGap, 0, `${r.footGap}px between the last section and the footer`);
+    assert.ok(r.pads.length >= 6, `${r.pads.length} sections`);
+    assert.deepEqual([...new Set(r.pads)], [`${gap}px`]);
+    assert.deepEqual(r.overlap, []);
     await context.close();
   });
 }
@@ -534,80 +523,58 @@ test("Scan and Diff on a laptop have no side lines", async () => {
   }
 });
 
-// The user, 8 Dec 2026: their hero fills the screen under the header, as on home.
-// Phones too (the user, 8 Dec 2026).
-test("Scan and Diff on a laptop and a phone: the hero fills the screen under the header", async () => {
-  for (const [u, viewport] of ["/scan/", "/diff/", "/lineage/"].flatMap((u) => [[u, { width: 1440, height: 900 }], [u, { width: 375, height: 812 }]])) {
-    const { page, context } = await open(u, { viewport });
-    const r = await page.evaluate(() => ({ hero: document.querySelector("main > .hero").getBoundingClientRect(), top: document.querySelector(".top").getBoundingClientRect().bottom, vh: innerHeight }));
-    assert.ok(Math.abs(r.hero.top - r.top) <= 1 && Math.abs(r.hero.bottom - r.vh) <= 2, `${u}: hero ${Math.round(r.hero.top)} to ${Math.round(r.hero.bottom)}, screen ${Math.round(r.top)} to ${r.vh}`);
+// The tool pages' hero (2.0 boards): the tool's name above a centred title, the lede and its command, then the
+// product window with that tool's own report, under the floating header.
+test("Scan, Lineage and Diff on a laptop and a phone: the hero starts under the header, then the tool's window", async () => {
+  for (const u of ["/scan/", "/lineage/", "/diff/"]) for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const { page, context } = await open(u, { viewport: { width: w, height: h } });
+    const r = await page.evaluate(() => {
+      const header = document.querySelector(".top").getBoundingClientRect().bottom, eyebrow = document.querySelector(".p-hero .tb-eyebrow").getBoundingClientRect(), win = document.querySelector(".h-stage .h-window").getBoundingClientRect(), hero = document.querySelector(".p-hero").getBoundingClientRect();
+      return { gap: Math.round(eyebrow.top - header), after: Math.round(win.top - hero.bottom), name: document.querySelector(".p-hero .tb-eyebrow").textContent.trim() };
+    });
+    assert.ok(r.gap >= 40, `${u} at ${w}px: the hero starts ${r.gap}px under the header`);
+    assert.ok(r.after >= 0 && r.after <= 40, `${u} at ${w}px: the window is ${r.after}px under the hero`);
+    assert.match(r.name, /^TrailsBI (Scan|Lineage|Diff)$/, u);
     await context.close();
   }
 });
 
-// The user, 8 Dec 2026: the title ("TrailsBI Scan traces ...") and the command centred, the title in home's hero
-// title font; no panel (the user, 8 Dec 2026).
-test("Scan and Diff on a laptop: the title and command centred", async () => {
-  const { page: home, context: hc } = await open("/", { viewport: { width: 1440, height: 900 } });
-  const title = await home.evaluate(() => { const cs = getComputedStyle(document.querySelector(".hero h1")); return [cs.fontSize, cs.fontWeight, cs.fontFamily, cs.lineHeight].join(" / "); });
-  await hc.close();
-  for (const u of ["/scan/", "/diff/", "/lineage/"]) {
+test("Scan, Lineage and Diff on a laptop: the title and command centred", async () => {
+  for (const u of ["/scan/", "/lineage/", "/diff/"]) {
     const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } });
     const r = await page.evaluate(() => {
-      const box = (el) => el.getBoundingClientRect(), mid = (b) => b.left + b.width / 2;
-      const hero = document.querySelector("main > .hero"), wrap = box(hero.querySelector(".wrap"));
-      const h1 = hero.querySelector("h1");
-      const lc = getComputedStyle(h1);
-      return { line: [lc.fontSize, lc.fontWeight, lc.fontFamily, lc.lineHeight].join(" / "), centre: mid(wrap), h1: mid(box(h1)),
-        cmd: mid(box(hero.querySelector(".install .cmd"))) };
+      const mid = document.querySelector(".p-hero").getBoundingClientRect(), c = (mid.left + mid.right) / 2;
+      const text = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+      const off = (b) => Math.round(Math.abs((b.left + b.right) / 2 - c));
+      return { title: off(text(document.querySelector(".p-title"))), cmd: off(document.querySelector(".p-cmd").getBoundingClientRect()), align: getComputedStyle(document.querySelector(".p-title")).textAlign };
     });
-    assert.equal(r.line, title, `${u}: the title is not in home's hero title font`);
-    for (const k of ["h1", "cmd"]) assert.ok(Math.abs(r[k] - r.centre) <= 2, `${u}: the ${k} is not centred (${Math.round(r[k])} vs ${Math.round(r.centre)})`);
+    assert.equal(r.align, "center", u);
+    assert.ok(r.title <= 2 && r.cmd <= 60, `${u}: title ${r.title}px, command ${r.cmd}px off centre`); // the command shares its row with Read the docs
     await context.close();
   }
 });
 
-// The user, 8 Dec 2026: the live sample report across the content width, as tall as the report, so the page
-// scrolls rather than the frame; dark like the site, even where the computer is set to light.
-test("Scan and Diff show their live sample report, as wide as the content and as tall as the report", async () => {
-  for (const u of ["/scan/", "/diff/"]) {
-    const { page, context } = await open(u, { viewport: { width: 1440, height: 900 }, colorScheme: "light" });
-    const frame = page.locator("iframe.sample-frame");
-    await frame.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => { const f = document.querySelector("iframe.sample-frame"); return f.contentDocument?.readyState === "complete" && f.dataset.fit === "true"; }, null, { timeout: 10000 });
-    const r = await page.evaluate(() => {
-      const f = document.querySelector("iframe.sample-frame"), b = f.getBoundingClientRect(), w = f.closest(".wrap"), cs = getComputedStyle(w);
-      const inner = w.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const d = f.contentDocument, notes = [...d.querySelectorAll(".note")].filter((n) => n.getClientRects().length).length;
-      return { w: b.width, inner, h: b.height, doc: d.documentElement.scrollHeight, title: d.title, bg: getComputedStyle(d.body).backgroundColor,
-        notes, bars: d.documentElement.scrollHeight > d.documentElement.clientHeight || d.documentElement.scrollWidth > d.documentElement.clientWidth || getComputedStyle(d.documentElement).overflow !== "hidden" };
-    });
-    assert.ok(Math.abs(r.w - r.inner) <= 1, `${u}: frame ${r.w}px wide, content ${r.inner}px`);
-    assert.ok(Math.abs(r.h - r.doc) <= 4, `${u}: frame ${r.h}px tall, report ${r.doc}px`); // its border
-    assert.match(r.title, /TrailsBI (Scan|Diff)/);
-    // No notes under the report and no scroll bars in the frame (the user, 8 Dec 2026).
-    assert.equal(r.notes, 0, `${u}: the report's notes still show`);
-    assert.equal(r.bars, false, `${u}: the frame can show scroll bars`);
-    const [R, G, B] = r.bg.match(/\d+/g).map(Number);
-    assert.ok(R + G + B < 120, `${u}: the report is light (${r.bg})`);
-    await context.close();
-  }
-});
-
-// The user, 8 Dec 2026: Scan and Diff snap from section to section as home does: the header holds the hero in
-// view, then each section snaps to the top; a section taller than the screen (the sample report) scrolls through.
-test("Scan and Diff on a laptop snap from section to section, as home does", async () => {
-  for (const u of ["/", "/scan/", "/diff/", "/lineage/"]) {
-    const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } });
-    const r = await page.evaluate(() => ({ type: getComputedStyle(document.documentElement).scrollSnapType, top: getComputedStyle(document.querySelector(".top")).scrollSnapAlign,
-      secs: [...document.querySelectorAll("main > section")].map((x) => [x.getAttribute("aria-labelledby") ?? x.getAttribute("aria-label"), getComputedStyle(x).scrollSnapAlign]) }));
-    assert.equal(r.type, "y mandatory", u);
-    assert.equal(r.top, "start", u);
-    // Lineage's tour too: one screen now that it plays by itself (the user, 8 Dec 2026).
-    r.secs.forEach(([name, align], i) => assert.equal(align, i === 0 ? "none" : "start", `${u}: ${name ?? "the hero"} snaps ${align}`));
-    await context.close();
-  }
-});
+// Each tool page's window shows that tool's own report, as a picture in the page's theme (screens.json).
+const screens = JSON.parse(readFileSync(new URL("../../src/_data/screens.json", import.meta.url), "utf8"));
+const productPages = JSON.parse(readFileSync(new URL("../../src/_data/productPages.json", import.meta.url), "utf8"));
+for (const scheme of ["light", "dark"]) {
+  test(`Scan, Lineage and Diff in a ${scheme} system: the window shows the tool's own report picture, as wide as the content`, async () => {
+    for (const u of ["/scan/", "/lineage/", "/diff/"]) {
+      const { page, context } = await open(u, { viewport: { width: 1440, height: 900 }, colorScheme: scheme });
+      await page.waitForFunction(() => [...document.querySelectorAll(".h-stage img")].some((i) => i.getBoundingClientRect().height > 0 && i.complete && i.naturalWidth > 0));
+      const r = await page.evaluate(() => {
+        const shown = [...document.querySelectorAll(".h-stage img")].filter((i) => i.getBoundingClientRect().height > 0);
+        const win = document.querySelector(".h-stage .h-window").getBoundingClientRect(), stage = document.querySelector(".h-stage"), pad = parseFloat(getComputedStyle(stage).paddingLeft);
+        return { n: shown.length, src: shown[0]?.getAttribute("src"), dark: shown[0]?.classList.contains("shot-dark"), w: Math.round(win.width), room: Math.round(Math.min(1200, stage.clientWidth - 2 * pad)) };
+      });
+      assert.equal(r.n, 1, `${u}: ${r.n} pictures show`);
+      const want = screens[productPages[u.replaceAll("/", "")].window][scheme];
+      assert.equal(r.src, want, `${u}: the picture is ${r.src}`);
+      assert.ok(Math.abs(r.w - r.room) <= 1, `${u}: the window is ${r.w}px of ${r.room}`);
+      await context.close();
+    }
+  });
+}
 
 // Reports from TrailsBI 1.8.0 and earlier link to /#visual, later ones to /lineage/#visual. The embed section
 // is hidden for now (the user, 8 Dec 2026), so both open the visual's own page, at its setup.
@@ -621,15 +588,17 @@ test("old #visual links open the visual's page at its setup", async () => {
 });
 
 // The user, 8 Dec 2026: on a tool's page the three steps sit in one row.
-test("Scan and Diff on a laptop: the three setup steps in one row", async () => {
+test("Scan, Lineage and Diff on a laptop: the three setup steps in one row, the third with the tool's command", async () => {
   for (const u of ["/scan/", "/diff/", "/lineage/"]) {
     const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } });
-    const tops = await page.evaluate(() => [...document.querySelectorAll(".steps.setup > li")].map((l) => Math.round(l.getBoundingClientRect().top)));
-    assert.equal(tops.length, 3);
-    assert.ok(tops.every((t) => t === tops[0]), `${u}: steps at ${tops}`);
+    const r = await page.evaluate(() => ({ tops: [...document.querySelectorAll(".h-steps > li")].map((l) => Math.round(l.getBoundingClientRect().top)), run: document.querySelector(".h-steps > li:nth-child(3) code")?.textContent.replace(/\s+/g, " ").trim() }));
+    assert.equal(r.tops.length, 3);
+    assert.ok(r.tops.every((t) => t === r.tops[0]), `${u}: steps at ${r.tops}`);
+    assert.ok(r.run?.startsWith(`trailsbi ${u.replaceAll("/", "")} `), `${u}: step 3 runs ${r.run}`);
     await context.close();
   }
 });
+
 // On a phone they stack, as on home (the user, 8 Dec 2026: three thin columns at 440px).
 test("Scan and Diff on a phone: the setup steps stack in one column", async () => {
   for (const u of ["/scan/", "/diff/", "/lineage/"]) {
@@ -640,7 +609,8 @@ test("Scan and Diff on a phone: the setup steps stack in one column", async () =
   }
 });
 
-// The user, 8 Dec 2026: a copy icon in place of the word "Copy", on every page; screen readers still hear "Copy".
+// The user, 8 Dec 2026: a copy icon in place of the word "Copy", on every page; screen readers hear "Copy",
+// or on home's hero "Copy install command".
 test("every Copy button is an icon, a square, labelled Copy", async () => {
   for (const u of ["/", "/scan/", "/setup/", "/support/", "/docs/diff/"]) {
     const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } });
@@ -649,23 +619,27 @@ test("every Copy button is an icon, a square, labelled Copy", async () => {
     for (const b of r) {
       assert.equal(b.text, "", `${u}: the button still has a word`);
       assert.ok(b.svg, `${u}: no icon`);
-      assert.equal(b.label, "Copy");
+      assert.match(b.label, /^Copy( install command)?$/);
       if (b.w) assert.equal(b.w, b.h, `${u}: the button is ${b.w}x${b.h}`);
     }
     await context.close();
   }
 });
 
-
-// Also Check sits as far under its heading as the setup steps under their line (the user, 9 Dec 2026).
-test("Scan, Lineage and Diff on a laptop: the Also Check cards are as far under their heading as the setup steps under their intro", async () => {
+// Also check (2.0 boards): the other two tools as boxes with their logo and name, in a row on a laptop, each
+// one link to its page.
+test("Scan, Lineage and Diff on a laptop: Also check shows the other two tools, side by side, each one link", async () => {
   for (const u of ["/scan/", "/lineage/", "/diff/"]) {
     const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } });
-    const r = await page.evaluate(() => {
-      const gap = (a, c) => Math.round(document.querySelector(c).getBoundingClientRect().top - document.querySelector(a).getBoundingClientRect().bottom);
-      return { also: gap("#also-h", ".also-grid"), steps: gap("#steps-h + .intro", "[aria-labelledby=steps-h] .steps") };
-    });
-    assert.equal(r.also, r.steps, `${u}: Also Check cards ${r.also}px under the heading, the steps ${r.steps}px under their intro`);
+    const r = await page.evaluate(() => [...document.querySelectorAll(".p-also > a.p-also-card")].map((a) => ({ href: a.getAttribute("href"), top: Math.round(a.getBoundingClientRect().top), logo: !!a.querySelector(".h-logo svg") })));
+    const others = ["/scan/", "/lineage/", "/diff/"].filter((x) => x !== u);
+    assert.deepEqual(r.map((a) => a.href), others, u);
+    assert.ok(r.every((a) => a.top === r[0].top && a.logo), `${u}: ${JSON.stringify(r)}`);
+    const card = page.locator(`.p-also > a[href="${others[0]}"]`);
+    await card.scrollIntoViewIfNeeded();
+    const box = await card.boundingBox();
+    await page.mouse.click(box.x + box.width - 16, box.y + box.height - 12);
+    await page.waitForURL(`**${others[0]}`);
     await context.close();
   }
 });
@@ -680,58 +654,49 @@ test("Questions have no dividers, on the tool pages and everywhere else", async 
   }
 });
 
-// The header's current page is underlined in teal (the user, 9 Dec 2026).
-test("header: the current page's link has a teal underline, the others none, not even on hover", async () => {
+// The 2.0 top bar (boards): the current page's link is in the emphasis colour, the others in the body colour,
+// none underlined, not even on hover.
+test("header: the current page's link stands out in the emphasis colour, no link is underlined, not even on hover", async () => {
   for (const u of ["/lineage/", "/docs/", "/blog/"]) {
     const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } });
-    const r = await page.evaluate(() => {
-      const teal = getComputedStyle(document.documentElement).getPropertyValue("--teal").trim();
-      const probe = document.createElement("i"); probe.style.color = teal; document.body.append(probe);
-      const tealRgb = getComputedStyle(probe).color; probe.remove();
-      return [...document.querySelectorAll(".top nav a, .top .gh")].map((a) => {
-        const cs = getComputedStyle(a);
-        return { cur: a.getAttribute("aria-current") === "page", line: cs.textDecorationLine.includes("underline"), teal: cs.textDecorationColor === tealRgb, thick: cs.textDecorationThickness };
-      });
-    });
-    const cur = r.filter((x) => x.cur);
+    const look = () => page.evaluate(() => [...document.querySelectorAll(".top .tb-topnav__links a, .top .gh")].map((a) => {
+      const cs = getComputedStyle(a); return { href: a.getAttribute("href"), cur: a.getAttribute("aria-current") === "page", line: cs.textDecorationLine.includes("underline"), color: cs.color };
+    }));
+    const r = await look();
+    const cur = r.filter((x) => x.cur), rest = r.filter((x) => !x.cur);
     assert.equal(cur.length, 1, `${u}: no single current link`);
-    assert.ok(cur[0].line && cur[0].teal && cur[0].thick === "2px", `${u}: the current link is not underlined in teal: ${JSON.stringify(cur[0])}`);
-    assert.ok(r.filter((x) => !x.cur).every((x) => !x.line), `${u}: another link is underlined`);
-    // Hover underlines nothing (the user, 9 Dec 2026).
-    const other = page.locator('.top nav a:not([aria-current="page"])').first();
+    assert.ok(rest.every((x) => x.color !== cur[0].color), `${u}: another link looks current`);
+    assert.ok(r.every((x) => !x.line), `${u}: a link is underlined`);
+    const other = page.locator(`.top .tb-topnav__links a[href="${rest[0].href}"]`);
     await other.hover();
-    assert.equal(await other.evaluate((a) => getComputedStyle(a).textDecorationLine), "none", `${u}: hover underlines a link`);
+    await page.waitForTimeout(200);
+    const hovered = (await look()).find((x) => x.href === rest[0].href);
+    assert.equal(hovered.line, false, `${u}: hover underlines ${rest[0].href}`);
     await context.close();
   }
 });
 
-// The Scan title's found words (the user, 9 Dec 2026: mockup C): a 3px teal stroke under each; on hover the
-// stroke rises to fill the word and the word turns dark.
-test("/scan/ title: the found words have a teal stroke under them that fills the word on hover", async () => {
-  const { page, context } = await open("/scan/", { viewport: { width: 1440, height: 900 } });
-  const st = (i) => page.evaluate((i) => {
-    const s = document.querySelectorAll(".hero h1 .find")[i], cs = getComputedStyle(s), b = getComputedStyle(s, "::before");
-    const a = getComputedStyle(s, "::after");
-    return { stroke: a.height + " " + a.backgroundColor, color: cs.color, fill: b.transform, bg: b.backgroundColor };
-  }, i);
-  const rest = await st(1);
-  assert.match(rest.stroke, /^3px rgb/);
-  assert.equal(rest.fill, "matrix(1, 0, 0, 0, 0, 0)", "the fill shows at rest");
-  const box = await page.locator(".hero h1 .find").nth(1).boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForTimeout(600);
-  const on = await st(1);
-  assert.equal(on.fill, "matrix(1, 0, 0, 1, 0, 0)", "the fill does not rise on hover");
-  assert.notEqual(on.color, rest.color, "the word does not turn dark");
-  assert.equal((await st(0)).fill, "matrix(1, 0, 0, 0, 0, 0)", "another word fills too");
-  await context.close();
-});
+// The tool pages' titles (2.0 boards): the display face at 72px on a laptop, 44px on a phone, centred, at most
+// two lines on a laptop, in the emphasis colour.
+for (const [w, size, most] of [[1440, 72, 2], [390, 44, 6]]) {
+  test(`Scan, Lineage and Diff titles at ${w}px: ${size}px, centred, at most ${most} lines`, async () => {
+    for (const u of ["/scan/", "/lineage/", "/diff/"]) {
+      const { page, context } = await open(u, { viewport: { width: w, height: 900 } });
+      const r = await page.evaluate(() => { const h = document.querySelector(".p-title"), cs = getComputedStyle(h), b = h.getBoundingClientRect(); return { size: parseFloat(cs.fontSize), lines: Math.round(b.height / parseFloat(cs.lineHeight)), align: cs.textAlign, face: cs.fontFamily }; });
+      assert.equal(r.size, size, u);
+      assert.ok(r.lines <= most, `${u}: ${r.lines} lines`);
+      assert.equal(r.align, "center", u);
+      assert.match(r.face, /Plus Jakarta Sans/, u);
+      await context.close();
+    }
+  });
+}
 
-// A comma after a found word stays on the word's line (seen 9 Dec 2026: ", keys" began a line at 1440px).
+// A comma or full stop never begins a line of a tool page's title (seen 9 Dec 2026: ", keys" began a line at 1440px).
 for (const u of ["/scan/", "/lineage/", "/diff/"]) for (const w of [1440, 1280, 1024, 390]) test(`${u} title at ${w}px: no line starts with a comma`, async () => {
   const { page, context } = await open(u, { viewport: { width: w, height: 900 } });
   const bad = await page.evaluate(() => {
-    const h1 = document.querySelector(".hero h1"), out = [];
+    const h1 = document.querySelector(".p-title"), out = [];
     const walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode());) for (let i = 0; i < n.data.length; i++) {
       if (!/[,.]/.test(n.data[i])) continue;
@@ -742,22 +707,6 @@ for (const u of ["/scan/", "/lineage/", "/diff/"]) for (const w of [1440, 1280, 
     return out;
   });
   assert.deepEqual(bad, [], "a comma or full stop begins a line");
-  await context.close();
-});
-
-// The fill hugs the letters and the stroke sits close under them (the user, 9 Dec 2026: "too much padding").
-for (const u of ["/scan/", "/lineage/", "/diff/"]) test(`${u} title: the found words' fill box is compact, its stroke at its bottom`, async () => {
-  const { page, context } = await open(u, { viewport: { width: 1440, height: 900 } });
-  const r = await page.evaluate(() => {
-    const s = document.querySelector(".hero h1 .find"), box = s.getBoundingClientRect(), fs = parseFloat(getComputedStyle(s).fontSize);
-    const px = (el, side) => parseFloat(getComputedStyle(s, el)[side]);
-    const fillTop = box.top + px("::before", "top"), fillBottom = box.bottom - px("::before", "bottom");
-    const strokeBottom = box.bottom - px("::after", "bottom");
-    return { fill: (fillBottom - fillTop) / fs, gap: Math.abs(strokeBottom - fillBottom), stroke: getComputedStyle(s, "::after").height };
-  });
-  assert.ok(r.fill <= 0.95, `the fill is ${r.fill.toFixed(2)}em tall`);
-  assert.equal(r.stroke, "3px");
-  assert.ok(r.gap < 1, `the stroke is ${r.gap}px off the fill's bottom`);
   await context.close();
 });
 

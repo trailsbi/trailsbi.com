@@ -119,13 +119,15 @@
       s.removeAllRanges();
       s.addRange(r);
     }
-    // A teal tick in place of the icon (components.css); the button keeps its size, and a screen
+    // A tick in place of the icon (components.css): teal, or the install box's own text colour on home; the button keeps its size, and a screen
     // reader hears "Copied".
+    // Its own label comes back after, like "Copy install command" on home.
     function copied() {
       clearTimeout(cp.copiedTimer);
+      if (!cp.hasAttribute("data-label")) cp.setAttribute("data-label", cp.getAttribute("aria-label") || "Copy");
       cp.classList.add("done");
       cp.setAttribute("aria-label", "Copied");
-      cp.copiedTimer = setTimeout(function () { cp.classList.remove("done"); cp.setAttribute("aria-label", "Copy"); }, 1500);
+      cp.copiedTimer = setTimeout(function () { cp.classList.remove("done"); cp.setAttribute("aria-label", cp.getAttribute("data-label")); }, 1500);
     }
     try {
       navigator.clipboard.writeText(text).then(copied, select);
