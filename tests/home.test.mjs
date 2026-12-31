@@ -56,12 +56,12 @@ test("the Diff first line on home is the real run's", () => {
   assert.ok(live.diff.lines.some((l) => norm(l.text) === first), first);
 });
 
-test("the MCP tools and registry name are the tool's own", (t) => {
-  assert.deepEqual(home().querySelectorAll(".h-tools code").map((c) => c.text), mcp.tools);
+// 1 Jan 2027: the MCP card names no tools and has no example answer; Set it up stands alone under it.
+test("the MCP card lists no tools, there is no example answer, and the registry name is the tool's own", (t) => {
+  assert.equal(home().querySelectorAll(".h-tools, .h-chat").length, 0);
+  assert.ok(home().querySelector(".h-mcp-more > .h-setup"), "Set it up in Claude Code is missing");
   const server = join(TOOL, "src", "trailsbi", "mcp_server.py");
   if (!existsSync(server)) return t.skip("no tool checkout");
-  const src = readFileSync(server, "utf8");
-  for (const name of mcp.tools) assert.ok(src.includes(`"${name}"`), `${name} is not an MCP tool`);
   assert.equal(JSON.parse(readFileSync(join(TOOL, "server.json"), "utf8")).name, mcp.registry);
 });
 

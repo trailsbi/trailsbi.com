@@ -151,7 +151,6 @@ bodyClass: home
     <span class="h-dash" aria-hidden="true"></span>
     <div class="h-mcp-server">
       <p class="h-mcp-name"><span class="h-logo">{% include "partials/logo.svg.njk" %}</span><span class="h-mcp-tag">MCP</span></p>
-      <ul class="h-tools">{% for t in mcp.tools %}<li><code>{{ t }}</code></li>{% endfor %}</ul>
       <p class="h-small">Runs on your machine, over standard input and output.</p>
     </div>
     <span class="h-dash" aria-hidden="true"></span>
@@ -163,12 +162,6 @@ bodyClass: home
     </div>
   </div>
   <div class="h-mcp-more">
-    <div class="h-chat">
-      <p class="h-ask">I rewrote Total Sales. What will show different numbers?</p>
-      <p class="h-call"><code>trailsbi_diff</code> called on Shop.pbip</p>
-      <p>Nothing breaks. 3 visuals on 2 pages may show different numbers: the Table on Detail, and the Card and Clustered column chart on Overview.</p>
-      <p class="h-small">An example answer, from the Shop test project.</p>
-    </div>
     <div class="h-setup">
       <p class="h-setup-h">Set it up in Claude Code</p>
       {{ cmd("cmd-mcp", "claude mcp add --scope user trailsbi -- python -m trailsbi mcp", wrap=true) }}

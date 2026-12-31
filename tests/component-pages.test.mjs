@@ -36,7 +36,7 @@ test("each component has its page, with the 2.0 boards' headline, its command, i
     assert.ok(exists(url), `${url} is missing`);
     const doc = page(url);
     assert.equal(doc.querySelector("h1").text.trim(), pages2[c.slug].h1, url);
-    assert.equal(doc.querySelector("main .tb-eyebrow").text.trim(), c.name, url);
+    assert.equal(doc.querySelector("main .p-hero .tb-eyebrow"), null, `${url}: the hero has its old label`); // gone, 1 Jan 2027
     assert.equal(doc.querySelector("title").text, c.title, url);
     assert.equal(doc.querySelector('meta[name="description"]').getAttribute("content"), c.description, url);
     assert.equal(doc.querySelector(".p-hero .p-cmd code").text, pages2[c.slug].command, url);

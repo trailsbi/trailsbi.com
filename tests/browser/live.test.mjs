@@ -26,9 +26,9 @@ test("with reduced motion, html has no .motion class and titles are sharp", asyn
   }
 });
 
-// Home and the tool pages have no motion in 2.0, so this is checked on Samples, a page that still plays.
+// Home and the tool pages have no motion in 2.0, so this is checked on a sample's Lineage page, whose diagram dots still move.
 test("turning reduced motion on while a live page is open removes .motion", async () => {
-  const { page, context } = await open("/samples/");
+  const { page, context } = await open("/samples/human-resources/lineage/");
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains("motion")), true);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForFunction(() => !document.documentElement.classList.contains("motion"), null, { timeout: 5000 }).catch(() => {});
