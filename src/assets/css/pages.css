@@ -613,6 +613,7 @@
 /* The Samples page ends with the homepage's design partner band (v2/band.njk, 31 Dec), with the page's text
    styles kept off it. */
 .samples-band { margin: 56px 0 0; }
-.samples-band .tb-band h2 { margin: 0; }
+.samples-page .samples-band .tb-band h2 { margin: 0; max-width: none; font: 800 clamp(30px, 4vw, 44px)/1.1 var(--tb-font-display); letter-spacing: -0.03em; color: var(--tb-text-inverted); }
+.samples-page .samples-band .tb-band p { margin: 14px 0 0; max-width: 600px; font-size: 18px; line-height: 1.5; color: var(--tb-text-inverted-subtle); }
 .samples-band .tb-band a { text-decoration: none; }
 .samples-band .h-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }   /* as in v2.css, which this page does not load */
