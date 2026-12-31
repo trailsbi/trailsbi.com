@@ -2429,9 +2429,9 @@ h1.tb-appbar__project{ margin: 0 0 0 10px; line-height: 1.3; letter-spacing: 0 }
 #tab-set .tb-settings{ background: var(--tb-surface) }
 .tb-settings__inner[hidden]{ display: none }
 /* The gear in a view's toolbar: 36px, like the toolbar's other controls. */
-.toolbar .setgear{ width: var(--tb-control-height); height: var(--tb-control-height); color: var(--tb-text-subtle) }
-.toolbar .setgear:hover{ background: var(--tb-surface-emphasis); color: var(--tb-text-emphasis) }
-.toolbar .setgear .ic{ stroke-width: var(--tb-icon-stroke) }
+/* View options (31 Dec): a default button with the eye and its label; the label goes on phones. */
+.toolbar .viewopts{ gap: 6px; font-size: var(--tb-ui-s-size); box-shadow: 0 1px 2px rgba(0,0,0,.05) }
+.toolbar .viewopts .ic{ stroke-width: var(--tb-icon-stroke) }
 /* While Settings is open, the sidebar is its nav on wide screens: "Back to" the view, Overview and the groups.
    With the icons-only rail (860px and under) the rail keeps the views, with Settings marked current. */
 .rail.setting > .tb-nav:not(.tb-setnav), .rail.setting > .tb-sidebar__spacer{ display: none }
@@ -3370,7 +3370,7 @@ svg.focusing .wi:is(.up, .down):not(.focus) .box{ stroke: var(--tb-text-subtle);
       <button class="tbtn tb-sort__btn" id="mdSortBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="mdSortPop" title="Which tables come first"></button>
       <div class="pop tb-sortmenu" id="mdSortPop" role="menu" aria-label="Sort by" hidden></div>
     </div>
-    <button class="tb-btn tb-btn--icon setgear" id="setBtn" type="button" title="Settings for this view" aria-label="Settings for this view"><span class="seg-ic" data-icon="ui_gear" data-size="16"></span></button>
+    <button class="tb-btn tb-btn--phone-icon viewopts" id="setBtn" type="button" title="Opens Lineage in Settings" aria-label="View options, opens Lineage in Settings"><span class="seg-ic" data-icon="ui_eye" data-size="16"></span><span class="tb-btn__label">View options</span></button>
     <div class="glocal" id="gLocalBox" role="group" aria-label="Local graph" hidden>
       <label title="Show only what is around the selected item"><input type="checkbox" id="gLocal"> Local</label>
       <div class="seg" id="gDepthSeg" role="group" aria-label="Steps from the selected item">
@@ -3723,8 +3723,13 @@ function switchTab(name) {
   $("wsTypes").hidden = !onWs;
   $("types").hidden = !onGraph;
   $("mdSortBox").hidden = !onModel || state.mdMode === "diagram";
-  // The gear opens this view's Settings page (the design system's Settings): Summary has none.
+  // View options opens this view's Settings page (the design system's Settings): Summary has none.
   $("setBtn").hidden = !(onGraph || onWs || onModel || onRules || (onRep && D.pages.length));
+  if (typeof SET_FOR_VIEW !== "undefined" && SET_FOR_VIEW[name]) {
+    var setTip = "Opens " + SET_PAGES[SET_FOR_VIEW[name]][0] + " in Settings";
+    $("setBtn").title = setTip;
+    $("setBtn").setAttribute("aria-label", "View options, " + setTip.charAt(0).toLowerCase() + setTip.slice(1));
+  }
   $("mdModeSeg").hidden = !onModel;
   $("ruleModeSeg").hidden = !onRules;
   if (onRules) { buildHealth(); buildAI(); }
