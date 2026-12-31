@@ -3,7 +3,7 @@ layout: layouts/page.njk
 permalink: /samples/
 title: Sample reports from Microsoft, analysed with TrailsBI
 description: TrailsBI pages built from Microsoft's public Power BI sample reports. Open each one in your browser, with every view and what TrailsBI found in it.
-extraCss: [pages.css, live.css]
+extraCss: [pages.css, live.css, v2.css]
 livePage: true
 bodyClass: samples-page no-frame
 breadcrumbs: [{ name: Samples, url: /samples/ }]
@@ -30,6 +30,5 @@ breadcrumbs: [{ name: Samples, url: /samples/ }]
 {{ feature(s) }}
 {%- endfor %}
 
-<div class="card note box-note">
-  <p><strong>Want this on your own Power BI?</strong> Design partners run TrailsBI on their own projects with the TrailsBI Team, and shape what it does next. <a href="/design-partners/">Become a design partner</a></p>
-</div>
+{#- The homepage's design partner band, not a box of its own (the user, 31 Dec 2026). #}
+{% set bandClick = "book-call-samples" %}{% set bandClass = "samples-band" %}{% include "v2/band.njk" %}

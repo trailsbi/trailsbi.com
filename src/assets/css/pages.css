@@ -609,3 +609,9 @@
 .more-facts summary { cursor: pointer; width: fit-content; color: var(--link); font-size: 15px; font-weight: 600; }
 .more-facts[open] summary { margin-bottom: 8px; }
 .more-facts :is(ul, p) { font-size: 15.5px; }
+
+/* The Samples page ends with the homepage's design partner band (v2/band.njk, 31 Dec), with the page's text
+   styles kept off it. */
+.samples-band { margin: 56px 0 0; }
+.samples-band .tb-band h2 { margin: 0; }
+.samples-band .tb-band a { text-decoration: none; }

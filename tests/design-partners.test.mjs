@@ -84,6 +84,15 @@ test("home ends with the ask: a call to book and the design partners page", () =
   assert.ok(sec.querySelector('a[href="/design-partners/"]'));
 });
 
+// Samples ends with the homepage's band, not a gray box of its own (the user, 31 Dec 2026).
+test("the samples page ends with the homepage's design partner band", () => {
+  const band = page("/samples/").querySelector("main .samples-band .tb-band");
+  assert.ok(band, "no band");
+  assert.equal(band.querySelector("h2").text, "Bring the Power BI task you dread.");
+  assert.ok(band.querySelector(`a.tb-btn[href="${BOOK}"]`) && band.querySelector('a.tb-btn[href="/design-partners/"]'));
+  assert.doesNotMatch(page("/samples/").querySelector("main").text, /Want this on your own Power BI/);
+});
+
 test("every article, doc and the samples page link to the design partners page, without a number", () => {
   const want = pages().filter((u) => /^\/(blog|docs|problems)\/./.test(u) || u === "/samples/");
   const missing = want.filter((u) => {
