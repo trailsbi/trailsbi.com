@@ -35,6 +35,8 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy(p);
   }
   eleventyConfig.addPassthroughCopy("src/samples/img");
+  // Microsoft's Competitive Marketing Analysis sample as a Power BI project, for the AI agent install steps (1 Jan 2027).
+  eleventyConfig.addPassthroughCopy("src/samples/competitive-marketing-analysis.zip");
 
   // Drafts are built only with DRAFTS=1, so they never reach the live site.
   eleventyConfig.addPreprocessor("drafts", "*", (data) => {

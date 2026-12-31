@@ -73,7 +73,8 @@ const VIEWS = {
   ai: async (p) => { await tab(p, "ai"); },
   summary: async (p) => { await tab(p, "sum"); },
   cards: async (p) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dDetailed"); await find(p, "Sales TY"); await press(p, "#sideHide"); },
-  mono: async (p) => { await p.evaluate(() => setIcons("mono")); await sleep(p, 300); await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await find(p, "Total Sales Var"); await press(p, "#sideHide"); },
+  // Mono through the page's saved Appearance (trailsbi.icons), read when the page loads; taken off again after.
+  mono: async (p) => { await p.evaluate(() => localStorage.setItem("trailsbi.icons", "mono")); await p.reload({ waitUntil: "networkidle" }); await p.evaluate((t) => document.documentElement.setAttribute("data-theme", t), p.__theme); await sleep(p, 600); await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await find(p, "Sales LY"); await press(p, "#sideHide"); },
 };
 
 const server = await startServer(0);
@@ -105,8 +106,10 @@ try {
         if (theme === "dark" && !DARK.has(name)) continue;
         const p = await open(ctx, id, theme);
         try {
+          p.__theme = theme;
           await go(p, k);
           await snap(p, theme === "dark" ? `${name}-dark` : name);
+          await p.evaluate(() => localStorage.removeItem("trailsbi.icons"));
           if (theme === "light") facts[name] = await text(p);
         } catch (e) { console.log(`  ${name}: ${e.message.split("\n")[0]}`); }
         await p.close();
