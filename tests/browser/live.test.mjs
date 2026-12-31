@@ -1,5 +1,5 @@
 // Motion on the site. In 1.9 home and the tool pages had the particle field, the tools tabs and playing
-// panels; 2.0 shows still pictures there, and the other live pages keep their hover dots (live-cards.test.mjs).
+// panels; 2.0 shows still pictures there, and no page has the old hover dots (live-cards.test.mjs).
 // Everything works without JavaScript and with reduced motion (spec: 2026-12-02-live-site-design.md, 4-7).
 import { test } from "node:test";
 import assert from "node:assert/strict";

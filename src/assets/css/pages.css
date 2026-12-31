@@ -139,21 +139,15 @@
 /* Trust band: the six facts on a review sheet, with a large grey shield behind its top-right corner. */
 .band .sheet-wrap { position: relative; margin-top: 44px; }
 .band .sheet-shield { position: absolute; z-index: 0; right: 36px; top: -166px; width: 240px; height: 240px; fill: none; stroke: var(--band-line); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-/* The same shield drawn with dots by live.js (the user, 4 Dec 2026), in its place; the line shield stays for
-   no JavaScript and print. */
-.band .sheet-dots { position: absolute; z-index: 0; right: 36px; top: -166px; width: 240px; height: 240px; pointer-events: none; --dot: var(--on-band-muted); --dot-hi: var(--teal); }
-.band .sheet-wrap.dotted .sheet-shield { visibility: hidden; }
-@media print { .band .sheet-dots { display: none; } .band .sheet-wrap.dotted .sheet-shield { visibility: visible; } }
 /* The six facts: plain boxes like the command boxes (no sheet around them, no plus marks, no lines out
    to the frame), in the band's colours; the shield peeks out behind the top row. */
 .band .sheet { position: relative; z-index: 1; }
 .band .facts > div { padding: 24px 26px; }
-/* Every card on home turns teal at the edge on hover and keeps its background; live.js adds the dots. */
 .band .facts dt { color: var(--on-band-strong); }
 .band .facts dd { color: var(--on-band-muted); }
 .facts dt { margin-bottom: 6px; color: var(--ink); font: 600 18px var(--sans); }
 .facts dd { margin: 0; color: var(--ink-2); font-size: 15.5px; }
-@media (max-width: 860px) { .band .facts > div { padding: 22px; } .band :is(.sheet-shield, .sheet-dots) { display: none; } }
+@media (max-width: 860px) { .band .facts > div { padding: 22px; } .band .sheet-shield { display: none; } }
 
 .visual { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end; }
 .sec .visual .intro { margin-bottom: 12px; }
@@ -518,7 +512,7 @@
 .also-grid > li { padding: 0; }
 .also-grid > li > a { display: block; height: 100%; box-sizing: border-box; padding: 28px; color: inherit; text-decoration: none; }
 .also-grid .tool-h { margin: 0 0 14px; font-size: 30px; }
-.also-grid .tool-h + p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; } /* with the dots (live.js), as on home's cards (the user, 8 Dec 2026) */
+.also-grid .tool-h + p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
 .parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
 .parts li { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-top: 1px solid var(--line); }
 .parts a, .parts strong { color: var(--ink); font: 600 18px/1.3 var(--sans); }
@@ -534,7 +528,7 @@
    Articles (the user, 9 Dec 2026): the latest article on its own, its text on the left and the developer
    quote it answers on the right; the next four as cards, two to a row; the rest as rows under "More
    articles": date | question and lede | Read. Hairline boxes like Also Check; the whole box is the link,
-   and hover gives the teal border and the dots (live.js). One column on phones. */
+   and hover darkens the card's edge. One column on phones. */
 :is(.articles, .samples-page, .box-page) .prose > .lede { max-width: 40em; margin-bottom: 40px; }
 .post-feature > a, .post-cards > li > a, .post-rows > li > a { color: inherit; text-decoration: none; }
 .prose :is(.post-cards, .post-rows) > li, .prose .post-foot { max-width: none; }
@@ -547,8 +541,6 @@
 .prose .post-text h2 { margin: 18px 0 12px; font-size: 34px; line-height: 1.15; }
 .prose .post-text .lede { margin: 0 0 24px; font-size: 17px; }
 .post-text .meta-line { margin: 0; }
-/* The hover dots stay in the text part, by the quote, rather than behind the quote (the user, 9 Dec 2026). */
-.post-feature:not(.solo).has-dots > .dots { right: calc(5 / 12 * 100%); width: 36%; }
 .post-q { display: flex; flex-direction: column; justify-content: center; padding: 40px; border-left: 1px solid var(--line); background: var(--paper); }
 .post-q .quote { margin: 0; padding: 0; border: 0; }
 .post-q .quote p { margin: 0; color: var(--ink); font-size: 20px; line-height: 1.45; }
@@ -597,7 +589,6 @@
 .box-note { margin: 24px 0 0; padding: 28px; }
 @media (max-width: 859px) {
   .post-feature > :is(a, .post-in), .post-cards, .box-cards, .box-cards.first-wide { grid-template-columns: minmax(0, 1fr); }
-  .post-feature:not(.solo).has-dots > .dots { display: none; }
   :is(.post-q, .post-shot) { border-left: 0; border-top: 1px solid var(--line); }
   .post-text, .post-q, .post-shot { padding: 28px; }
   .prose .post-text h2 { font-size: 28px; }

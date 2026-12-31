@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { page, pages } from "./helpers.mjs";
 
-const LIVE = ["/blog/", "/samples/", "/feedback/", "/design-partners/", "/support/", "/changelog/", "/problems/"]; // not home or the tool pages since 2.0 (they show pictures, not panels); Problems (the user, 10 Dec 2026), Articles, Samples and a sample's Lineage views, Feedback, Design partners, Support and Changelog: hover dots (the user, 9 Dec 2026)
+const LIVE = []; // since 2.0 only the samples' Lineage pages: their diagram's moving dots. The cards' hover dots went on 1 Jan 2027 (the user: "these dots are from old design").
 
 test("live.js and init.js load only on the live pages", () => {
   for (const u of pages()) {

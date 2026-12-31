@@ -4,7 +4,6 @@ title: Support for TrailsBI
 description: Get help with TrailsBI, the offline lineage and model health tool for Power BI projects. Report a problem, ask for a feature, or contact us privately.
 permalink: /support/
 extraCss: [pages.css, live.css]
-livePage: true
 bodyClass: box-page no-frame
 ---
 <h1>Get support</h1>

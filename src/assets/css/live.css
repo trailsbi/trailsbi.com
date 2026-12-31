@@ -15,11 +15,6 @@ html.motion.live-on .live-pause { display: inline-block; }
 .live-term .k-sum { color: var(--ink); font-weight: 600; }
 .live-term .k-find, .live-term .k-break { color: var(--bad); }
 
-/* The dot field behind the home hero: drawn by live.js only while it is on screen and motion is
-   wanted. Without it the canvas stays empty and the CSS glow alone remains. */
-.hero .field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.hero:has(.field) > .wrap { position: relative; z-index: 1; }
-
 /* Playing: lines and layers wait unseen until live.js marks them .on; the command types itself.
    Only under html.motion, so without JavaScript or with reduced motion the panel shows in full. */
 html.motion .live-panel.play :is(.ln, .grp, .focus):not(.on) { opacity: 0; }
@@ -99,20 +94,9 @@ html.motion.live-on .qstack.stacked + .q-dots { display: flex; }
   html.motion .qstack.stacked > li { grid-area: auto; opacity: 1; transform: none; transition: none; }
   html.motion .qstack.stacked > li .quote { opacity: 1; }
   html.motion .qstack.stacked mark.hl .w:not(.on) { background-color: color-mix(in srgb, var(--teal) 30%, var(--paper-2)); }
-  .live-pause, .live-html, .hero .field, .q-dots { display: none; }
+  .live-pause, .live-html, .q-dots { display: none; }
 }
 
-/* Question, setup and security cards on home: the field of small dots that fades in on hover, drawn by
-   live.js in the theme's muted grey and teal. The card's own content sits above it. Every rule is
-   scoped to .has-dots: the Lineage diagram's dot layer is also .dots and must stay visible. */
-.has-dots { position: relative; }
-.has-dots > :not(.dots, .vh) { position: relative; z-index: 1; }
-.has-dots > .dots {
-  position: absolute; right: 0; bottom: 0; z-index: 0; width: 62%; height: 78%;
-  pointer-events: none; opacity: 0; transition: opacity .35s ease;
-  --dot: var(--muted); --dot-hi: var(--teal);
-}
-.band .has-dots > .dots { --dot: var(--on-band-muted); }
-.has-dots:hover > .dots { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .has-dots > .dots { transition: none; } }
-@media print { .dots { display: none; } }
+/* 2.0 (1 Jan 2027): cards have no hover dots, the hero no dot field and the security shield no dots; a
+   card's hover only darkens its edge (design system patterns). */
+@media print { .tree .dots { display: none; } }

@@ -4,13 +4,12 @@ permalink: /problems/
 title: Power BI problems TrailsBI answers
 description: The Power BI lineage, cleanup, rename and documentation questions people keep asking, each answered with the steps, the limits and the sources.
 extraCss: [pages.css, live.css]
-livePage: true
 bodyClass: problems-page no-frame
 breadcrumbs: []
 ---
 {#- The questions, laid out like the Samples page (the user, 10 Dec 2026): each in its own wide box, the
     question, its answer and a link on the left, the article's product screenshot on the right, with the
-    hover dots (live.js). The screenshot links to the article too. -#}
+    darker edge on hover. The screenshot links to the article too. -#}
 <h1>Real Questions by Power BI Developers</h1>
 {%- for item in questions %}{% if not item.draft or env.drafts %}
 {%- set shot = null %}{% for p in collections.problem %}{% if p.url == item.url %}{% set shot = p.data.figure %}{% endif %}{% endfor %}
