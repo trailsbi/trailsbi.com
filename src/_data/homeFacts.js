@@ -1,7 +1,8 @@
 // What the 2.0 homepage says about Scan and Diff, taken from the real runs in live.json (which
 // tests/live-panels.test.mjs checks against what the tool printed): the Scan counts and secrets, and the
 // first line of the Diff report.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 export default function () {
   const live = JSON.parse(readFileSync(new URL("./live.json", import.meta.url), "utf8"));
@@ -23,7 +24,9 @@ export default function () {
 function cards(live, scan, secrets) {
   const found = scan.map((l) => l.trim()).find((l) => /secrets? found in \d+ files?/.test(l));
   if (!found || secrets.length < 2) throw new Error("homeFacts: the Scan run has no 'N secrets found' line or fewer than 2 secrets");
-  const page = readFileSync(new URL("../samples/live/ss.html", import.meta.url), "utf8");
+  // Beside this file in src/; a test that builds a copy of _data alone reads it from the repo's src/.
+  const own = new URL("../samples/live/ss.html", import.meta.url);
+  const page = readFileSync(existsSync(own) ? own : join(process.cwd(), "src", "samples", "live", "ss.html"), "utf8");
   const data = JSON.parse(page.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
   const byId = new Map(data.nodes.map((n) => [n.id, n]));
   const feeds = (id) => data.edges.filter((e) => e[1] === id).map((e) => byId.get(e[0])).filter(Boolean);
