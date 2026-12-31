@@ -163,8 +163,10 @@
 .h-steps h3 { margin: 12px 0 0; font-size: 18px; font-weight: 600; color: var(--tb-text-emphasis); }
 .h-steps p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--tb-text-subtle); }
 .h-steps .cmd { margin-top: 12px; background: var(--tb-surface); }
-.h-runs { font-size: 13px !important; line-height: 1.8 !important; color: var(--tb-text-emphasis) !important; }
-.h-runs .w { white-space: nowrap; } /* a long command wraps between words, never inside a file name */
+/* Steps 2 and 3: a switch above one command box (the design system's tb-cmdpick, 31 Dec). The command stays on
+   one line and scrolls sideways in its box when it is long; the copy button stays put. */
+.h-steps .h-cmdpick { margin-top: 14px; }
+.h-steps .tb-cmdbox__copy { position: relative; }
 
 /* The closing band */
 .h-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }

@@ -1,15 +1,16 @@
-{#- "Running in three steps": home lists every tool in step 3; a tool page sets stepsTool. Needs cmd. #}
+{#- "Running in three steps": home's step 3 switches between the three tools; a tool page sets stepsTool and shows
+    its own command. Steps 2 and 3 use the command picker (31 Dec). Needs cmdpick. #}
 <section class="h-sec">
   <h2 class="h-h2">Running in three steps.</h2>
   <p class="h-sub">You need Power BI Desktop and Python. Nothing is uploaded.</p>
   <ol class="h-steps">
     <li><span class="tb-mono h-n" aria-hidden="true">01</span><h3>Save as a Power BI project</h3><p>In Power BI Desktop: File, Save as, Power BI project (.pbip).</p></li>
-    <li><span class="tb-mono h-n" aria-hidden="true">02</span><h3>Install TrailsBI</h3>{{ cmd("cmd-step", "pip install trailsbi", "uv tool install trailsbi") }}</li>
+    <li><span class="tb-mono h-n" aria-hidden="true">02</span><h3>Install TrailsBI</h3>{{ cmdpick("cmd-step", [["pip", "pip", "pip install trailsbi"], ["uv", "uv", "uv tool install trailsbi"]], "Install with", "pm") }}</li>
     {%- set runs = {scan: ['Scan the project', 'trailsbi scan "Sales.pbip"'], lineage: ['Run it on the project', 'trailsbi lineage "Sales.pbip"'], diff: ['Compare old and new', 'trailsbi diff "Sales-old.pbip" "Sales.pbip"']} %}
     {%- if stepsTool %}
-    <li><span class="tb-mono h-n" aria-hidden="true">03</span><h3>{{ runs[stepsTool][0] }}</h3>{{ cmd("cmd-step-run", runs[stepsTool][1], wrap=true) }}</li>
+    <li><span class="tb-mono h-n" aria-hidden="true">03</span><h3>{{ runs[stepsTool][0] }}</h3>{{ cmdpick("cmd-step-run", [[stepsTool, stepsTool, runs[stepsTool][1]]], "Command") }}</li>
     {%- else %}
-    <li><span class="tb-mono h-n" aria-hidden="true">03</span><h3>Run a tool on the project</h3><p class="tb-mono h-runs">{% for r in ['trailsbi scan "Sales.pbip"', 'trailsbi lineage "Sales.pbip"', 'trailsbi diff "Sales-old.pbip" "Sales.pbip"'] %}{% for w in r.split(" ") %}<span class="w">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></li>
+    <li><span class="tb-mono h-n" aria-hidden="true">03</span><h3>Run a tool on the project</h3>{{ cmdpick("cmd-step-run", [["scan", "Scan", runs.scan[1]], ["lineage", "Lineage", runs.lineage[1]], ["diff", "Diff", runs.diff[1]]], "Tool") }}</li>
     {%- endif %}
   </ol>
 </section>

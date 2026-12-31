@@ -100,6 +100,14 @@
       frame.focus();
       return;
     }
+    // A command picker's switch (Scan, Lineage or Diff): its box shows the picked command, which Copy copies.
+    var pick = e.target.closest && e.target.closest("[data-pick]");
+    if (pick) {
+      var box = document.getElementById(pick.getAttribute("data-pick"));
+      if (box) { box.textContent = pick.getAttribute("data-cmd"); box.scrollLeft = 0; }
+      pick.parentNode.querySelectorAll("[data-pick]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === pick)); });
+      return;
+    }
     var pmBtn = e.target.closest && e.target.closest("[data-pm]");
     if (pmBtn) {
       var pm = pmBtn.getAttribute("data-pm");

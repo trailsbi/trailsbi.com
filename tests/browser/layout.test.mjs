@@ -372,7 +372,7 @@ test("home hero on a laptop: the pill, headline, lede, install row and note are 
 });
 
 // Running in three steps (2.0 boards): three rounded boxes in one row on a laptop, one under another on a
-// phone; home's third step lists the three tools' commands, one per line.
+// phone; home's third step switches between the three tools' commands.
 for (const [w, row] of [[1440, true], [390, false]]) {
   test(`home steps at ${w}px: three numbered boxes ${row ? "in one row" : "one under another"}`, async () => {
     const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
@@ -403,20 +403,39 @@ for (const [w, cols] of [[1440, 3], [390, 1]]) {
   });
 }
 
-// A long command may wrap in its box, but only between words, never inside a file name.
-for (const w of [1440, 1024, 390]) test(`home steps at ${w}px: the third step lists the Scan, Lineage and Diff commands, each starting its own line, no word broken`, async () => {
+// Steps 2 and 3 (the user, 31 Dec 2026; the design system's tb-cmdpick): a switch above one command box. Step 3's
+// switch is Scan, Lineage and Diff, opening on Scan; the box shows only the picked command, on one line, and
+// scrolls sideways in its box when it is long, with the copy button where it was. Step 2's pip or uv switch sits
+// above its box the same way.
+for (const w of [1440, 390]) test(`home steps at ${w}px: Scan, Lineage and Diff switch the one command in step 3`, async () => {
   const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
-  const r = await page.evaluate(() => {
-    const p = document.querySelector(".h-steps > li:nth-child(3) .h-runs"), broken = [];
-    const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-    for (let n; (n = walk.nextNode());) for (const m of n.data.matchAll(/\S+/g)) {
-      const range = document.createRange(); range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
-      if (new Set([...range.getClientRects()].map((b) => Math.round(b.top))).size > 1) broken.push(m[0]);
-    }
-    return { lines: p.innerHTML.split(/<br\s*\/?>/).map((l) => l.replace(/<[^>]+>/g, "").trim()), broken };
+  const step = page.locator(".h-steps > li:nth-child(3)");
+  const read = () => step.evaluate((li) => {
+    const seg = li.querySelector(".tb-cmdpick > .tb-segment"), box = li.querySelector(".tb-cmdbox"), code = box.querySelector("code"), copy = box.querySelector(".copy");
+    const sb = seg.getBoundingClientRect(), bb = box.getBoundingClientRect(), cb = copy.getBoundingClientRect();
+    return { labels: [...seg.querySelectorAll("button")].map((b) => b.textContent), on: seg.querySelector('[aria-pressed="true"]').textContent,
+      cmd: code.textContent, lines: Math.round(code.getBoundingClientRect().height / parseFloat(getComputedStyle(code).lineHeight)),
+      above: sb.bottom <= bb.top, copyIn: cb.right <= bb.right + 0.5 && cb.left >= bb.left, copyTarget: copy.getAttribute("data-copy") === code.id,
+      boxes: li.querySelectorAll(".tb-cmdbox").length };
   });
-  assert.deepEqual(r.lines.map((l) => l.split(" ")[1]), ["scan", "lineage", "diff"]);
-  assert.deepEqual(r.broken, [], "a word breaks across lines");
+  let r = await read();
+  assert.deepEqual(r.labels, ["Scan", "Lineage", "Diff"]);
+  assert.equal(r.on, "Scan");
+  assert.equal(r.cmd, 'trailsbi scan "Sales.pbip"');
+  assert.ok(r.above && r.boxes === 1 && r.copyTarget, JSON.stringify(r));
+  for (const [tool, cmd] of [["Lineage", 'trailsbi lineage "Sales.pbip"'], ["Diff", 'trailsbi diff "Sales-old.pbip" "Sales.pbip"']]) {
+    await step.getByRole("button", { name: tool, exact: true }).click();
+    r = await read();
+    assert.equal(r.on, tool);
+    assert.equal(r.cmd, cmd);
+    assert.equal(r.lines, 1, `${tool}: the command wraps`);
+    assert.ok(r.copyIn, `${tool}: the copy button left its box`);
+  }
+  const pip = await page.locator(".h-steps > li:nth-child(2)").evaluate((li) => {
+    const seg = li.querySelector(".tb-cmdpick > .tb-segment"), box = li.querySelector(".tb-cmdbox");
+    return { labels: [...seg.querySelectorAll("button")].map((b) => b.textContent), above: seg.getBoundingClientRect().bottom <= box.getBoundingClientRect().top, cmd: box.querySelector("code").textContent };
+  });
+  assert.deepEqual(pip, { labels: ["pip", "uv"], above: true, cmd: "pip install trailsbi" });
   await context.close();
 });
 

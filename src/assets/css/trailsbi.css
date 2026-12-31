@@ -1318,3 +1318,70 @@
 /* A display headline's closing full stop. Plus Jakarta's full stop sits a little away from its word at display
    sizes, so the site wraps a headline's last "." in tb-stop at build time and pulls it in. 32px and up only. */
 .tb-stop{ margin-left: -0.06em }
+
+/* ---------- Settings (30 Dec, design for review; after Cal.com's settings) ----------
+   Settings is a view of its own. It opens from the Settings item (gear) at the bottom of the sidebar, under
+   Summary. While it is open, the sidebar becomes the settings nav; the page sits in the view container.
+     <aside class="tb-sidebar tb-setnav">
+       <a class="tb-nav__item tb-nav__item--s">Back to Lineage</a>
+       <a class="tb-nav__item" aria-current="page">Overview</a>
+       <div class="tb-setnav__group">General</div><a class="tb-nav__item tb-setnav__item">Appearance</a> ...
+     <main class="tb-main tb-main--view"><div class="tb-viewhead"/><div class="tb-settings">
+       <section class="tb-setgroup"><h3>General</h3><div class="tb-setgrid"><a class="tb-settile"/>...</div></section>
+       or <section class="tb-setpanel"><div class="tb-setpanel__head"/><div class="tb-setpanel__body"/></section>
+   Changes apply at once and are saved in this browser, so there is no Save button. */
+.tb-setnav__group{ display: flex; align-items: center; gap: 10px; height: 32px; margin-top: 12px; padding: 0 10px; font-size: var(--tb-ui-s-size); font-weight: 600; color: var(--tb-text-emphasis) }
+.tb-setnav__item{ height: 32px; padding-left: 36px }
+:is(.tb-main--view, .tb-main--ribbon) > .tb-viewhead:has(+ .tb-settings){ padding-bottom: 12px; border-bottom: 1px solid var(--tb-border) }
+.tb-settings{ flex: 1 1 0; min-height: 0; overflow: auto }
+.tb-settings__inner{ max-width: 760px; margin: 0 auto; padding: 28px 24px 48px; display: flex; flex-direction: column; gap: 20px }
+.tb-setgroup > h3{ margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--tb-text-emphasis) }
+.tb-setgrid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px }
+.tb-settile{ display: flex; align-items: flex-start; gap: 12px; padding: 10px; border-radius: var(--tb-radius-xl); color: inherit; text-decoration: none }
+.tb-settile:hover{ background: var(--tb-surface-subtle) }
+.tb-settile__icon{ flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--tb-border); border-radius: 10px; background: var(--tb-surface); color: var(--tb-text-emphasis) }
+.tb-settile__title{ font-size: var(--tb-ui-size); font-weight: 600; color: var(--tb-text-emphasis) }
+.tb-settile__desc{ margin-top: 2px; font-size: var(--tb-ui-s-size); line-height: 1.45; color: var(--tb-text-subtle) }
+.tb-setpanel{ border: 1px solid var(--tb-border); border-radius: var(--tb-radius-2xl); background: var(--tb-surface); overflow: hidden }
+.tb-setpanel__head{ padding: 18px 20px 14px }
+.tb-setpanel__head h3{ margin: 0; font-size: 15px; font-weight: 600; color: var(--tb-text-emphasis) }
+.tb-setpanel__head p{ margin: 4px 0 0; font-size: var(--tb-ui-s-size); line-height: 1.5; color: var(--tb-text-subtle) }
+.tb-setpanel__body{ padding: 18px 20px; border-top: 1px solid var(--tb-border); background: var(--tb-surface-muted) }
+/* A setting: name, one line saying what it does, and a switch at the right. Rows are 1px apart. */
+.tb-setrow{ display: flex; align-items: center; gap: 16px; padding: 12px 0 }
+.tb-setrow + .tb-setrow{ border-top: 1px solid var(--tb-border) }
+.tb-setrow:first-child{ padding-top: 0 } .tb-setrow:last-child{ padding-bottom: 0 }
+.tb-setrow__name{ font-size: var(--tb-ui-size); font-weight: 500; color: var(--tb-text-emphasis) }
+.tb-setrow__desc{ margin-top: 2px; font-size: var(--tb-ui-s-size); line-height: 1.45; color: var(--tb-text-subtle) }
+.tb-switch{ flex: none; position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--tb-text-subtle) 45%, transparent); cursor: pointer }
+.tb-switch::after{ content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--tb-surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: left var(--tb-duration-fast, .12s) }
+.tb-switch[aria-checked="true"]{ background: var(--tb-text-emphasis) }
+.tb-switch[aria-checked="true"]::after{ left: 18px; box-shadow: none }
+.tb-switch:focus-visible{ outline: 2px solid var(--tb-focus-ring); outline-offset: 2px }
+/* Theme and icon pickers: a preview with a radio and label under it; the picked one has a 2px emphasis ring.
+   Theme previews are drawn in fixed light and dark colors, since each shows a theme that may not be the current one. */
+.tb-pick{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+.tb-pick--2{ grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 480px }
+.tb-pick__item{ display: flex; flex-direction: column; gap: 10px; min-width: 0; cursor: pointer }
+.tb-pick__preview{ height: 128px; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-xl); overflow: hidden }
+.tb-pick__item:has(input:checked) .tb-pick__preview{ box-shadow: 0 0 0 2px var(--tb-text-emphasis) }
+.tb-pick__label{ display: flex; align-items: center; gap: 8px; font-size: var(--tb-ui-size); font-weight: 500; color: var(--tb-text) }
+.tb-pick__item:has(input:checked) .tb-pick__label{ font-weight: 600; color: var(--tb-text-emphasis) }
+@media (max-width: 600px){
+  .tb-settings__inner{ padding: 16px 12px 32px }
+  .tb-setgrid{ grid-template-columns: 1fr }
+  .tb-setpanel__head{ padding: 14px 14px 12px } .tb-setpanel__body{ padding: 14px }
+  .tb-pick{ gap: 10px } .tb-pick__preview{ height: 92px }
+}
+
+/* Command picker (31 Dec): a segmented control above one command box, for a step that has several commands
+   (pip or uv; Scan, Lineage or Diff). Only the picked command shows, with its copy button.
+     <div class="tb-cmdpick"><div class="tb-segment" role="group" aria-label="Tool">…</div>
+       <div class="tb-cmdbox"><code class="tb-cmdbox__code">trailsbi scan "Sales.pbip"</code><button class="tb-cmdbox__copy" aria-label="Copy command"/></div></div>
+   The command never wraps: a long one (Diff's two paths) scrolls sideways inside the box, and the copy button stays put. */
+.tb-cmdpick{ display: flex; flex-direction: column; align-items: flex-start; gap: 10px }
+.tb-cmdbox{ align-self: stretch; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-xl) }
+.tb-cmdbox__code{ flex: 1 1 0; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font: var(--tb-code-size)/1.5 var(--tb-font-mono); color: var(--tb-text-emphasis) }
+.tb-cmdbox__code::-webkit-scrollbar{ display: none }
+.tb-cmdbox__copy{ flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--tb-radius-md); background: transparent; color: var(--tb-text-subtle); cursor: pointer }
+.tb-cmdbox__copy:hover{ background: var(--tb-surface-subtle); color: var(--tb-text-emphasis) }
