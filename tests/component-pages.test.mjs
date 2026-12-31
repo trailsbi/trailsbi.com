@@ -176,3 +176,12 @@ test("the Scan and Diff pages show the tool's own Shop runs", () => {
   for (const td of page("/scan/").querySelectorAll(".h-table tbody td.tb-mono")) assert.match(td.text, /^.{2}\*{5}$/);
   assert.ok(norm(out.diff).includes(norm(page("/diff/").querySelector(".h-v-bad").text)));
 });
+
+// Each Lineage-view picture shows once on the Lineage page (the user, 31 Dec 2026: the same Store Sales
+// picture was there four times): the hero, the cards, the Details pane and Appearance each have their own.
+test("the Lineage page shows each Lineage-view picture once", () => {
+  const srcs = page("/lineage/").querySelectorAll("main img.shot-light").map((i) => i.getAttribute("src"))
+    .filter((s) => /-(trace|cards|mono)\.jpg$/.test(s));
+  assert.equal(srcs.length, 4, srcs.join(" "));
+  assert.equal(new Set(srcs).size, 4, srcs.join(" "));
+});

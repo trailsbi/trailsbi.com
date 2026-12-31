@@ -109,13 +109,13 @@
     "h": "Cards that count what depends on them.",
     "p": "Every card shows what feeds it and what depends on it, and for measures and columns how many measures and visuals use it. Hidden objects are in italic. Compact cards keep the map small.",
     "show": "shot",
-    "shot": "lineage"
+    "shot": "lineage-cards"
    },
    {
     "h": "The whole chain in one pane.",
     "p": "Select an item and the Details pane lists everything upstream and downstream, grouped by kind, with the DAX or the Power Query steps.",
     "show": "shot",
-    "shot": "lineage"
+    "shot": "lineage-chain"
    },
    {
     "h": "Whole workspaces, with a Scope.",
@@ -151,7 +151,7 @@
     "h": "Light or dark, color or mono.",
     "p": "Appearance switches the theme and turns entity color off when you want a quieter map. Trace lines and warnings keep their color.",
     "show": "shot",
-    "shot": "lineage"
+    "shot": "lineage-mono"
    }
   ],
   "views": {

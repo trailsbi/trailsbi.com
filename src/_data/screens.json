@@ -62,5 +62,26 @@
   "width": 1800,
   "height": 1080,
   "alt": "The page TrailsBI Scan wrote for the Shop test project as it is: no secrets found in 18 files, and that finding nothing is no proof that there is nothing."
+ },
+ "lineage-cards": {
+  "light": "/samples/img/ss-cards.jpg",
+  "dark": "/samples/img/ss-cards-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Store Sales sample on the Lineage map in Detailed, Sales TY traced: each card counts what feeds it, what depends on it and the measures and visuals that use it."
+ },
+ "lineage-chain": {
+  "light": "/samples/img/rs-trace.jpg",
+  "dark": "/samples/img/rs-trace-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Regional Sales sample in TrailsBI Lineage: Revenue Won selected, with its DAX and everything upstream and downstream in the Details pane."
+ },
+ "lineage-mono": {
+  "light": "/samples/img/ss-mono.jpg",
+  "dark": "/samples/img/ss-mono-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Store Sales sample on the Lineage map in Compact with mono icons, Sales LY traced; the trace lines keep their color."
  }
 }
