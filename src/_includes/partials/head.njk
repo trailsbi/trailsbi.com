@@ -41,9 +41,6 @@
 {#- Pages of the site that keep the docs menu also need docs.css. #}
 {%- set sheets = extraCss or [] %}{% if page.url in docs.linked and "docs.css" not in sheets %}{% set sheets = sheets.concat(["docs.css"]) %}{% endif %}
 <link rel="stylesheet" href="/assets/css/{{ sheets | cssBundle }}.css">
-{%- if livePage %}
-<script src="/assets/js/init.js"></script>
-{%- endif %}
 {%- if page.url == "/" or page.url == "/lineage/" %}
 <script src="/assets/js/visual-link.js"></script>
 {%- endif %}

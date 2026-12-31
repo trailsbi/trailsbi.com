@@ -66,12 +66,6 @@
 .tool-sec .install .cmd code, .tools-sec .install .cmd code { white-space: normal; }
 .cmd code.wraps .w { white-space: nowrap; }
 .tool-sec .actions, .tools-sec .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-/* Home: the Lineage panel is about as tall as the Scan and Diff terminals in the sections around it
-   (the /lineage/ hero keeps the roomier one): a smaller question and tighter gaps, the same diagram. */
-.tools-sec .answer header { padding-bottom: 30px; }
-.tools-sec .answer .q { font-size: 18px; }
-.tools-sec .answer .flow { padding-block: 16px 14px; }
-.tools-sec .answer .up .trail { gap: 12px; }
 .tools-sec .answer .down .trail { gap: 12px; }
 .tools-sec .answer .focus { padding: 12px 0; }
 .tools-sec .answer footer { padding-top: 12px; }
@@ -83,51 +77,10 @@
 @media (max-width: 959px) {
   .tool-sec > .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
-/* Home: the three tools in one section (the user, 9 Dec 2026: mockup C). A list on the left, each tool
-   its logo | name in a hairline box; the open one also shows its line, command, questions and docs, with a
-   teal line filling along its bottom (site.js opens the next when it is full). The open one's live panel on
-   the right; the others' are not drawn, so live.js stops them. Without JS every tool is open. */
-.tools-sec { --tools-time: 16s; }
-.tools-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
-.tools-list { margin: 0; padding: 0; list-style: none; }
-.tools-list > li { position: relative; padding: 20px 24px; border: 1px solid var(--line); border-bottom: 0; }
-.tools-list > li:last-child { border-bottom: 1px solid var(--line); }
-.tools-sec .tools-list .tool-h { display: block; margin: 0; font-size: 30px; }
-.tool-open { display: flex; align-items: center; gap: 0.3em; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.tools-sec.live .tools-list > li:not(.on) .tool-open { color: var(--muted); }
-.tools-sec.live .tools-list > li:not(.on) .tool-open:hover { color: var(--ink); }
-.tool-more { margin-top: 18px; }
-.tools-sec .tool-more .lede { margin-bottom: 20px; font-size: 17px; }
-.tools-sec .tool-answers { margin-top: 20px; }
-.tools-sec.live .tools-list > li:not(.on) .tool-more, .tools-sec.live .tool-panel:not(.on) { display: none; }
-.tools-panels { display: grid; gap: 32px; min-width: 0; }
-.tool-progress { position: absolute; z-index: 1; left: -1px; right: -1px; bottom: -1px; height: 2px; background: var(--teal); transform: scaleX(0); transform-origin: left; }
-.tools-sec:not(.live) .tool-progress { display: none; }
-.tools-sec.live .tools-list > li.on .tool-progress { transform: scaleX(1); }
-@media (prefers-reduced-motion: no-preference) {
-  .tools-sec.live.playing .tools-list > li.on .tool-progress { animation: tour-fill var(--tools-time) linear both; }
-  .tools-sec.live.paused .tools-list > li.on .tool-progress { animation-play-state: paused; }
-  .tool-open { transition: color .2s ease; }
-}
-/* Laptops: the open panel is as tall as the list, so the section keeps its height as the tools change. */
-@media (min-width: 960px) {
-  .tools-sec.live .tools-grid { align-items: stretch; min-height: 520px; } /* as tall as the tallest tool (Lineage), so all three match */
-  .tools-sec.live .tool-panel.on, .tools-sec.live .tool-panel.on .live-panel { display: flex; flex-direction: column; height: 100%; }
-  .tools-sec.live .tool-panel.on .live-panel { box-sizing: border-box; }
-  .tools-sec.live .tool-panel.on .live-screen { flex: 1; }
-  /* and the list as tall as the panel: the open tool takes the extra height (the user, 9 Dec 2026). */
-  .tools-sec.live .tools-list { display: flex; flex-direction: column; }
-  .tools-sec.live .tools-list > li.on { flex: 1; }
-}
-@media (max-width: 959px) {
-  .tools-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-}
-
 .sec { padding-top: var(--section); }
 .sec h2, .band h2 { margin: 0 0 8px; font-size: var(--fs-h2); line-height: 1.15; }
 .sec .intro, .band .intro { margin: 0 0 32px; max-width: 40em; }
 .sec .intro.wide, .band .intro.wide { max-width: none; }
-.sec h2 + .qstack { margin-top: 32px; } /* no subtitle: the cards sit where a subtitle would end */
 
 
 
@@ -301,21 +254,6 @@
 .qs .quote p { font-size: 16px; line-height: 1.5; }
 .qs .quote cite { font-size: 13px; }
 
-/* Home: the live problems' community quotes as a stack of cards (live.js stacks and turns them; the
-   stacked look is in live.css). Without it, a list of cards. Each card is one link to its problem page;
-   the words in mark.hl are the ones to put emphasis on, highlighted like a marker would. Each word
-   reaches over the space after it, so a phrase reads as one band (the colour is solid, so overlaps
-   do not show). */
-.qstack { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.qcard { display: block; height: 100%; box-sizing: border-box; padding: clamp(20px, 3.4vh, 34px) clamp(22px, 2.6vw, 38px); color: inherit; text-decoration: none; }
-.qcard:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.qcard .quote { display: flex; flex-direction: column; height: 100%; margin: 0; padding-left: 0; border-left: 0; }
-/* Type follows the window's height as well as its width, so the stack fits one laptop screen. */
-.qcard .quote p { margin: 0; font-size: clamp(18px, min(3.2vh, 2vw), 30px); line-height: 1.4; }
-.qcard .quote cite { margin-top: auto; padding-top: clamp(12px, 2vh, 20px); font-size: 13.5px; }
-.qcard mark.hl { background: none; color: inherit; }
-.qcard mark.hl .w { background: color-mix(in srgb, var(--teal) 30%, var(--paper-2)); padding: 0 .3em 0 0; margin-right: -.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.qcard mark.hl .w:last-child { padding-right: 0; margin-right: 0; }
 .prose .qs > li, .prose .qs p { max-width: none; }
 .prose .qs h2 { margin: 0 0 10px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.18; }
 .prose .lede.wide { max-width: none; }

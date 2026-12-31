@@ -15,70 +15,6 @@
   }
   if (read("trailsbi-installer") === "uv") useInstaller("uv");
 
-  // Lineage trees: draw a line for each [from, to] in data-edges, between the chips marked data-node.
-  // Like the lines in the TrailsBI report, each is one smooth curve with no elbows and no arrowheads (the
-  // moving dots in live.js show which way it runs): from the bottom of the parent into the top of the
-  // child, or straight across between chips side by side. A tree whose CSS sets --flow: across has its
-  // layers as columns, left to right: its curves run from the parent's right edge into the child's left,
-  // and two chips one above the other in a column get a straight line down the part they share.
-  var NS = "http://www.w3.org/2000/svg";
-  function drawTree(tree) {
-    var edges;
-    try { edges = JSON.parse(tree.getAttribute("data-edges")); } catch (e) { return; }
-    var svg = tree.querySelector("svg.links");
-    if (!svg) {
-      svg = document.createElementNS(NS, "svg");
-      svg.setAttribute("class", "links");
-      svg.setAttribute("aria-hidden", "true");
-      svg.setAttribute("focusable", "false");
-      tree.insertBefore(svg, tree.firstChild);
-    }
-    var box = tree.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
-    svg.setAttribute("width", box.width);
-    svg.setAttribute("height", box.height);
-    function rect(id) {
-      var el = tree.querySelector('[data-node="' + id + '"]');
-      if (!el) return null;
-      var r = el.getBoundingClientRect();
-      return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top, cx: Math.round(r.left - box.left + r.width / 2), cy: r.top - box.top + r.height / 2 };
-    }
-    function n(v) { return Math.round(v * 10) / 10; }
-    var across = getComputedStyle(tree).getPropertyValue("--flow").trim() === "across";
-    var paths = "";
-    edges.forEach(function (e) {
-      var a = rect(e[0]), b = rect(e[1]), d;
-      if (!a || !b) return;
-      if (across && a.l < b.r && b.l < a.r) { // one above the other in a column
-        var down = a.cy < b.cy, x = Math.round((Math.max(a.l, b.l) + Math.min(a.r, b.r)) / 2);
-        d = "M" + x + " " + n(down ? a.b : a.t) + "V" + n(down ? b.t : b.b);
-      } else if (across) {
-        var xm = n((a.r + b.l) / 2);
-        d = Math.abs(b.cy - a.cy) < 1 ? "M" + n(a.r) + " " + n(a.cy) + "H" + n(b.l)
-          : "M" + n(a.r) + " " + n(a.cy) + "C" + xm + " " + n(a.cy) + " " + xm + " " + n(b.cy) + " " + n(b.l) + " " + n(b.cy);
-      } else if (Math.abs(a.cy - b.cy) < 4) { // side by side in a row
-        d = a.cx < b.cx ? "M" + n(a.r) + " " + n(a.cy) + "H" + n(b.l) : "M" + n(a.l) + " " + n(a.cy) + "H" + n(b.r);
-      } else {
-        var ym = n((a.b + b.t) / 2);
-        d = Math.abs(b.cx - a.cx) < 1 ? "M" + a.cx + " " + n(a.b) + "V" + n(b.t)
-          : "M" + a.cx + " " + n(a.b) + "C" + a.cx + " " + ym + " " + b.cx + " " + ym + " " + b.cx + " " + n(b.t);
-      }
-      paths += '<path class="link" d="' + d + '"/>';
-    });
-    svg.innerHTML = paths;
-  }
-  var trees = document.querySelectorAll("[data-edges]");
-  function drawTrees() { trees.forEach(drawTree); }
-  if (trees.length) {
-    drawTrees();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawTrees);
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(drawTrees);
-      trees.forEach(function (t) { ro.observe(t); });
-    } else {
-      window.addEventListener("resize", drawTrees);
-    }
-  }
 
   document.addEventListener("click", function (e) {
     // Demo video: nothing loads from YouTube until someone presses play; then the
@@ -188,62 +124,6 @@
     new IntersectionObserver(function (es) { seen = es[0].isIntersecting; pause(); }, { threshold: 0.5 }).observe(tour);
   } else seen = true;
   tour.classList.add("live");
-  pause();
-  show(0);
-})();
-
-// Home's tools (the user, 9 Dec 2026): one open at a time, its live panel on the right. The open panel
-// says as each loop starts how long it takes (live.js, "live-run"); a teal line fills along the open
-// tool's bottom over that time, and when the loop ends ("live-loop") the next tool opens, Scan again
-// after Diff. Clicking a name opens it. The line holds while the section is off screen or the panel is
-// paused, never on hover. No autoplay for reduced motion (the panels do not play then either).
-(function () {
-  var sec = document.querySelector(".tools-sec");
-  if (!sec) return;
-  var items = [].slice.call(sec.querySelectorAll(".tools-list > li"));
-  var panels = [].slice.call(sec.querySelectorAll(".tool-panel"));
-  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
-  var cur = 0, seen = !window.IntersectionObserver, held = false;
-  function restart() {
-    sec.classList.remove("playing");
-    void sec.offsetWidth;
-    if (!(still && still.matches)) sec.classList.add("playing");
-  }
-  function show(i) {
-    cur = i;
-    items.forEach(function (li, k) {
-      li.classList.toggle("on", k === i);
-      if (k === i) li.setAttribute("aria-current", "true"); else li.removeAttribute("aria-current");
-      li.querySelector(".tool-open").setAttribute("aria-expanded", k === i ? "true" : "false");
-    });
-    panels.forEach(function (p, k) { p.classList.toggle("on", k === i); });
-    restart();
-  }
-  function pause() { sec.classList.toggle("paused", !seen || held); }
-  function from(e) { var p = e.target.closest(".tool-panel"); return p ? panels.indexOf(p) : -1; }
-  items.forEach(function (li, k) {
-    li.querySelector(".tool-open").addEventListener("click", function () { show(k); });
-  });
-  sec.addEventListener("live-run", function (e) {
-    if (from(e) !== cur) return;
-    sec.style.setProperty("--tools-time", e.detail.ms + "ms");
-    held = false;
-    pause();
-    restart();
-  });
-  sec.addEventListener("live-loop", function (e) {
-    if (from(e) === cur) show((cur + 1) % items.length);
-  });
-  sec.addEventListener("click", function (e) {
-    var b = e.target.closest(".live-pause");
-    if (!b || from(e) !== cur) return;
-    held = b.getAttribute("aria-pressed") === "true";
-    pause();
-  });
-  if (window.IntersectionObserver) {
-    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; pause(); }).observe(sec);
-  }
-  sec.classList.add("live");
   pause();
   show(0);
 })();

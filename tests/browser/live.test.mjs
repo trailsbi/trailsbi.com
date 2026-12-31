@@ -26,16 +26,6 @@ test("with reduced motion, html has no .motion class and titles are sharp", asyn
   }
 });
 
-// Home and the tool pages have no motion in 2.0, so this is checked on a sample's Lineage page, whose diagram dots still move.
-test("turning reduced motion on while a live page is open removes .motion", async () => {
-  const { page, context } = await open("/samples/human-resources/lineage/");
-  assert.equal(await page.evaluate(() => document.documentElement.classList.contains("motion")), true);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.waitForFunction(() => !document.documentElement.classList.contains("motion"), null, { timeout: 5000 }).catch(() => {});
-  assert.equal(await page.evaluate(() => document.documentElement.classList.contains("motion")), false);
-  await context.close();
-});
-
 test("no console errors or CSP violations on the live pages", async () => {
   const context = await ctx.browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await context.newPage();
@@ -91,32 +81,3 @@ for (const w of [1440, 390]) {
     }
   });
 }
-
-test("tool heroes with reduced motion or no JavaScript show the end state", async () => {
-  for (const u of ["/lineage/"]) { // Scan and Diff play no panel (the user, 8 Dec 2026)
-    for (const opts of [{ reducedMotion: "reduce" }, { javaScriptEnabled: false }]) {
-      const { page, context } = await open(u, opts);
-      await page.waitForTimeout(300);
-      const hidden = await page.evaluate(() => [...document.querySelectorAll(".hero .live-panel :is(.ln, .grp, .focus)")].filter((el) => getComputedStyle(el).opacity !== "1").length);
-      assert.equal(hidden, 0, `${u} ${JSON.stringify(opts)}`);
-      assert.equal(await page.isVisible(".hero .live-pause"), false, `${u}: a pause button with nothing to pause`);
-      assert.equal(await page.evaluate(() => [...document.querySelectorAll(".live-html")].filter((el) => getComputedStyle(el).display !== "none" && getComputedStyle(el).opacity !== "0").length), 0, `${u}: the page picture shows`);
-      await context.close();
-    }
-  }
-});
-
-// How it works and its steps that lit up in turn are gone from /lineage/ (the user, 8 Dec 2026).
-
-// If live.js never runs (blocked, failed), nothing may stay half-built.
-test("without live.js, no control shows that does nothing", async () => {
-  for (const u of ["/", "/scan/", "/lineage/"]) {
-    const context = await ctx.browser.newContext({ viewport: { width: 1280, height: 800 } });
-    await context.route("**/assets/js/live.js", (r) => r.abort());
-    const page = await context.newPage();
-    await page.goto(ctx.base + u);
-    await page.waitForTimeout(300);
-    for (const sel of [".live-pause"]) assert.equal(await page.locator(sel).filter({ visible: true }).count(), 0, `${u}: ${sel} shows`);
-    await context.close();
-  }
-});

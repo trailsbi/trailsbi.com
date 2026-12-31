@@ -1,18 +1,18 @@
-// Motion only on the live pages, and nothing that the page's security policy would block
+// No motion scripts, and nothing that the page's security policy would block
 // (spec: 2026-12-02-live-site-design.md, constraints and 6-7).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { page, pages } from "./helpers.mjs";
 
-const LIVE = []; // since 2.0 only the samples' Lineage pages: their diagram's moving dots. The cards' hover dots went on 1 Jan 2027 (the user: "these dots are from old design").
-
-test("live.js and init.js load only on the live pages", () => {
+// The 1.x motion scripts are gone (1 Jan 2027: the hover dots, then the Lineage panel and its moving dots).
+test("no page loads live.js or init.js, and the files are gone", () => {
   for (const u of pages()) {
-    const p = page(u), on = LIVE.includes(u) || /^\/samples\/[a-z-]+\/lineage\/$/.test(u); // and every sample's Lineage page
-    assert.equal(!!p.querySelector('script[src="/assets/js/live.js"][defer]'), on, `${u}: live.js`);
-    assert.equal(!!p.querySelector('script[src="/assets/js/init.js"]'), on, `${u}: init.js`);
+    const p = page(u);
+    assert.equal(p.querySelector('script[src="/assets/js/live.js"], script[src="/assets/js/init.js"]'), null, u);
   }
+  assert.equal(existsSync(new URL("../_site/assets/js/live.js", import.meta.url)), false);
+  assert.equal(existsSync(new URL("../_site/assets/js/init.js", import.meta.url)), false);
 });
 
 test("no built page has a style attribute or an inline script", () => {
