@@ -1,5 +1,5 @@
 // The Markdown copy of each page, for agents (lib/markdown-copy.js), and the head links that point agents to
-// the sitemap and llms.txt (Adnaan, 26 Dec 2026).
+// the sitemap and llms.txt (26 Dec 2026).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";

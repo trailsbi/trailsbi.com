@@ -6,7 +6,7 @@ description: Who makes TrailsBI, the free and open source lineage, scan and diff
 extraCss: [pages.css]
 breadcrumbs: [{ name: About, url: /about/ }]
 ---
-{#- The about page (Adnaan, 27 Dec 2026, for the audit's "about page linked from the homepage"). It names no
+{#- The about page (27 Dec 2026, for the audit's "about page linked from the homepage"). It names no
     person: TrailsBI is a company in formation and speaks as the TrailsBI Team. -#}
 <h1>About TrailsBI</h1>
 <p class="lede">TrailsBI makes free tools for Power BI projects. They read a project on your computer and show where every field comes from, what a change breaks, and what shouldn't leave with it.</p>

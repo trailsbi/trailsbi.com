@@ -6,8 +6,8 @@ description: The terms for using the TrailsBI tool, the TrailsBI visual and this
 extraCss: [pages.css]
 breadcrumbs: [{ name: Terms, url: /terms/ }]
 ---
-{#- The terms (Adnaan, 27 Dec 2026, for the audit's "terms page linked from the homepage"). Drafted from what
-    the licence and this site say; Adnaan reviews any change before it goes live. -#}
+{#- The terms (27 Dec 2026, for the audit's "terms page linked from the homepage"). Drafted from what
+    the licence and this site say; every change is reviewed before it goes live. -#}
 <h1>Terms of use</h1>
 <p class="lede">The TrailsBI tool and visual are free and open source under the Apache License 2.0. These terms add only what the licence doesn't cover: this website, and what the tools' findings are and aren't.</p>
 <p class="meta-line">Effective 27 December 2026. Questions: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>

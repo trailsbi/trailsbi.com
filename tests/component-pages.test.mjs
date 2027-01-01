@@ -65,7 +65,7 @@ test("structured data names each one, free, with its FAQ and a breadcrumb", () =
   }
 });
 
-// 1200 x 630 drawn at 2x, as a JPEG: LinkedIn blurred the 1x PNGs (Adnaan, 15 Dec 2026).
+// 1200 x 630 drawn at 2x, as a JPEG: LinkedIn blurred the 1x PNGs (15 Dec 2026).
 test("each page has its own share image, 1200 x 630 at 2x", () => {
   for (const c of components()) {
     const og = page(`/${c.slug}/`).querySelector('meta[property="og:image"]').getAttribute("content");
