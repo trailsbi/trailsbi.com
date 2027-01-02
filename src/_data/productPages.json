@@ -192,8 +192,8 @@
      "In the semantic model",
      [
       [
-       "Parameters",
-       "Query parameters and field parameters, and what uses them."
+       "Query parameters",
+       "Each M parameter and the queries that use it."
       ],
       [
        "Power Query queries",
@@ -224,8 +224,8 @@
        "Each calculation item, its DAX and the measures it can change."
       ],
       [
-       "Hierarchies",
-       "Each level and the column behind it."
+       "Field parameters",
+       "The fields each one switches between, and the visuals that use it."
       ],
       [
        "Measures",

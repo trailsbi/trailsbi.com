@@ -1,17 +1,22 @@
 <a class="skip" href="#main">Skip to content</a>
 {#- The 2.0 top bar (the site boards, 26 Dec 2026): a floating rounded bar, sticky 12px from the top, with the
-    logo, the main links, then GitHub and Install at the right. nav.json items marked "right" (Docs, Articles)
-    follow the tools, as on the boards. Docs are there when the release has them. #}
+    logo and the tools on the left. nav.json items marked "right" (Docs, Articles) sit at the right, before
+    GitHub and Install, as on the boards (design decision, 2 Jan 2027). Docs are there when the release has them. #}
 <header class="top tb-topnav-bar">
   <nav class="tb-topnav" aria-label="Main">
     <a class="brand tb-topnav__logo" href="/" aria-label="TrailsBI home">{% include "partials/logo.svg.njk" %}</a>
     <div class="tb-topnav__links">
-      {%- for item in nav %}{% if not item.docs or docs.pages.length %}
+      {%- for item in nav %}{% if not item.right and (not item.docs or docs.pages.length) %}
       <a href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>
       {%- endif %}{% endfor %}
     </div>
     <span class="tb-topnav__gap"></span>
     <div class="right">
+      <div class="tb-topnav__links tb-topnav__links--right">
+      {%- for item in nav %}{% if item.right and (not item.docs or docs.pages.length) %}
+      <a href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>
+      {%- endif %}{% endfor %}
+      </div>
       <a class="gh" href="{{ site.github }}">GitHub</a>
       <a class="tb-btn tb-btn--primary tb-btn--nav btn-install" href="/setup/">Install</a>
       <details class="menu">
