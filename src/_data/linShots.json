@@ -1,0 +1,22 @@
+{
+ "health-top": {
+  "width": 1040,
+  "height": 330
+ },
+ "cards": {
+  "width": 760,
+  "height": 400
+ },
+ "chain": {
+  "width": 360,
+  "height": 640
+ },
+ "filters": {
+  "width": 230,
+  "height": 354
+ },
+ "appearance": {
+  "width": 792,
+  "height": 605
+ }
+}

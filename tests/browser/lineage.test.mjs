@@ -23,41 +23,40 @@ test("/lineage/ demo: nothing loads from YouTube until play, then the player rep
   await context.close();
 });
 
-// One page, every view (2.0 boards, in place of 1.9's views tour): a card per view with a picture of it, its
-// name and a line on it, each one link to the view's page. Four in a row on a laptop, two on a tablet, one on
-// a phone; the pictures follow the page's theme.
-for (const [w, cols] of [[1440, 4], [1024, 2], [390, 1]]) {
-  test(`/lineage/ views at ${w}px: a card per view, ${cols} to a row, each with its picture`, async () => {
+// One page, every view, as the Lineage board lays it out (design decision, 2 Jan 2027): a tab for each view over
+// one big picture, with the view's name, a line on it and a link to its page. The first tab shows at first; a
+// tab shows its own view. The pictures follow the page's theme.
+const VIEWS = ["/lineage/workspace/", "/lineage/graph/", "/lineage/model/", "/lineage/reports/", "/lineage/health/", "/lineage/ai-readiness/"];
+for (const w of [1440, 390]) {
+  test(`/lineage/ views at ${w}px: six tabs, one view shown, each tab shows its own`, async () => {
     const { page, context } = await open("/lineage/", { viewport: { width: w, height: 900 } });
-    const r = await page.evaluate(() => [...document.querySelectorAll(".p-views > a.p-view")].map((a) => {
-      const b = a.getBoundingClientRect(), img = [...a.querySelectorAll("img")].find((i) => getComputedStyle(i).display !== "none");
-      return { href: a.getAttribute("href"), name: a.querySelector("h3").textContent.trim(), top: Math.round(b.top), left: Math.round(b.left), img: !!img && img.getBoundingClientRect().height > 40 };
+    const shown = () => page.evaluate(() => [...document.querySelectorAll(".p-viewtabs [data-pane]")].filter((p) => getComputedStyle(p).display !== "none").map((p) => {
+      const img = [...p.querySelectorAll("img")].find((i) => getComputedStyle(i).display !== "none");
+      return { href: p.querySelector(".p-viewcap a").getAttribute("href"), img: !!img && img.getBoundingClientRect().height > 80 };
     }));
-    assert.deepEqual(r.map((v) => v.href), ["/lineage/workspace/", "/lineage/model/", "/lineage/reports/", "/lineage/health/"]);
-    assert.ok(r.every((v) => v.img), "a card has no picture");
-    assert.equal(new Set(r.map((v) => v.left)).size, cols, `cards start at ${r.map((v) => v.left)}`);
+    assert.equal(await page.locator(".p-tabs button").count(), 6);
+    assert.ok(await page.locator(".p-tabs").isVisible(), "the tabs are hidden");
+    let s = await shown();
+    assert.deepEqual(s.map((v) => v.href), [VIEWS[0]]);
+    assert.ok(s[0].img, "the view has no picture");
+    for (const [i, name] of ["Model", "AI readiness"].entries()) {
+      const b = page.locator(".p-tabs button", { hasText: name });
+      await b.click();
+      s = await shown();
+      assert.deepEqual(s.map((v) => v.href), [VIEWS[i === 0 ? 2 : 5]]);
+      assert.equal(await b.getAttribute("aria-pressed"), "true");
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the page scrolls sideways");
     await context.close();
   });
 }
 
-test("/lineage/ views: clicking anywhere on a card opens its view's page", async () => {
-  const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 } });
-  const card = page.locator('.p-views > a[href="/lineage/model/"]');
-  await card.scrollIntoViewIfNeeded();
-  const box = await card.boundingBox();
-  await page.mouse.click(box.x + box.width - 16, box.y + box.height - 12);
-  await page.waitForURL("**/lineage/model/");
-  await context.close();
-});
-
 for (const scheme of ["light", "dark"]) {
-  test(`/lineage/ views in a ${scheme} system: each card shows its ${scheme} picture`, async () => {
+  test(`/lineage/ views in a ${scheme} system: the view shows its ${scheme} picture`, async () => {
     const { page, context } = await open("/lineage/", { viewport: { width: 1440, height: 900 }, colorScheme: scheme });
-    const shown = await page.evaluate(() => [...document.querySelectorAll(".p-views img")].filter((i) => getComputedStyle(i).display !== "none").map((i) => i.classList.contains("shot-dark") ? "dark" : "light"));
-    assert.equal(shown.length, 4);
-    // A view with one picture for both themes shows it in both.
-    assert.ok(shown.every((s) => s === scheme || s === "light"), shown.join(", "));
-    assert.ok(scheme === "light" ? shown.every((s) => s === "light") : shown.includes("dark"), shown.join(", "));
+    await page.locator(".p-tabs button", { hasText: "Model" }).click();
+    const shown = await page.evaluate(() => [...document.querySelectorAll(".p-viewtabs img")].filter((i) => getComputedStyle(i).display !== "none" && i.offsetParent).map((i) => i.classList.contains("shot-dark") ? "dark" : "light"));
+    assert.deepEqual(shown, [scheme]);
     await context.close();
   });
 }

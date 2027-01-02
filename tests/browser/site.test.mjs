@@ -81,7 +81,7 @@ test("every inner page on a laptop: frame lines at the content edges, from the h
 const ROUNDED = {
   "/": [".h-new", ".h-install", ".h-switch", ".h-window", ".h-card", ".h-panel", ".h-verdicts", ".h-mcp", ".h-box", ".h-facts", ".h-steps > li", ".tb-band"],
   "/scan/": [".p-cmd", ".h-window", ".h-box", ".p-term", ".h-facts", ".h-steps > li", ".p-also-card", ".tb-band"],
-  "/lineage/": [".p-cmd", ".h-window", ".h-box", ".p-view", ".h-facts", ".h-steps > li", ".tb-band"],
+  "/lineage/": [".p-cmd", ".h-window", ".h-box", ".p-part", ".p-tabs", ".p-healthbox", ".h-facts", ".h-steps > li", ".tb-band"],
   "/diff/": [".p-cmd", ".h-window", ".h-box", ".h-verdicts", ".p-dax", ".p-pr", ".h-facts", ".h-steps > li", ".tb-band"],
   "/support/": [".cmd"],
 };

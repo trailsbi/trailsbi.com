@@ -1,0 +1,14 @@
+Set up TrailsBI on this computer and show me what it does on a sample Power BI project.
+
+TrailsBI is a free, open-source command line tool on PyPI (the package is named `trailsbi`). It reads Power BI projects (.pbip) on this computer, changes nothing in them, and sends nothing over the network.
+
+1. Check for Python 3.9 or later: run `python --version`, or `python3 --version`. If it's missing or older, install the current Python from the official source: on Windows the Python Install Manager from the Microsoft Store, on macOS the installer from python.org, on Linux the system package manager. Tell me what you'll install before you do.
+2. Install TrailsBI for my user account, with no admin rights. If uv is installed, run `uv tool install trailsbi`. Otherwise run `python -m pip install --upgrade trailsbi`. Install only the `trailsbi` package from PyPI, and don't run any script downloaded from the web.
+3. Check that it works: run `trailsbi --version`. If the command isn't found, use `python -m trailsbi` in its place, and tell me how to add `trailsbi` to my PATH.
+4. Ask me where to save the sample. If I don't say, use a folder named TrailsBI Sample in my Documents folder.
+5. Download Microsoft's Competitive Marketing Analysis sample, saved as a Power BI project, from https://trailsbi.com/samples/competitive-marketing-analysis.zip into that folder and unzip it there.
+6. In that folder, run `trailsbi . --open`. It writes one HTML page into the folder and opens it in my browser.
+7. Tell me in two or three lines what the page shows, and where it is saved.
+8. Then give me short steps to run TrailsBI on my own report: save it in Power BI Desktop as a Power BI project (File, Save as, Power BI project), run `trailsbi "<path to my .pbip file>" --open`, and use `trailsbi scan` to check it for secrets before I share it.
+
+Don't change anything outside the sample folder, and ask me before you run anything that isn't on this list.

@@ -158,3 +158,19 @@
     stage.querySelectorAll("[data-pane]").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-pane") === name); });
   });
 })();
+
+// Install and run (design decision, 2 Jan 2027): the agent prompt shows its first lines, faded, until "Read
+// the whole prompt" opens it. Without JavaScript the whole prompt shows and the button stays hidden.
+(function () {
+  document.querySelectorAll("[data-expand]").forEach(function (b) {
+    var box = document.getElementById(b.getAttribute("data-expand"));
+    if (!box) return;
+    box.classList.add("is-short");
+    b.removeAttribute("hidden");
+    b.addEventListener("click", function () {
+      var open = box.classList.toggle("is-short") === false;
+      b.setAttribute("aria-expanded", String(open));
+      b.textContent = open ? "Show less" : "Read the whole prompt";
+    });
+  });
+})();

@@ -91,15 +91,15 @@
  "lineage": {
   "h1": "See where every field comes from, and where it goes.",
   "lead": "One HTML page for a Power BI project: lineage, model, reports, health and AI readiness. It runs on your machine and reads only metadata.",
-  "command": "trailsbi lineage \"D:\\Reports\\Store Sales\"",
-  "window": "lineage",
-  "windowAlt": "The Store Sales sample in TrailsBI Lineage: Total Sales Var selected, with what feeds it and what depends on it.",
+  "command": "trailsbi lineage \"Competitive Marketing Analysis.pbip\"",
+  "window": "lin-hero",
+  "windowAlt": "Microsoft's Competitive Marketing Analysis sample in TrailsBI Lineage: the Map with Compact cards, Units Previous Year selected, and the Details pane with its DAX and what feeds it.",
   "rows": [
    {
     "h": "Map or Graph.",
     "p": "The Map puts each item to the right of everything it uses, so arrows run left to right. The Graph shows the whole project as one network, and Local narrows it to what is around the selection.",
     "show": "shot",
-    "shot": "graph",
+    "shot": "lin-graph",
     "link": [
      "/lineage/graph/",
      "The Graph view"
@@ -109,19 +109,21 @@
     "h": "Cards that count what depends on them.",
     "p": "Every card shows what feeds it and what depends on it, and for measures and columns how many measures and visuals use it. Hidden objects are in italic. Compact cards keep the map small.",
     "show": "shot",
-    "shot": "lineage-cards"
+    "shot": "lin-cards",
+    "part": true
    },
    {
     "h": "The whole chain in one pane.",
     "p": "Select an item and the Details pane lists everything upstream and downstream, grouped by kind, with the DAX or the Power Query steps.",
     "show": "shot",
-    "shot": "lineage-chain"
+    "shot": "lin-chain",
+    "part": true
    },
    {
     "h": "Whole workspaces, with a Scope.",
     "p": "Run it on a folder of projects to see every data source, semantic model and report together. Scope picks which models and reports the views read, and saves the choice as a filter file.",
     "show": "shot",
-    "shot": "workspace",
+    "shot": "workspace-scope",
     "link": [
      "/lineage/workspace/",
      "The Workspace view"
@@ -129,9 +131,9 @@
    },
    {
     "h": "The model, as a list or a diagram.",
-    "p": "Tables, columns and measures with their health findings and code, or the relationships drawn the way the tool lays them out.",
+    "p": "Tables, columns and measures with their health findings and code, or the relationships in TrailsBI's own layout: Sales, Product and Sentiment down the left, the tables they look up along the top.",
     "show": "shot",
-    "shot": "model",
+    "shot": "lin-diagram",
     "link": [
      "/lineage/model/",
      "The Model view"
@@ -141,22 +143,24 @@
     "h": "Reports, down to the field wells.",
     "p": "Every visual lists its fields under the wells the report uses, and the Filters pane shows the visual, page and report filters for what you select.",
     "show": "shot",
-    "shot": "reports",
+    "shot": "lin-filters",
     "link": [
      "/lineage/reports/",
      "The Reports view"
-    ]
+    ],
+    "part": true
    },
    {
     "h": "Light or dark, color or mono.",
-    "p": "Appearance switches the theme and turns entity color off when you want a quieter map. Trace lines and warnings keep their color.",
+    "p": "Appearance, in Settings, switches the theme and turns entity color off when you want a quieter map. Trace lines and warnings keep their color.",
     "show": "shot",
-    "shot": "lineage-mono"
+    "shot": "lin-appearance",
+    "part": true
    }
   ],
   "views": {
    "h2": "One page. Every view of your project.",
-   "sub": "Lineage is one HTML file you open in a browser. These are its real views, from the Store Sales and Multiple Workspaces samples.",
+   "sub": "Lineage is one HTML file you open in a browser. Pick a view to see it. These are its real views, from the Competitive Marketing Analysis and Multiple Workspaces samples.",
    "items": [
     [
      "Workspace",
@@ -165,22 +169,34 @@
      "/lineage/workspace/"
     ],
     [
+     "Lineage",
+     "Where each number comes from, and everything that uses it.",
+     "lin-lineage",
+     "/lineage/graph/"
+    ],
+    [
      "Model",
      "Tables, columns and measures, with each one's details and code.",
-     "model",
+     "lin-model",
      "/lineage/model/"
     ],
     [
      "Reports",
      "Pages, filters and the fields in every visual's field wells.",
-     "reports",
+     "lin-reports",
      "/lineage/reports/"
     ],
     [
      "Health",
      "Best practice rules, with how to fix each finding.",
-     "health",
+     "lin-health",
      "/lineage/health/"
+    ],
+    [
+     "AI readiness",
+     "Whether the model is set up the way Copilot needs.",
+     "lin-ai",
+     "/lineage/ai-readiness/"
     ]
    ]
   },
@@ -258,8 +274,14 @@
   },
   "health": {
    "h2": "Health and AI readiness, rule by rule.",
-   "sub": "The Store Sales sample, checked against the best practice rules. Each finding names the object and links to how to fix it.",
-   "shot": "health"
-  }
+   "sub": "The Competitive Marketing Analysis sample, checked against the best practice rules. Each finding names the object and links to how to fix it.",
+   "shot": "lin-health-top",
+   "box": true
+  },
+  "docsLink": [
+   "/samples/live/cma.html",
+   "Open the sample"
+  ],
+  "windowCaption": "Map, Compact cards, Units Previous Year selected."
  }
 }

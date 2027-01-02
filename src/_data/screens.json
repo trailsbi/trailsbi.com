@@ -83,5 +83,103 @@
   "width": 1600,
   "height": 900,
   "alt": "The Store Sales sample on the Lineage map in Compact with mono icons, Sales LY traced; the trace lines keep their color."
+ },
+ "lin-hero": {
+  "light": "/samples/img/lin-hero.jpg",
+  "dark": "/samples/img/lin-hero-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "Microsoft's Competitive Marketing Analysis sample in TrailsBI Lineage: the Map with Compact cards, Units Previous Year selected, and the Details pane with its DAX and what feeds it."
+ },
+ "lin-graph": {
+  "light": "/samples/img/lin-graph.jpg",
+  "dark": "/samples/img/lin-graph-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Graph of Microsoft's Competitive Marketing Analysis sample: the whole project as one network, with Units Previous Year traced to the visuals that use it."
+ },
+ "lin-cards": {
+  "light": "/samples/img/lin-cards.jpg",
+  "dark": "/samples/img/lin-cards-dark.jpg",
+  "width": 760,
+  "height": 400,
+  "alt": "Detailed cards on the Lineage map: Units Previous Year selected, with what feeds it, what depends on it and the measures and visuals that use it."
+ },
+ "lin-chain": {
+  "light": "/samples/img/lin-chain.jpg",
+  "dark": "/samples/img/lin-chain-dark.jpg",
+  "width": 360,
+  "height": 640,
+  "alt": "The Details pane for Units Previous Year: its table, format and DAX, then everything upstream, grouped by kind."
+ },
+ "lin-diagram": {
+  "light": "/samples/img/lin-diagram.jpg",
+  "dark": "/samples/img/lin-diagram-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The model diagram of Microsoft's Competitive Marketing Analysis sample: Sales, Product and Sentiment down the left, the tables they look up along the top."
+ },
+ "lin-filters": {
+  "light": "/samples/img/lin-filters.jpg",
+  "dark": "/samples/img/lin-filters-dark.jpg",
+  "width": 230,
+  "height": 354,
+  "alt": "The Filters pane of the Reports view: the page's filters on Category and Manufacturer, and the report's filter on Date."
+ },
+ "lin-appearance": {
+  "light": "/samples/img/lin-appearance.jpg",
+  "dark": "/samples/img/lin-appearance-dark.jpg",
+  "width": 792,
+  "height": 605,
+  "alt": "Appearance in the report's Settings: the theme, System, Light or Dark, and icons in color or mono."
+ },
+ "lin-health-top": {
+  "light": "/samples/img/lin-health-top.jpg",
+  "dark": "/samples/img/lin-health-top-dark.jpg",
+  "width": 1040,
+  "height": 330,
+  "alt": "Health for Microsoft's Competitive Marketing Analysis sample: 5 errors, 88 warnings, 17 info and 53 rules passed, with the first rules of each group."
+ },
+ "lin-lineage": {
+  "light": "/samples/img/lin-lineage.jpg",
+  "dark": "/samples/img/lin-lineage-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Lineage view of Microsoft's Competitive Marketing Analysis sample: the Map, with Units Previous Year and everything it touches lit up."
+ },
+ "lin-model": {
+  "light": "/samples/img/lin-model.jpg",
+  "dark": "/samples/img/lin-model-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Model view of Microsoft's Competitive Marketing Analysis sample: tables, columns and measures, with each one's details and code."
+ },
+ "lin-reports": {
+  "light": "/samples/img/lin-reports.jpg",
+  "dark": "/samples/img/lin-reports-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Reports view of Microsoft's Competitive Marketing Analysis sample: pages, filters and the fields in each visual's wells."
+ },
+ "lin-health": {
+  "light": "/samples/img/lin-health.jpg",
+  "dark": "/samples/img/lin-health-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Health view of Microsoft's Competitive Marketing Analysis sample: rule checks grouped by kind, with how to fix each finding."
+ },
+ "lin-ai": {
+  "light": "/samples/img/lin-ai.jpg",
+  "dark": "/samples/img/lin-ai-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The AI readiness view of Microsoft's Competitive Marketing Analysis sample: what Copilot needs from the model, check by check."
+ },
+ "workspace-scope": {
+  "light": "/samples/img/ws-scope.jpg",
+  "dark": "/samples/img/ws-scope.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Multiple Workspaces sample with Scope open: the semantic models and reports of two workspaces, to pick which ones the views read."
  }
 }

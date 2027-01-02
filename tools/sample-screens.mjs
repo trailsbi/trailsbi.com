@@ -17,13 +17,16 @@ mkdirSync(fileURLToPath(new URL("../.superpowers/", import.meta.url)), { recursi
 
 // What each sample picks, as its captions in src/_data/samples.json say: the measure traced in Detailed,
 // the one in Graph and the table in Diagram.
-const PICKS = {
+const ALL = {
   ss: { trace: "Total Sales Var", graph: "Sales TY", table: "Sales" },
   cma: { trace: "Revenue", graph: "Units YoY Change %", table: "Product" },
   hr: { trace: "EmpCount", graph: "Actives", table: "Employee" },
   rs: { trace: "Revenue Won", graph: "Revenue Won", table: "Opportunities" },
   ra: { trace: "TotalSales", graph: "TotalSalesTY", table: "Sales" },
 };
+// TRAILSBI_SAMPLES=cma,ss draws only those samples (and ws only when it is named).
+const WANT = (process.env.TRAILSBI_SAMPLES || "").split(",").filter(Boolean);
+const PICKS = Object.fromEntries(Object.entries(ALL).filter(([id]) => !WANT.length || WANT.includes(id)));
 const DARK = new Set(["ss-lineage", "ss-trace", "ss-graph", "ss-model", "ss-reports", "ss-health", "ws-overview", "ss-cards", "ss-mono", "rs-trace"]);
 // Views drawn for one sample only: the Lineage page's own pictures, so no picture shows twice there (the user,
 // 31 Dec 2026). Cards: Store Sales on the Map in Detailed with Details closed, every card's counts in view.
@@ -45,11 +48,13 @@ async function pick(p, text) {
 async function find(p, text, kind = "Measure") {
   await p.locator("#q").fill(text);
   await sleep(p, 400);
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < 60; i++) {
     await p.locator("#q").press("Enter");
     await sleep(p, 450);
-    const body = await p.evaluate(() => document.body.innerText);
-    if (body.includes(`Details\n${kind}\n${text}\n`)) {
+    // The 2.0 Details pane: its kind, then its name, then the first fact (the table, or for a table its
+    // description or Columns).
+    const body = await p.evaluate(() => ["#panel", "#wsPanel"].map((s) => document.querySelector(s)?.textContent || "").join("\n"));
+    if (new RegExp(`${kind}${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( Used as a filter|Hidden)?(Table|Kind|Columns|Description|Workspace)`).test(body)) {
       await p.locator("#q").fill("");
       await sleep(p, 700);
       return true;
@@ -147,7 +152,7 @@ try {
       ["ws-scope", async (p) => { await tab(p, "graph"); await press(p, "#scopeBtn"); }],
       ["ws-graph", async (p) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await find(p, "Units YoY Change %"); await press(p, "#lnGraph"); await sleep(p, 1800); }],
     ];
-    for (const [name, go] of ws) {
+    for (const [name, go] of (WANT.length && !WANT.includes("ws") ? [] : ws)) {
       if (theme === "dark" && !DARK.has(name)) continue;
       const p = await open(ctx, "ws", theme);
       try {

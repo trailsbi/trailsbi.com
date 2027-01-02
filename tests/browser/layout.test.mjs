@@ -141,18 +141,37 @@ test("home steps intro fits on one line at 1440px", async () => {
   await context.close();
 });
 
-// The security section on a laptop: its heading and the trust page link on one row, the link at the right.
-test("home security heading and its trust page link share one row at 1440px", async () => {
+// The security section (the site boards, design decision, 2 Jan 2027): the trust page is a card in the grid, two
+// cells wide, after the six facts; the heading stands alone on its row.
+test("home security: the trust page card sits in the grid, two cells wide, after the six facts", async () => {
   const { page, context } = await open("/", { viewport: { width: 1440, height: 900 } });
   const r = await page.evaluate(() => {
-    const row = document.querySelector(".h-head-row"), h = row.querySelector("h2").getBoundingClientRect(), a = row.querySelector("a").getBoundingClientRect();
-    const lines = Math.round(h.height / parseFloat(getComputedStyle(row.querySelector("h2")).lineHeight));
-    return { lines, sameRow: a.top < h.bottom && a.bottom > h.top, right: Math.round(row.getBoundingClientRect().right - a.right), href: row.querySelector("a").getAttribute("href") };
+    const box = document.querySelector(".h-facts"), cells = [...box.children], card = box.querySelector("a.h-trust-card");
+    const one = cells[0].getBoundingClientRect(), c = card.getBoundingClientRect();
+    return { last: cells[cells.length - 1] === card, href: card.getAttribute("href"), wide: Math.round(c.width / one.width), text: card.textContent.replace(/\s+/g, " ").trim() };
   });
-  assert.equal(r.lines, 1, "the heading wraps");
-  assert.ok(r.sameRow, "the link is not beside the heading");
-  assert.ok(Math.abs(r.right) <= 1, `the link is ${r.right}px from the right`);
+  assert.ok(r.last, "the card is not the last cell");
   assert.equal(r.href, "/trust/");
+  assert.equal(r.wide, 2);
+  assert.match(r.text, /^Read our trust page What TrailsBI reads, and what it never touches\./);
+  await context.close();
+});
+
+// Install and run (design decision, 2 Jan 2027): Agent prompt and Manual installation tabs, the prompt picked as
+// the page opens. The prompt shows its first lines until "Read the whole prompt" opens it, and Copy prompt copies it.
+for (const w of [1440, 390]) test(`home install at ${w}px: the agent prompt first, opened in full on request, the steps behind Manual installation`, async () => {
+  const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
+  const shown = () => page.evaluate(() => [...document.querySelectorAll(".h-install-run [data-pane]")].filter((p) => getComputedStyle(p).display !== "none").map((p) => p.getAttribute("data-pane")));
+  assert.deepEqual(await shown(), ["agent"]);
+  const h = () => page.locator(".h-prompt-text").first().evaluate((e) => e.getBoundingClientRect().height);
+  const short = await h();
+  assert.equal(await page.locator(".h-copy-prompt").first().getAttribute("data-copy"), await page.locator(".h-prompt-text").first().getAttribute("id"));
+  await page.locator(".h-prompt-more").first().click();
+  assert.ok(await h() > short * 3, `the prompt opens from ${short}px to ${await h()}px`);
+  assert.match(await page.locator(".h-prompt-text").first().textContent(), /trailsbi\.com\/samples\/competitive-marketing-analysis\.zip[\s\S]*<path to my \.pbip file>/);
+  await page.locator('.h-itabs [data-show="manual"]').click();
+  assert.deepEqual(await shown(), ["manual"]);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the page scrolls sideways");
   await context.close();
 });
 
@@ -376,6 +395,7 @@ test("home hero on a laptop: the pill, headline, lede, install row and note are 
 for (const [w, row] of [[1440, true], [390, false]]) {
   test(`home steps at ${w}px: three numbered boxes ${row ? "in one row" : "one under another"}`, async () => {
     const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
+    await page.locator('.h-itabs [data-show="manual"]').click();
     const r = await page.evaluate(() => [...document.querySelectorAll(".h-steps > li")].map((li) => { const b = li.getBoundingClientRect(); return { n: li.querySelector(".h-n").textContent, top: Math.round(b.top), left: Math.round(b.left), radius: parseFloat(getComputedStyle(li).borderTopLeftRadius) }; }));
     assert.deepEqual(r.map((s) => s.n), ["01", "02", "03"]);
     assert.ok(r.every((s) => s.radius > 0), "a step has square corners");
@@ -385,16 +405,16 @@ for (const [w, row] of [[1440, true], [390, false]]) {
   });
 }
 
-// Built to pass a security review (2.0 boards): six facts as hairline cells in one rounded box, three columns
-// on a laptop and one on a phone.
-for (const [w, cols] of [[1440, 3], [390, 1]]) {
-  test(`home security facts at ${w}px: six facts in ${cols} column${cols > 1 ? "s" : ""}, hairline cells in one rounded box`, async () => {
+// Built to pass a security review (2.0 boards): six facts and the trust page card as hairline cells in one rounded
+// box, four columns on a laptop and one on a phone (design decision, 2 Jan 2027).
+for (const [w, cols] of [[1440, 4], [390, 1]]) {
+  test(`home security facts at ${w}px: six facts and the trust card in ${cols} column${cols > 1 ? "s" : ""}, hairline cells in one rounded box`, async () => {
     const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
     const r = await page.evaluate(() => {
       const box = document.querySelector(".h-facts"), cs = getComputedStyle(box), cells = [...box.children].map((c) => c.getBoundingClientRect());
       return { n: cells.length, cols: new Set(cells.map((c) => Math.round(c.left))).size, gap: cs.rowGap, radius: parseFloat(cs.borderTopLeftRadius), heads: [...box.querySelectorAll("h3")].map((h) => h.textContent) };
     });
-    assert.equal(r.n, 6);
+    assert.equal(r.n, 7);
     assert.equal(r.cols, cols);
     assert.equal(r.gap, "1px");
     assert.ok(r.radius > 0, "the box has square corners");
@@ -409,6 +429,7 @@ for (const [w, cols] of [[1440, 3], [390, 1]]) {
 // above its box the same way.
 for (const w of [1440, 390]) test(`home steps at ${w}px: Scan, Lineage and Diff switch the one command in step 3`, async () => {
   const { page, context } = await open("/", { viewport: { width: w, height: 900 } });
+  await page.locator('.h-itabs [data-show="manual"]').click();
   const step = page.locator(".h-steps > li:nth-child(3)");
   const read = () => step.evaluate((li) => {
     const seg = li.querySelector(".tb-cmdpick > .tb-segment"), box = li.querySelector(".tb-cmdbox"), code = box.querySelector("code"), copy = box.querySelector(".copy");

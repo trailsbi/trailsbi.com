@@ -1,8 +1,23 @@
-{#- "Running in three steps": home's step 3 switches between the three tools; a tool page sets stepsTool and shows
-    its own command. Steps 2 and 3 use the command picker (31 Dec). Needs cmdpick. #}
-<section class="h-sec">
-  <h2 class="h-h2">Running in three steps.</h2>
-  <p class="h-sub">You need Power BI Desktop and Python. Nothing is uploaded.</p>
+{#- "Install and run" (the site boards, design decision, 2 Jan 2027): an Agent prompt tab, picked as the page
+    opens, with a prompt to paste into an AI agent that can run commands, and a Manual installation tab with
+    the three steps. Home's step 3 switches between the three tools; a tool page sets stepsTool and shows its own
+    command. The tabs work through site.js; without JavaScript the prompt shows. Needs cmdpick. #}
+<section class="h-sec h-install-run">
+  <h2 class="h-h2">Install and run.</h2>
+  <p class="h-sub">Let an AI agent set it up, or install it yourself. Nothing is uploaded.</p>
+  <div class="tb-segment h-itabs" role="group" aria-label="How to install" hidden>
+    <button type="button" data-show="agent" aria-pressed="true">Agent prompt</button><button type="button" data-show="manual" aria-pressed="false">Manual installation</button>
+  </div>
+  <div class="h-ipane on" data-pane="agent">
+    <div class="h-agent">
+      <p>Paste this into Claude Code, Cursor, GitHub Copilot or another AI agent that can run commands on your computer. It installs Python if you need it, then TrailsBI, runs it on a Microsoft sample report and opens the page, then shows you how to run it on your own report.</p>
+      <div class="h-prompt" id="prompt-box-{{ stepsTool or 'home' }}">
+        <pre class="h-prompt-text" id="agent-prompt-{{ stepsTool or 'home' }}" tabindex="0">{% filter escape %}{% include "v2/agent-prompt.txt" %}{% endfilter %}</pre>
+      </div>
+      <p class="h-prompt-acts"><button class="btn primary h-copy-prompt" type="button" data-copy="agent-prompt-{{ stepsTool or 'home' }}" aria-label="Copy prompt">Copy prompt</button> <button class="h-prompt-more" type="button" data-expand="prompt-box-{{ stepsTool or 'home' }}" aria-expanded="false" hidden>Read the whole prompt</button></p>
+    </div>
+  </div>
+  <div class="h-ipane" data-pane="manual">
   <ol class="h-steps">
     <li><span class="tb-mono h-n" aria-hidden="true">01</span><h3>Save as a Power BI project</h3><p>In Power BI Desktop: File, Save as, Power BI project (.pbip).</p></li>
     <li><span class="tb-mono h-n" aria-hidden="true">02</span><h3>Install TrailsBI</h3>{{ cmdpick("cmd-step", [["pip", "pip", "pip install trailsbi"], ["uv", "uv", "uv tool install trailsbi"]], "Install with", "pm") }}</li>
@@ -13,4 +28,5 @@
     <li><span class="tb-mono h-n" aria-hidden="true">03</span><h3>Run a tool on the project</h3>{{ cmdpick("cmd-step-run", [["scan", "Scan", runs.scan[1]], ["lineage", "Lineage", runs.lineage[1]], ["diff", "Diff", runs.diff[1]]], "Tool") }}</li>
     {%- endif %}
   </ol>
+  </div>
 </section>

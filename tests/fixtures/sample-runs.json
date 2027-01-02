@@ -220,30 +220,30 @@
    },
    "changes": [
     {
-     "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
+     "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
      "change": "renamed",
      "kind": "column",
      "effect": "breaks",
      "match": "id",
      "old": {
-      "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
+      "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
       "name": "Segment",
-      "parent": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:f28bbeee-dfd8-4fe9-a91a-3ea95825b405",
+      "parent": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:f28bbeee-dfd8-4fe9-a91a-3ea95825b405",
       "parentName": "Product",
       "item": {
-       "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+       "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
        "kind": "semanticModel",
        "name": "Competitive Marketing Analysis",
        "path": "Competitive Marketing Analysis.SemanticModel"
       }
      },
      "new": {
-      "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
+      "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
       "name": "Product Segment",
-      "parent": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:f28bbeee-dfd8-4fe9-a91a-3ea95825b405",
+      "parent": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:f28bbeee-dfd8-4fe9-a91a-3ea95825b405",
       "parentName": "Product",
       "item": {
-       "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+       "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
        "kind": "semanticModel",
        "name": "Competitive Marketing Analysis",
        "path": "Competitive Marketing Analysis.SemanticModel"
@@ -258,34 +258,34 @@
      ],
      "holds": {},
      "touches": [
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714"
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714"
      ]
     },
     {
-     "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/measure:2197c75d-e4c6-4c2a-88ed-e34ff2a01420",
+     "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/measure:2197c75d-e4c6-4c2a-88ed-e34ff2a01420",
      "change": "rewritten",
      "kind": "measure",
      "effect": "numbers",
      "match": "id",
      "old": {
-      "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/measure:2197c75d-e4c6-4c2a-88ed-e34ff2a01420",
+      "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/measure:2197c75d-e4c6-4c2a-88ed-e34ff2a01420",
       "name": "Units Sold",
-      "parent": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea",
+      "parent": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea",
       "parentName": "Calculations",
       "item": {
-       "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+       "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
        "kind": "semanticModel",
        "name": "Competitive Marketing Analysis",
        "path": "Competitive Marketing Analysis.SemanticModel"
       }
      },
      "new": {
-      "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/measure:2197c75d-e4c6-4c2a-88ed-e34ff2a01420",
+      "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/measure:2197c75d-e4c6-4c2a-88ed-e34ff2a01420",
       "name": "Units Sold",
-      "parent": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea",
+      "parent": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea",
       "parentName": "Calculations",
       "item": {
-       "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+       "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
        "kind": "semanticModel",
        "name": "Competitive Marketing Analysis",
        "path": "Competitive Marketing Analysis.SemanticModel"
@@ -300,41 +300,41 @@
      ],
      "holds": {},
      "touches": [
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection39490380d1d99a070249/visual:407edb8a1a1e2856b1b0",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection39490380d1d99a070249/visual:88a61325e61820ac6c4b",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:0f0a1606546a599c032d",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:289ca47c42290e80c15a",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:428d014286080422ae30",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:4a2a265801b28098d91a",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:9fafd9435a0cc51a9333",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:193cc3df5d4a2cd04355",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:2055a9552d55309a00a3",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:501d0db725011b07ac0b",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:63c060122930163c4bea",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:f08e320698200a92735c",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectioncde56b04bd28b0badb73/visual:4531ea25872d416503e9",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:3d822fcad9c05dccc469",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer4",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer6",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:a6827525290153c06251",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:b3ce93b93cba452a50d4",
-      "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:b46c6e787626a6ebb464"
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection39490380d1d99a070249/visual:407edb8a1a1e2856b1b0",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection39490380d1d99a070249/visual:88a61325e61820ac6c4b",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:0f0a1606546a599c032d",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:289ca47c42290e80c15a",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:428d014286080422ae30",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:4a2a265801b28098d91a",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:9fafd9435a0cc51a9333",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:193cc3df5d4a2cd04355",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:2055a9552d55309a00a3",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:501d0db725011b07ac0b",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:63c060122930163c4bea",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:f08e320698200a92735c",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectioncde56b04bd28b0badb73/visual:4531ea25872d416503e9",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:3d822fcad9c05dccc469",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer4",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer6",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:a6827525290153c06251",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:b3ce93b93cba452a50d4",
+      "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:b46c6e787626a6ebb464"
      ]
     },
     {
-     "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/measure:e2202979-8706-471e-97ee-1dbc1ab18809",
+     "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/measure:e2202979-8706-471e-97ee-1dbc1ab18809",
      "change": "removed",
      "kind": "measure",
      "effect": "none",
      "match": null,
      "old": {
-      "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/measure:e2202979-8706-471e-97ee-1dbc1ab18809",
+      "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/measure:e2202979-8706-471e-97ee-1dbc1ab18809",
       "name": "Revenue Rolling 12 Months",
-      "parent": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea",
+      "parent": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea",
       "parentName": "Calculations",
       "item": {
-       "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+       "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
        "kind": "semanticModel",
        "name": "Competitive Marketing Analysis",
        "path": "Competitive Marketing Analysis.SemanticModel"
@@ -346,19 +346,19 @@
      "touches": []
     },
     {
-     "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
+     "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
      "change": "added",
      "kind": "measure",
      "effect": "none",
      "match": null,
      "old": null,
      "new": {
-      "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
+      "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
       "name": "Revenue per Product",
-      "parent": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea",
+      "parent": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea",
       "parentName": "Calculations",
       "item": {
-       "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+       "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
        "kind": "semanticModel",
        "name": "Competitive Marketing Analysis",
        "path": "Competitive Marketing Analysis.SemanticModel"
@@ -371,252 +371,252 @@
    ],
    "items": [
     {
-     "id": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "id": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "kind": "report",
      "name": "Competitive Marketing Analysis",
      "path": "Competitive Marketing Analysis.Report",
-     "was": "report:4651bd4c-97a9-4a13-b640-855e06c73931"
+     "was": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8"
     },
     {
-     "id": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+     "id": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
      "kind": "semanticModel",
      "name": "Competitive Marketing Analysis",
      "path": "Competitive Marketing Analysis.SemanticModel",
-     "was": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21"
+     "was": "semanticModel:2a188a69-2345-406c-83b3-a93258048423"
     }
    ],
    "visuals": {
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection39490380d1d99a070249/visual:407edb8a1a1e2856b1b0": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection39490380d1d99a070249/visual:407edb8a1a1e2856b1b0",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection39490380d1d99a070249/visual:407edb8a1a1e2856b1b0": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection39490380d1d99a070249/visual:407edb8a1a1e2856b1b0",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Detailed Info",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection39490380d1d99a070249",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection39490380d1d99a070249",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "slicer"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection39490380d1d99a070249/visual:88a61325e61820ac6c4b": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection39490380d1d99a070249/visual:88a61325e61820ac6c4b",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection39490380d1d99a070249/visual:88a61325e61820ac6c4b": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection39490380d1d99a070249/visual:88a61325e61820ac6c4b",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Detailed Info",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection39490380d1d99a070249",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection39490380d1d99a070249",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "pivotTable"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:0f0a1606546a599c032d": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:0f0a1606546a599c032d",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:0f0a1606546a599c032d": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:0f0a1606546a599c032d",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Top 10 Regions",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "slicer"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:289ca47c42290e80c15a": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:289ca47c42290e80c15a",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:289ca47c42290e80c15a": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:289ca47c42290e80c15a",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Top 10 Regions",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "cardVisual"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:428d014286080422ae30": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:428d014286080422ae30",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:428d014286080422ae30": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:428d014286080422ae30",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Top 10 Regions",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "cardVisual"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:4a2a265801b28098d91a": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:4a2a265801b28098d91a",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:4a2a265801b28098d91a": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:4a2a265801b28098d91a",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Top 10 Regions",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "treemap"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:9fafd9435a0cc51a9333": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:9fafd9435a0cc51a9333",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:9fafd9435a0cc51a9333": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:9fafd9435a0cc51a9333",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Top 10 Regions",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "azureMap"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:193cc3df5d4a2cd04355": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:193cc3df5d4a2cd04355",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:193cc3df5d4a2cd04355": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:193cc3df5d4a2cd04355",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Return on Investment",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "shapeMap"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:2055a9552d55309a00a3": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:2055a9552d55309a00a3",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:2055a9552d55309a00a3": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:2055a9552d55309a00a3",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Return on Investment",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "barChart"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:501d0db725011b07ac0b": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:501d0db725011b07ac0b",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:501d0db725011b07ac0b": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:501d0db725011b07ac0b",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Return on Investment",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "slicer"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:63c060122930163c4bea": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:63c060122930163c4bea",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:63c060122930163c4bea": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:63c060122930163c4bea",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Return on Investment",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "lineChart"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Return on Investment",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "gauge"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:f08e320698200a92735c": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:f08e320698200a92735c",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:f08e320698200a92735c": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:f08e320698200a92735c",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Return on Investment",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "advancedSlicerVisual"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectioncde56b04bd28b0badb73/visual:4531ea25872d416503e9": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectioncde56b04bd28b0badb73/visual:4531ea25872d416503e9",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectioncde56b04bd28b0badb73/visual:4531ea25872d416503e9": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectioncde56b04bd28b0badb73/visual:4531ea25872d416503e9",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Tooltip",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectioncde56b04bd28b0badb73",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectioncde56b04bd28b0badb73",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "barChart"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:3d822fcad9c05dccc469": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:3d822fcad9c05dccc469",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:3d822fcad9c05dccc469": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:3d822fcad9c05dccc469",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Executive Overview",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "slicer"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer4": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer4",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer4": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer4",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Executive Overview",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "barChart"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer6": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer6",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer6": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:VisualContainer6",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Executive Overview",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "lineChart"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:a6827525290153c06251": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:a6827525290153c06251",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:a6827525290153c06251": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:a6827525290153c06251",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Executive Overview",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "cardVisual"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:b3ce93b93cba452a50d4": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:b3ce93b93cba452a50d4",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:b3ce93b93cba452a50d4": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:b3ce93b93cba452a50d4",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Executive Overview",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "donutChart"
     },
-    "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:b46c6e787626a6ebb464": {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0/visual:b46c6e787626a6ebb464",
+    "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:b46c6e787626a6ebb464": {
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0/visual:b46c6e787626a6ebb464",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Executive Overview",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectione0912ffb2ba909ea50d0",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectione0912ffb2ba909ea50d0",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "cardVisual"
     }
    },
    "broken": [
     {
-     "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/level:79390af1-6a98-4f20-8e20-a68a07d10038",
+     "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/level:79390af1-6a98-4f20-8e20-a68a07d10038",
      "kind": "level",
      "name": "Segment",
      "table": "Product",
      "page": null,
      "pageId": null,
      "report": null,
-     "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+     "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
      "in": "hierarchy",
      "missing": {
       "kind": "column",
@@ -625,17 +625,17 @@
      },
      "roles": [],
      "property": "column",
-     "cause": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd"
+     "cause": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd"
     },
     {
-     "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/relationship:2ad2eb92-a567-4c04-ae70-fef8ee63dec0",
+     "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/relationship:2ad2eb92-a567-4c04-ae70-fef8ee63dec0",
      "kind": "relationship",
      "name": "2ad2eb92-a567-4c04-ae70-fef8ee63dec0",
      "table": null,
      "page": null,
      "pageId": null,
      "report": null,
-     "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+     "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
      "in": "relationship",
      "missing": {
       "kind": "column",
@@ -644,17 +644,17 @@
      },
      "roles": [],
      "property": "fromColumn",
-     "cause": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd"
+     "cause": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd"
     },
     {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714",
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614/visual:8c95cb70709022447714",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Return on Investment",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSectionaf0a35f32177070e5614",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSectionaf0a35f32177070e5614",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "gauge",
      "in": "filter",
      "missing": {
@@ -665,19 +665,19 @@
      "roles": [
       "Filter"
      ],
-     "cause": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd"
+     "cause": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd"
     }
    ],
    "alreadyBroken": [
     {
-     "object": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7/visual:4a2a265801b28098d91a",
+     "object": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7/visual:4a2a265801b28098d91a",
      "kind": "visual",
      "name": "",
      "table": null,
      "page": "Top 10 Regions",
-     "pageId": "report:4651bd4c-97a9-4a13-b640-855e06c73931/page:ReportSection7b10a3902b9749b440a7",
+     "pageId": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8/page:ReportSection7b10a3902b9749b440a7",
      "report": "Competitive Marketing Analysis",
-     "item": "report:4651bd4c-97a9-4a13-b640-855e06c73931",
+     "item": "report:5838477a-a92d-4521-b50d-cf94f8c9e5a8",
      "visualType": "treemap",
      "in": "field",
      "missing": {
@@ -697,7 +697,7 @@
       "rule": "MISSING_FIELDS",
       "area": "health",
       "object": null,
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Segment",
       "table": "Product",
       "note": "1 use(s)",
@@ -707,8 +707,8 @@
      {
       "rule": "PROVIDE_FORMAT_STRING_FOR_MEASURES",
       "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Revenue per Product",
       "table": "Calculations",
       "note": "",
@@ -718,8 +718,8 @@
      {
       "rule": "AI_HELPER_MEASURES",
       "area": "ai",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/measure:7e785b3b-c791-4963-a5d7-dd24dd19fdcd",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/measure:7e785b3b-c791-4963-a5d7-dd24dd19fdcd",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Products Sold",
       "table": "Calculations",
       "note": "",
@@ -729,8 +729,8 @@
      {
       "rule": "OBJECTS_WITH_NO_DESCRIPTION",
       "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Revenue per Product",
       "table": "Calculations",
       "note": "",
@@ -740,8 +740,8 @@
      {
       "rule": "AI_MEASURE_NO_DESCRIPTION",
       "area": "ai",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Revenue per Product",
       "table": "Calculations",
       "note": "",
@@ -751,8 +751,8 @@
      {
       "rule": "AI_UNUSED_VISIBLE",
       "area": "ai",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Product Segment",
       "table": "Product",
       "note": "",
@@ -762,8 +762,8 @@
      {
       "rule": "COLUMNS_NOT_USED_IN_REPORTS",
       "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Product Segment",
       "table": "Product",
       "note": "",
@@ -773,8 +773,8 @@
      {
       "rule": "MEASURES_NOT_USED_IN_REPORTS",
       "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/table:fd98b0ae-17ff-45e5-a08f-691f202f65ea/measure:~Revenue per Product",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Revenue per Product",
       "table": "Calculations",
       "note": "",
@@ -786,8 +786,8 @@
      {
       "rule": "RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE",
       "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Segment",
       "table": "Product",
       "note": "string",
@@ -798,8 +798,8 @@
      {
       "rule": "AI_UNUSED_VISIBLE",
       "area": "ai",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:861bff67-cbf8-42e1-baf3-af7ec10ab3ed",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:861bff67-cbf8-42e1-baf3-af7ec10ab3ed",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "IsCompete",
       "table": "Product",
       "note": "",
@@ -810,8 +810,8 @@
      {
       "rule": "AI_VISIBLE_KEYS",
       "area": "ai",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Segment",
       "table": "Product",
       "note": "relationship column",
@@ -822,8 +822,8 @@
      {
       "rule": "COLUMNS_NOT_USED_IN_REPORTS",
       "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:861bff67-cbf8-42e1-baf3-af7ec10ab3ed",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:861bff67-cbf8-42e1-baf3-af7ec10ab3ed",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "IsCompete",
       "table": "Product",
       "note": "calculated",
@@ -834,8 +834,8 @@
      {
       "rule": "COLUMNS_NOT_USED_IN_REPORTS",
       "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:a77befaa-653d-4c02-843c-61f26eed60e5",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:a77befaa-653d-4c02-843c-61f26eed60e5",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "IsCompeteHide",
       "table": "Product",
       "note": "",
@@ -846,8 +846,8 @@
      {
       "rule": "HIDE_FOREIGN_KEYS",
       "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/column:609f15e4-37a1-4bbb-bada-9e63c50482fd",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Segment",
       "table": "Product",
       "note": "",
@@ -858,8 +858,8 @@
      {
       "rule": "MEASURES_NOT_USED_IN_REPORTS",
       "area": "health",
-      "object": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21/measure:e2202979-8706-471e-97ee-1dbc1ab18809",
-      "item": "semanticModel:c8e152d5-45d2-4ff9-9623-0a990cd90d21",
+      "object": "semanticModel:2a188a69-2345-406c-83b3-a93258048423/measure:e2202979-8706-471e-97ee-1dbc1ab18809",
+      "item": "semanticModel:2a188a69-2345-406c-83b3-a93258048423",
       "label": "Revenue Rolling 12 Months",
       "table": "Calculations",
       "note": "",

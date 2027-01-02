@@ -149,6 +149,32 @@
 .h-facts p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--tb-text); }
 
 /* Three steps */
+/* Security: six facts and the trust page card, four to a row on a laptop (design decision, 2 Jan 2027). */
+.h-facts-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.h-trust-card { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px; background: var(--tb-surface); text-decoration: none; }
+.h-trust-card:hover { background: var(--tb-surface-muted); }
+.h-trust-title { display: block; font: 700 20px/1.25 var(--display); color: var(--tb-text-emphasis); }
+.h-trust-text { display: block; margin-top: 6px; font-size: 15px; color: var(--tb-text-subtle); }
+.h-trust-arrow { font-size: 22px; color: var(--tb-text-emphasis); }
+@media (max-width: 1100px) { .h-facts-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .h-facts-trust { grid-template-columns: minmax(0, 1fr); } .h-trust-card { grid-column: auto; } }
+/* Install and run: the Agent prompt and Manual installation tabs. */
+.h-itabs { display: flex; width: 100%; margin-top: 32px; }
+.h-itabs[hidden] { display: none; }
+.h-itabs button { flex: 1 1 0; justify-content: center; }
+.h-ipane { display: none; }
+.h-ipane.on { display: block; }
+.h-ipane .h-steps { margin-top: 16px; }
+.h-agent { margin-top: 16px; padding: 24px; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-3xl); background: var(--tb-surface-muted); }
+.h-agent > p:first-child { margin: 0; max-width: 820px; font-size: 15px; line-height: 1.55; color: var(--tb-text); }
+.h-prompt { position: relative; margin-top: 16px; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-xl); background: var(--tb-surface); overflow: hidden; }
+.h-prompt-text { margin: 0; padding: 16px 18px; font: 13px/1.6 var(--mono); color: var(--tb-text-emphasis); white-space: pre-wrap; overflow-wrap: anywhere; }
+.h-prompt.is-short .h-prompt-text { max-height: 7.2em; overflow: hidden; }
+.h-prompt.is-short::after { content: ""; position: absolute; inset: auto 0 0; height: 3em; background: linear-gradient(transparent, var(--tb-surface)); pointer-events: none; }
+.h-prompt-acts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 16px 0 0; }
+.h-prompt-more { padding: 0; border: 0; background: none; font: inherit; font-size: var(--tb-ui-size); color: var(--tb-text-emphasis); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.h-prompt-more[hidden] { display: none; }
+@media (max-width: 640px) { .h-agent { padding: 16px; } .h-itabs button { padding-inline: 8px; } }
 .h-steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .h-steps li { padding: 28px; border-radius: var(--tb-radius-3xl); background: var(--tb-surface-muted); }
 .h-n { font-size: 13px; color: var(--tb-text-subtle); }
@@ -225,3 +251,24 @@
 .p-group { margin: 40px 0 0; font-size: 18px; font-weight: 600; color: var(--tb-text-emphasis); }
 .p-parts { margin-top: 16px; }
 .p-health-window { margin-top: 40px; width: 100%; aspect-ratio: 16 / 9; }
+/* The Lineage board (design decision, 2 Jan 2027): a caption under the hero window; parts of the page at their
+   own size on a card; the views as tabs over one big window; Health's top in a grey box. */
+.p-caption { margin: 12px 0 0; text-align: center; font-size: var(--tb-ui-s-size); color: var(--tb-text-subtle); }
+.p-part { margin: 0 auto; width: var(--w); max-width: 100%; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-xl); background: var(--tb-surface); box-shadow: var(--tb-shadow-selected); overflow: hidden; }
+/* Each part at its own size (src/_data/linShots.json, from tools/lineage-page-screens.mjs). */
+.p-part-lin-cards { --w: 760px; } .p-part-lin-chain { --w: 360px; } .p-part-lin-filters { --w: 230px; } .p-part-lin-appearance { --w: 792px; } .p-part-lin-health-top { --w: 1040px; }
+.p-part-shot { display: block; width: 100%; height: auto; }
+.p-tabs { display: flex; width: 100%; margin-top: 32px; }
+.p-tabs[hidden] { display: none; }
+.p-tabs button { flex: 1 1 0; justify-content: center; }
+.p-viewtabs .h-pane { position: static; }
+.p-viewwin { width: 100%; margin-top: 16px; aspect-ratio: 16 / 9; }
+.p-viewcap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 12px 0 0; font-size: var(--tb-ui-size); color: var(--tb-text-subtle); }
+.p-viewcap b { color: var(--tb-text-emphasis); font-weight: 600; }
+.p-healthbox { margin: 40px 0 0; padding: 24px; border-radius: var(--tb-radius-xl); background: var(--tb-surface-muted); }
+.p-healthbox .p-part-shot { width: var(--w); max-width: 100%; border-radius: var(--tb-radius-md); }
+@media (max-width: 700px) {
+  .p-tabs { overflow-x: auto; }
+  .p-tabs button { flex: 0 0 auto; }
+  .p-healthbox { padding: 12px; }
+}

@@ -28,7 +28,8 @@
   <p class="h-lead">{{ pg.lead }}</p>
   <div class="h-actions p-actions">
     <p class="p-cmd tb-mono"><span aria-hidden="true">$ </span><code id="cmd-{{ c.slug }}">{{ pg.command }}</code></p>
-    {%- if docs.pages.length %}<a class="btn quiet" href="{{ c.docs }}">Read the docs</a>{% endif %}
+    {%- if pg.docsLink %}<a class="btn quiet" href="{{ pg.docsLink[0] }}">{{ pg.docsLink[1] }}</a>
+    {%- elif docs.pages.length %}<a class="btn quiet" href="{{ c.docs }}">Read the docs</a>{% endif %}
   </div>
 </section>
 
@@ -37,6 +38,7 @@
     <div class="h-pane on">{{ screen(pg.window, "h-shot", eager=true) }}</div>
     <figcaption class="vh">{{ pg.windowAlt }}</figcaption>
   </figure>
+  {%- if pg.windowCaption %}<p class="p-caption" aria-hidden="true">{{ pg.windowCaption }}</p>{% endif %}
 </section>
 
 {%- if pg.three %}
@@ -73,6 +75,9 @@
 {% for l in lines %}{% if l == "Secrets" or l == "Broken by this change" or l == "What changed" or l == "Health" or l == "Already broken before" or l == "What this report checked" or loop.first %}<b>{{ l }}</b>{% elif "secrets found" in l or "break" in l and loop.index < 6 %}<span class="p-red">{{ l }}</span>{% elif "Scan knows" in l %}<span class="p-dim">{{ l }}</span>{% else %}{{ l }}{% endif %}
 {% endfor %}</pre>
       <p class="h-from">{% if c.slug == "scan" %}What the tool printed for the Shop test project, with made-up secrets planted.{% else %}The start of what the tool printed for the Shop test project. The health list and what it checked follow.{% endif %}</p>
+      {%- elif r.show == "shot" and r.part %}
+      {#- A part of the page, at its own size, as the Lineage board shows it (design decision, 2 Jan 2027). #}
+      <figure class="p-part p-part-{{ r.shot }}">{{ screen(r.shot, "p-part-shot") }}</figure>
       {%- elif r.show == "shot" %}
       <figure class="h-window tb-window p-window-s">{{ screen(r.shot, "h-shot") }}</figure>
       {%- elif r.show == "verdicts" %}
@@ -134,17 +139,20 @@
 {%- endif %}
 
 {%- if pg.views %}
-<section class="h-sec">
+{#- One page, every view: a tab for each view over one big picture, as the Lineage board shows it (design
+    decision, 2 Jan 2027). The tabs work through site.js; without JavaScript the first view shows. #}
+<section class="h-sec p-viewtabs">
   <h2 class="h-h2">{{ pg.views.h2 }}</h2>
   <p class="h-sub">{{ pg.views.sub }}</p>
-  <div class="h-cards p-views">
-    {%- for v in pg.views.items %}
-    <a class="tb-card h-card p-view" href="{{ v[3] }}">
-      <div class="tb-card__inset h-inset">{{ screen(v[2], "h-inset-shot") }}</div>
-      <div class="tb-card__body"><h3 class="tb-card__title">{{ v[0] }}</h3><p class="tb-card__text">{{ v[1] }}</p></div>
-    </a>
-    {%- endfor %}
+  <div class="tb-segment p-tabs" role="group" aria-label="Show a view" hidden>
+    {%- for v in pg.views.items %}<button type="button" data-show="{{ v[2] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ v[0] }}</button>{% endfor %}
   </div>
+  {%- for v in pg.views.items %}
+  <div class="h-pane p-viewpane{% if loop.first %} on{% endif %}" data-pane="{{ v[2] }}">
+    <figure class="h-window tb-window p-viewwin">{{ screen(v[2], "h-shot") }}</figure>
+    <p class="p-viewcap"><span><b>{{ v[0] }}.</b> {{ v[1] }}</span> <a class="tb-card__link" href="{{ v[3] }}">The {{ v[0] }} view <span aria-hidden="true">→</span></a></p>
+  </div>
+  {%- endfor %}
 </section>
 {%- endif %}
 
@@ -163,7 +171,11 @@
 <section class="h-sec">
   <h2 class="h-h2">{{ pg.health.h2 }}</h2>
   <p class="h-sub">{{ pg.health.sub }}</p>
+  {%- if pg.health.box %}
+  <figure class="p-healthbox p-part-{{ pg.health.shot }}">{{ screen(pg.health.shot, "p-part-shot") }}</figure>
+  {%- else %}
   <figure class="h-window tb-window p-health-window">{{ screen(pg.health.shot, "h-shot") }}</figure>
+  {%- endif %}
   <p class="h-from"><a href="/lineage/health/">The Health view</a> · <a href="/lineage/ai-readiness/">The AI Readiness view</a> · <a href="/rules/">Every rule</a></p>
 </section>
 {%- endif %}
