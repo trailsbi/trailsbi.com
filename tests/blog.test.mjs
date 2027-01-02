@@ -22,7 +22,8 @@ test("blog index lists the live posts, newest first, with dates", () => {
 test("the latest article stands on its own: its tool, question, lede, date and reading time, and the developer quote it answers", () => {
   const f = hub().querySelector("main .post-feature > a");
   assert.ok(f, "no latest article");
-  assert.ok(TOOLS.map((t) => `TrailsBI ${t}`).includes(f.querySelector("p.tool-h").text.replace(/\s+/g, " ").trim()), "no tool lockup");
+  // The tool as a small tag (the Articles board, design decision, 2 Jan 2027).
+  assert.ok(TOOLS.map((t) => `TrailsBI ${t}`).includes(f.querySelector("p.post-tag").text.replace(/\s+/g, " ").trim()), "no tool tag");
   assert.ok(f.querySelector("h2").text.trim().length > 10, "no question");
   assert.ok(f.querySelector("p.lede").text.trim().length > 40, "no lede");
   assert.match(f.querySelector(".meta-line").text.replace(/\s+/g, " "), /\d{1,2} \w+ 20\d\d · \d+ minute read/);
@@ -38,9 +39,9 @@ test("the next four articles are cards, and any older ones rows under More artic
   const cards = hub().querySelectorAll(".post-cards > li > a");
   assert.equal(cards.length, Math.min(4, n - 1));
   for (const c of cards) {
-    assert.ok(TOOLS.map((t) => `TrailsBI ${t}`).includes(c.querySelector("p.tool-h").text.replace(/\s+/g, " ").trim()), "a card has no tool lockup");
+    assert.ok(TOOLS.map((t) => `TrailsBI ${t}`).includes(c.querySelector("p.post-tag").text.replace(/\s+/g, " ").trim()), "a card has no tool tag");
     assert.ok(c.querySelector("h2") && c.querySelector("p.post-lede") && c.querySelector("time[datetime]"), "a card misses its question, lede or date");
-    assert.match(c.querySelector(".post-foot").text.replace(/\s+/g, " "), /\d+ minute read.*Read →/);
+    assert.match(c.querySelector(".post-foot").text.replace(/\s+/g, " "), /\d+ minute read/);
   }
   const rows = hub().querySelectorAll(".post-rows > li > a");
   assert.equal(rows.length, Math.max(0, n - 5));

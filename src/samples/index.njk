@@ -7,27 +7,29 @@ extraCss: [pages.css]
 bodyClass: samples-page no-frame
 breadcrumbs: [{ name: Samples, url: /samples/ }]
 ---
-{#- The samples, laid out like the latest article on Articles (the user, 9 Dec 2026): each sample in its own
-    wide box, its text on the left and its first screenshot on the right.
-    Its footer links to its Scan, Lineage and Diff pages, each on its own (Multiple Workspaces has no Diff);
-    the screenshot links to Lineage. -#}
-{%- macro feature(s) -%}
+{#- The samples as the Samples board lays them out (design decision, 2 Jan 2027): a card per sample, three to a row,
+    its first picture on top, then who the sample is about, its name, a line on it and its Scan, Lineage and Diff
+    pages (Multiple Workspaces has no Diff). The picture links to Lineage. -#}
+{%- from "macros/components.njk" import icon with context %}
+{%- macro card(s) -%}
 {%- set base = "/samples/" ~ (s.title | slugify) ~ "/" %}
-<div class="card post-feature sample-feature a-{{ s.area }}"><div class="post-in">
-  <div class="post-text">
+<li class="card s-card a-{{ s.area }}">
+  <a class="s-shot" href="{{ base }}lineage/" tabindex="-1" aria-hidden="true"><img src="{{ s.views[0].img | replace('.jpg', '-800.jpg') }}" alt="" width="800" height="450" loading="lazy" decoding="async"></a>
+  <div class="s-text">
     <p class="kicker">{{ s.kicker }}</p>
     <h2>{{ s.title }}</h2>
-    <p class="lede">{{ s.summary }}</p>
-    <p class="post-foot sample-links"><a class="read" href="{{ base }}scan/">Scan →</a><a class="read" href="{{ base }}lineage/">Lineage →</a>{% if s.diff %}<a class="read" href="{{ base }}diff/">Diff →</a>{% endif %}</p>
+    <p class="s-lede">{{ s.summary }}</p>
+    <p class="s-links"><a href="{{ base }}scan/">{{ icon("key") }}Scan <span aria-hidden="true">→</span></a><a href="{{ base }}lineage/">{{ icon("nav_lineage") }}Lineage <span aria-hidden="true">→</span></a>{% if s.diff %}<a href="{{ base }}diff/">{{ icon("arrow_both") }}Diff <span aria-hidden="true">→</span></a>{% endif %}</p>
   </div>
-  <a class="post-shot" href="{{ base }}lineage/" tabindex="-1" aria-hidden="true"><img src="{{ s.views[0].img }}" alt="" width="1600" height="900" loading="lazy" decoding="async"></a>
-</div></div>
+</li>
 {%- endmacro -%}
 <h1>Sample reports</h1>
-<p class="lede">TrailsBI pages built from Microsoft's public Power BI samples.</p>
+<p class="lede">TrailsBI pages built from Microsoft's public Power BI samples. Open one to see what TrailsBI writes, without installing anything.</p>
+<ul class="s-cards">
 {%- for s in samples %}
-{{ feature(s) }}
+{{ card(s) }}
 {%- endfor %}
+</ul>
 
 {#- The homepage's design partner band, not a box of its own (the user, 31 Dec 2026). #}
 {% set bandClick = "book-call-samples" %}{% set bandClass = "samples-band" %}{% include "v2/band.njk" %}

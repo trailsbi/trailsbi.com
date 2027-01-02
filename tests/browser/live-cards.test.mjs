@@ -29,7 +29,8 @@ test("hovering home's New pill or an Also check card: a darker border and the sa
 for (const scheme of ["dark", "light"]) test(`hovering a card on Articles, Samples, Feedback, Design partners, Support or Changelog: a darker border, the same background and no dots (${scheme})`, async () => {
   for (const [u, sel] of [["/blog/", ".post-feature"], ["/blog/", ".post-cards > li"],
     ["/samples/", ".post-feature"], ["/feedback/", ".box-cards > li"], ["/design-partners/", ".box-cards > li"],
-    ["/support/", ".box-cards > li"], ["/support/", ".box-note"], ["/feedback/", ".box-note"], ["/design-partners/", ".box-note"],
+    // Support's and Feedback's notes are plain filled notes, not cards, as their boards show (design decision, 2 Jan 2027).
+    ["/support/", ".box-cards > li"], ["/design-partners/", ".box-note"],
     ["/samples/human-resources/lineage/", ".view-cards > figure"], ["/changelog/", ".changelog-intro"], ["/problems/", ".post-feature, .post-cards > li"]]) {
     const { page, context } = await open(u, { viewport: { width: 1440, height: 900 }, colorScheme: scheme });
     const el = page.locator(sel).first();

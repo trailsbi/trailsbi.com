@@ -14,28 +14,33 @@ breadcrumbs: [{ name: Feedback, url: /feedback/ }]
     edge, each ending in a line with where it goes and its link. -#}
 <ul class="post-cards box-cards">
   <li class="card">
+    <p class="kicker">{{ "GitHub Discussions" if site.discussions else "GitHub Issues" }}</p>
     <h2>Ideas and feature requests</h2>
     {%- if site.discussions %}
     <p class="post-lede">Suggest an idea, or vote and comment on others, in GitHub Discussions. The <a href="/changelog/">changelog</a> shows what has shipped.</p>
-    <p class="post-foot"><span class="meta-line">GitHub Discussions</span><a class="read" href="{{ site.discussions }}">Open GitHub Discussions →</a></p>
+    <p class="post-foot"><a class="read" href="{{ site.discussions }}">Open GitHub Discussions →</a></p>
     {%- else %}
     <p class="post-lede">For now, ideas go to GitHub Issues with the feature request form. The <a href="/changelog/">changelog</a> shows what has shipped.</p>
-    <p class="post-foot"><span class="meta-line">GitHub Issues</span><a class="read" href="{{ site.github }}/issues/new/choose">Suggest a feature →</a></p>
+    <p class="post-foot"><a class="read" href="{{ site.github }}/issues/new/choose">Suggest a feature →</a></p>
     {%- endif %}
   </li>
   <li class="card">
+    <p class="kicker">GitHub Issues</p>
     <h2>Bugs</h2>
     <p class="post-lede">Open an issue with the bug report form. It asks for what we need to reproduce the problem.</p>
-    <p class="post-foot"><span class="meta-line">GitHub Issues</span><a class="read" href="{{ site.github }}/issues/new/choose">Report a bug →</a></p>
+    <p class="post-foot"><a class="read" href="{{ site.github }}/issues/new/choose">Report a bug →</a></p>
   </li>
   <li class="card">
+    <p class="kicker">Email</p>
     <h2>Anything private</h2>
     <p class="post-lede">For anything you would rather not post in public, email us.</p>
-    <p class="post-foot"><span class="meta-line">Email</span><a class="read" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p class="post-foot"><a class="read" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
   </li>
 </ul>
 
-<div class="card note box-note">
+<div class="note box-note plain-note">
   <p><strong>A small project that shows the problem is the most useful thing you can send.</strong> Remove anything confidential first: rename tables if you need to, and never share the <code>.pbi</code> folders, <code>cache.abf</code> or a client's files. If you can, reproduce the problem on one of Microsoft's <a href="/samples/">sample reports</a>.</p>
+</div>
+<div class="note warn-note">
   <p>Security problems go through <a href="{{ site.github }}/security/advisories/new">private vulnerability reporting</a>, never a public issue.</p>
 </div>

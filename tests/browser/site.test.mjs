@@ -147,8 +147,9 @@ for (const scheme of ["dark"]) {
   });
 }
 
-// Articles (the user, 9 Dec 2026): the latest article, each card and each row is one link.
-test("articles: clicking anywhere in the latest article or a card opens its page; on a laptop the cards are two to a row and on a phone one", async () => {
+// Articles (9 Dec 2026): the latest article, each card and each row is one link. As the Articles board lays them
+// out (design decision, 2 Jan 2027): three cards to a row on a laptop, one on a phone.
+test("articles: clicking anywhere in the latest article or a card opens its page; on a laptop the cards are three to a row and on a phone one", async () => {
   for (const [w, h] of [[1440, 900], [390, 844]]) {
     const context = await ctx.browser.newContext({ viewport: { width: w, height: h } });
     const p = await context.newPage();
@@ -166,7 +167,7 @@ test("articles: clicking anywhere in the latest article or a card opens its page
       cards: getComputedStyle(document.querySelector(".post-cards")).gridTemplateColumns.split(" ").length,
       sharp: [...document.querySelectorAll(".post-feature h2, .post-cards h2")].every((h) => getComputedStyle(h).filter === "none"),
     }));
-    assert.deepEqual(r, { feature: w > 900 ? 2 : 1, cards: w > 900 ? 2 : 1, sharp: true }, `at ${w}px`);
+    assert.deepEqual(r, { feature: w > 900 ? 2 : 1, cards: w > 900 ? 3 : 1, sharp: true }, `at ${w}px`);
     await context.close();
   }
 });

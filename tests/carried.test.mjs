@@ -5,22 +5,23 @@ import { page, pages, raw, exists } from "./helpers.mjs";
 const SAMPLES = { cma: "competitive-marketing-analysis", hr: "human-resources", rs: "regional-sales",
   ra: "retail-analysis", ss: "store-sales", ws: "multiple-workspaces" };
 
-test("samples page intro is one sentence", () => {
-  assert.equal(page("/samples/").querySelector("h1 + .lede").text.trim(), "TrailsBI pages built from Microsoft's public Power BI samples.");
+test("samples page intro says what the samples are and what opening one shows", () => {
+  assert.equal(page("/samples/").querySelector("h1 + .lede").text.trim(), "TrailsBI pages built from Microsoft's public Power BI samples. Open one to see what TrailsBI writes, without installing anything.");
 });
 
-// Samples (the user, 9 Dec 2026): each sample in Articles' wide box, its text beside its first screenshot,
+// Samples as the Samples board lays them out (design decision, 2 Jan 2027): a card per sample, its picture on top,
 // with links to its Scan, Lineage and Diff pages (Multiple Workspaces has no Diff).
-test("samples page: each sample is a wide box with its screenshot and links to its Scan, Lineage and Diff pages", () => {
-  const boxes = page("/samples/").querySelectorAll("main .post-feature");
+test("samples page: a card per sample with its picture and links to its Scan, Lineage and Diff pages", () => {
+  const boxes = page("/samples/").querySelectorAll("main .s-cards > li.s-card");
   assert.equal(boxes.length, Object.keys(SAMPLES).length);
   for (const [k, b] of boxes.entries()) {
     const [id, slug] = Object.entries(SAMPLES)[k], base = `/samples/${slug}/`;
-    const img = b.querySelector(".post-shot img");
-    assert.match(img.getAttribute("src"), /^\/samples\/img\//);
-    for (const a of ["alt", "width", "height"]) assert.ok(img.getAttribute(a) !== null, `box image ${a}`);
-    assert.ok(b.querySelector(".post-text h2 + .lede"), "no summary under the title");
-    const links = b.querySelectorAll(".sample-links a").map((a) => [a.text.replace(/\s*→$/, ""), a.getAttribute("href")]);
+    const img = b.querySelector(".s-shot img");
+    assert.match(img.getAttribute("src"), /^\/samples\/img\/.+-800\.jpg$/);
+    assert.ok(exists(img.getAttribute("src")), img.getAttribute("src"));
+    for (const a of ["alt", "width", "height"]) assert.ok(img.getAttribute(a) !== null, `card image ${a}`);
+    assert.ok(b.querySelector(".s-text h2 + .s-lede"), "no summary under the title");
+    const links = b.querySelectorAll(".s-links a").map((a) => [a.text.replace(/\s*→$/, "").trim(), a.getAttribute("href")]);
     const want = [["Scan", `${base}scan/`], ["Lineage", `${base}lineage/`], ...(id === "ws" ? [] : [["Diff", `${base}diff/`]])];
     assert.deepEqual(links, want, slug);
   }

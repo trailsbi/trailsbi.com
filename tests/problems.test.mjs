@@ -38,23 +38,18 @@ test("problems hub links every live problem page and not the draft", () => {
   assert.ok(!exists("/power-bi-copilot-readiness-check/"));
 });
 
-// Laid out like the Samples page (the user, 10 Dec 2026): a box per question, the article's screenshot beside it.
-test("problems hub shows each question as a Samples box: question, answer, a link and the article's screenshot", () => {
-  const boxes = page("/problems/").querySelectorAll("main .card.post-feature.problem-feature");
-  assert.deepEqual(boxes.map((c) => c.querySelector("h2 a").getAttribute("href")).sort(), ["/power-bi-where-used/", ...Object.keys(LIVE)].sort());
-  for (const c of boxes) {
-    const url = c.querySelector("h2 a").getAttribute("href");
-    assert.ok(c.querySelector(".post-text .lede").text.trim().length > 40, `${url}: no answer`);
-    assert.equal(c.querySelector(".sample-links a.read").getAttribute("href"), url);
-    assert.match(c.querySelector(".sample-links a.read").text, /^Read the answer/);
-    const shot = c.querySelector("a.post-shot");
-    assert.equal(shot.getAttribute("href"), url);
-    const img = shot.querySelector("img");
-    for (const a of ["width", "height"]) assert.ok(img.getAttribute(a), `${url}: screenshot ${a}`);
-    assert.ok(img.hasAttribute("alt"), `${url}: screenshot alt`);
-    const fig = page(url).querySelector(".article-main figure img").getAttribute("src");
-    assert.equal(img.getAttribute("src"), fig, `${url}: not the article's screenshot`);
-    assert.equal(c.querySelectorAll("svg.la, blockquote, .quote").length, 0, `${url}: a drawing or a quote`);
+// As the Questions board lays it out (design decision, 2 Jan 2027): a card per question with its icon, the
+// question, the short answer and "Read the answer", the whole card one link to the article.
+test("problems hub shows each question as a card: icon, question, answer and a link", () => {
+  const cards = page("/problems/").querySelectorAll("main .q-cards > li.q-card > a");
+  assert.deepEqual(cards.map((c) => c.getAttribute("href")).sort(), ["/power-bi-where-used/", ...Object.keys(LIVE)].sort());
+  for (const c of cards) {
+    const url = c.getAttribute("href");
+    assert.ok(c.querySelector(".q-icon svg"), `${url}: no icon`);
+    assert.ok(c.querySelector("h2").text.trim().length > 10, `${url}: no question`);
+    assert.ok(c.querySelector(".q-text p").text.trim().length > 40, `${url}: no answer`);
+    assert.match(c.querySelector(".read").text, /^Read the answer/);
+    assert.equal(c.querySelectorAll("a, blockquote, .quote").length, 0, `${url}: a link or a quote inside the card`);
   }
 });
 
@@ -63,10 +58,10 @@ test("Copilot page exists only in drafts builds and says structural readiness", 
   assert.match(doc.querySelector(".article-main").text, /structural readiness/);
 });
 
-test("problems hub heading, with no subtitle", () => {
+test("problems hub heading in sentence case, with the board's line under it", () => {
   const doc = page("/problems/");
-  assert.equal(doc.querySelector("h1").text.trim(), "Real Questions by Power BI Developers");
-  assert.equal(doc.querySelector("h1 + .lede"), null);
+  assert.equal(doc.querySelector("h1").text.trim(), "Real questions by Power BI developers");
+  assert.match(doc.querySelector("h1 + .lede").text, /^The questions that come up on every forum/);
 });
 
 // Brought up to date with the three tools (the user, 10 Dec 2026): each page says which release it applies to,

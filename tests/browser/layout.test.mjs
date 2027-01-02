@@ -175,20 +175,19 @@ for (const w of [1440, 390]) test(`home install at ${w}px: the agent prompt firs
   await context.close();
 });
 
-// Problems is laid out like the Samples page (the user, 10 Dec 2026).
-for (const [w, side] of [[1440, true], [390, false]]) {
-  test(`problems page at ${w}px: each question's text ${side ? "beside" : "above"} its screenshot, and the screenshot opens its page`, async () => {
+// Questions as their board lays them out (design decision, 2 Jan 2027): cards two to a row on a laptop, one on a
+// phone, and the whole card opens its answer.
+for (const [w, cols] of [[1440, 2], [390, 1]]) {
+  test(`problems page at ${w}px: a card per question, ${cols} to a row, and a click anywhere on it opens its answer`, async () => {
     const { page, context } = await open("/problems/", { viewport: { width: w, height: 900 } });
-    const boxes = await page.evaluate(() => [...document.querySelectorAll("main .problem-feature")].map((b) => {
-      const t = b.querySelector(".post-text").getBoundingClientRect(), s = b.querySelector(".post-shot img").getBoundingClientRect();
-      return { beside: s.left >= t.right - 1, below: s.top >= t.bottom - 1 };
-    }));
-    assert.equal(boxes.length, 6);
-    for (const b of boxes) assert.ok(side ? b.beside : b.below, JSON.stringify(b));
-    const shot = page.locator("main .problem-feature:nth-of-type(2) .post-shot img");
-    await shot.scrollIntoViewIfNeeded();
-    const box = await shot.boundingBox();
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    const r = await page.evaluate(() => [...document.querySelectorAll("main .q-card")].map((c) => Math.round(c.getBoundingClientRect().left)));
+    assert.equal(r.length, 6);
+    assert.equal(new Set(r).size, cols);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the page scrolls sideways");
+    const card = page.locator("main .q-card").nth(1);
+    await card.scrollIntoViewIfNeeded();
+    const box = await card.boundingBox();
+    await page.mouse.click(box.x + box.width - 16, box.y + box.height - 12);
     await page.waitForURL("**/power-bi-impact-analysis-rename-delete/");
     await context.close();
   });

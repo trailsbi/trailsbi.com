@@ -6,7 +6,11 @@
   {% include "partials/docs-menu.njk" %}
   <div class="docs-main"><div class="prose">
 {{ content | safe }}
-  </div></div>
+  </div>
+  {%- set around = docs.order | menuAround(page.url) %}{% set prev = around.prev %}{% set next = around.next %}
+  {%- set edit = site.siteRepo + "/edit/main/" + (page.inputPath | replace("./", "")) %}{% set updated = page.inputPath | siteUpdated %}
+  {% include "partials/docs-foot.njk" %}
+  </div>
 </div>
 {%- else %}
 <div class="wrap"><div class="prose">

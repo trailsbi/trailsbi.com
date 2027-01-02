@@ -9,9 +9,8 @@ bodyClass: box-page no-frame
 <h1>Get support</h1>
 <p class="lede">TrailsBI is free and open source. Help comes from the people who build it, as quickly as we can manage.</p>
 
-{#- The routes as the Articles page's cards, like Feedback's: the first across the page, the other two under
-    it, side by side (the user, 9 Dec 2026). -#}
-<ul class="post-cards box-cards first-wide">
+{#- The routes as three cards in a row, as the Support board lays them out (design decision, 2 Jan 2027). -#}
+<ul class="post-cards box-cards">
   <li class="card">
     <h2>Report a problem or ask for a feature</h2>
     <p class="post-lede">Open an issue on GitHub. The form asks for what we need to reproduce it.</p>
@@ -29,15 +28,17 @@ bodyClass: box-page no-frame
   </li>
 </ul>
 
-<div class="card note box-note">
+<div class="note warn-note">
   <p><strong>Never attach a client's project.</strong> No real table names, screenshots, <code>cache.abf</code> or TrailsBI table. If you can, reproduce the problem on one of Microsoft's <a href="/samples/">sample reports</a>.</p>
+</div>
+<div class="box-after">
   <p><strong>Include</strong> your Python version, whether the model is TMDL or model.bim, the full error message, and the output of:</p>
   <div class="cmd"><code id="cmd-version">trailsbi --version</code><button class="copy" type="button" data-copy="cmd-version" aria-label="Copy" title="Copy"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
 </div>
 
 <h2>Common questions</h2>
 <div class="faq">
-  <details id="not-recognized"><summary>'trailsbi' is not recognized after pip install</summary><p>On Windows, Python from the Microsoft Store or the Python install manager puts commands installed with pip in a Scripts folder that is not on your PATH. pip warns about it while installing. The fix takes a minute and needs no admin rights:</p>
+  <details id="not-recognized" open><summary>'trailsbi' is not recognized after pip install</summary><p>On Windows, Python from the Microsoft Store or the Python install manager puts commands installed with pip in a Scripts folder that is not on your PATH. pip warns about it while installing. The fix takes a minute and needs no admin rights:</p>
     <ol>
       <li>Open the Start menu and search for <strong>Edit environment variables for your account</strong>.</li>
       <li>Select <strong>Path</strong> and click <strong>Edit</strong>.</li>

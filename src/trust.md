@@ -13,12 +13,13 @@ breadcrumbs: [{ name: Trust, url: /trust/ }]
 <p class="lede">TrailsBI is often run on models whose names and logic are sensitive. Here is what it does, in plain words, and what it doesn't do yet.</p>
 
 <h2>In short</h2>
-<ul>
-  <li><strong>Offline.</strong> No network calls, no telemetry, no sign-in. The one exception is <code>trailsbi.fabric</code> in Python, which reads a Fabric workspace only when you call it.</li>
-  <li><strong>Metadata only.</strong> It reads your model and report files, never imported data such as <code>cache.abf</code>.</li>
-  <li><strong>Read-only.</strong> It changes nothing in your project, unless you run <code>--embed</code>.</li>
-  <li><strong>Nothing to install around it.</strong> No admin rights, no registry changes, no packages beyond Python's own.</li>
-  <li><strong>No AI.</strong> Rule-based checks: the same project gives the same findings every time.</li>
+{#- As cards with a tick, as the Trust board shows them (design decision, 2 Jan 2027). -#}
+<ul class="trust-short">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Offline</strong> No network calls, no telemetry, no sign-in. The one exception is <code>trailsbi.fabric</code> in Python, which reads a Fabric workspace only when you call it.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Metadata only</strong> It reads your model and report files, never imported data such as <code>cache.abf</code>.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Read-only</strong> It changes nothing in your project, unless you run <code>--embed</code>.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Nothing to install around it</strong> No admin rights, no registry changes, no packages beyond Python's own.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No AI</strong> Rule-based checks: the same project gives the same findings every time.</span></li>
 </ul>
 
 <h2>What it reads</h2>
@@ -37,10 +38,9 @@ breadcrumbs: [{ name: Trust, url: /trust/ }]
 
 <h2>What it writes</h2>
 <p>Its own reports, from <code>trailsbi lineage</code>, <code>trailsbi diff</code> and <code>trailsbi scan</code>, in the folder you run it in unless you choose another, and <a href="#saved-runs">saved runs</a> in your user profile. Your project's files stay as they are.</p>
-<details class="more-facts">
-  <summary>The one exception: --embed</summary>
-  <p><code>--embed</code>, which you run on purpose, writes the hidden TrailsBI table (one <code>.tmdl</code> file and one line in <code>model.tmdl</code>, or one table in <code>model.bim</code>). In a PBIR report it adds the TrailsBI page (one page folder and its entry in <code>pages/pages.json</code>), the visual's files under <code>CustomVisuals/</code> and the visual's entry in <code>definition/report.json</code>. Run again, it replaces the table and updates the page's <code>visual.json</code>. It touches nothing else.</p>
-</details>
+<div class="note warn-note">
+  <p><strong>The one exception: <code>--embed</code>.</strong> <code>--embed</code>, which you run on purpose, writes the hidden TrailsBI table (one <code>.tmdl</code> file and one line in <code>model.tmdl</code>, or one table in <code>model.bim</code>). In a PBIR report it adds the TrailsBI page (one page folder and its entry in <code>pages/pages.json</code>), the visual's files under <code>CustomVisuals/</code> and the visual's entry in <code>definition/report.json</code>. Run again, it replaces the table and updates the page's <code>visual.json</code>. It touches nothing else.</p>
+</div>
 
 <h2>What the output shows</h2>
 <p><strong>The reports and saved runs show the project as it is:</strong> names, DAX, Power Query, data source addresses, and anything someone typed in, such as rows in queries, values picked in filters, or a password in a connection string. Share them only where the project files may go. The same goes for the TrailsBI table that <code>--embed</code> writes.</p>

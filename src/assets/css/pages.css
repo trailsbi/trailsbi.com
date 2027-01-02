@@ -548,3 +548,49 @@
 .samples-band .h-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }   /* as in v2.css, which this page does not load */
 /* "See it on a real model" in a grey box, as the docs view board shows it (design decision, 2 Jan 2027). */
 .sample-link { margin: 28px 0 0; padding: 14px 18px; border-radius: var(--tb-radius-xl, 12px); background: var(--tb-surface-muted, var(--paper-2)); }
+
+/* Articles, Questions and Samples as their boards (design decision, 2 Jan 2027). */
+.post-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.post-head .lede { margin-bottom: 0; }
+.post-feed { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-small); white-space: nowrap; }
+.post-tag { display: inline-block; align-self: flex-start; margin: 0; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+.post-feature-left > a { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.post-feature-left .post-q { border-left: 0; border-right: 1px solid var(--line); }
+.post-cards.post-cards3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.post-cards3 > li > a { padding: 22px; }
+.prose .post-cards3 h2 { font-size: 19px; }
+.q-cards, .s-cards { display: grid; gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
+.q-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.s-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 48px; }
+.prose .q-cards > li, .prose .s-cards > li { max-width: none; margin: 0; }
+.q-card > a { display: flex; gap: 14px; height: 100%; box-sizing: border-box; padding: 22px; color: inherit; text-decoration: none; }
+.q-icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--paper-2); color: var(--ink-2); }
+.q-icon .tb-icon { width: 18px; height: 18px; }
+.prose .q-card h2 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
+.q-card p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.q-card .read { font-size: var(--fs-small); font-weight: 600; color: var(--link); }
+.s-card { display: flex; flex-direction: column; overflow: hidden; }
+.s-shot { display: block; border-bottom: 1px solid var(--line); background: var(--paper-2); }
+.s-shot img { display: block; width: 100%; height: auto; }
+.s-text { display: flex; flex-direction: column; flex: 1; padding: 18px; }
+.prose .s-card h2 { margin: 4px 0 6px; font-size: 19px; }
+.s-lede { margin: 0 0 14px; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+.s-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: auto 0 0; font-size: var(--fs-small); }
+.s-links a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; text-decoration: none; }
+.s-links .tb-icon { width: 15px; height: 15px; }
+@media (max-width: 1000px) { .post-cards.post-cards3, .s-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .post-cards.post-cards3, .q-cards, .s-cards { grid-template-columns: minmax(0, 1fr); } .post-feature-left .post-q { border-right: 0; } }
+
+/* Support, Trust and Feedback as their boards (design decision, 2 Jan 2027): a yellow note for what must not
+   be missed, Trust's short list as cards with a tick, the route's kind above its title. */
+.warn-note { background: var(--tb-warning-subtle); color: var(--tb-text-emphasis, var(--ink)); }
+.warn-note a { color: inherit; }
+.plain-note { background: var(--tb-surface-subtle, var(--paper-2)); border: 0; }
+.box-after { margin-top: 20px; }
+.trust-short { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.prose .trust-short > li { display: flex; gap: 10px; align-items: flex-start; max-width: none; margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--tb-radius-xl, 12px); font-size: 15px; line-height: 1.5; }
+.trust-short svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--tb-success, var(--teal)); }
+.trust-short strong { display: block; margin-bottom: 2px; color: var(--tb-text-emphasis, var(--ink)); }
+.more-facts { padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--tb-radius-xl, 12px); }
+.box-cards .kicker { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+@media (max-width: 700px) { .trust-short { grid-template-columns: minmax(0, 1fr); } }

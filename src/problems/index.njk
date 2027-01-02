@@ -5,20 +5,20 @@ title: Power BI problems TrailsBI answers
 description: The Power BI lineage, cleanup, rename and documentation questions people keep asking, each answered with the steps, the limits and the sources.
 extraCss: [pages.css]
 bodyClass: problems-page no-frame
-breadcrumbs: []
+breadcrumbs: [{ name: Questions, url: /problems/ }]
 ---
-{#- The questions, laid out like the Samples page (the user, 10 Dec 2026): each in its own wide box, the
-    question, its answer and a link on the left, the article's product screenshot on the right, with the
-    darker edge on hover. The screenshot links to the article too. -#}
-<h1>Real Questions by Power BI Developers</h1>
+{#- The questions as the Questions board lays them out (design decision, 2 Jan 2027): a card per question, two to a
+    row, each with its icon, the question, the short answer and a link to the whole answer. The whole card is the
+    link. -#}
+{%- from "macros/components.njk" import icon with context %}
+{%- set ICON = { used: "measure", rename: "missing", unused: "column", chain: "nav_lineage", inherit: "nav_model", doc: "file", ready: "nav_ai" } %}
+<h1>Real questions by Power BI developers</h1>
+<p class="lede">The questions that come up on every forum, answered with what Power BI can and can not tell you, and how to get the rest.</p>
+<ul class="q-cards">
 {%- for item in questions %}{% if not item.draft or env.drafts %}
-{%- set shot = null %}{% for p in collections.problem %}{% if p.url == item.url %}{% set shot = p.data.figure %}{% endif %}{% endfor %}
-<div class="card post-feature sample-feature problem-feature"><div class="post-in">
-  <div class="post-text">
-    <h2><a href="{{ item.url }}">{{ item.q }}</a></h2>
-    <p class="lede">{{ item.a }}</p>
-    <p class="post-foot sample-links"><a class="read" href="{{ item.url }}">Read the answer →</a></p>
-  </div>
-  <a class="post-shot" href="{{ item.url }}" tabindex="-1" aria-hidden="true"><img src="{{ shot.img }}" alt="" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async"></a>
-</div></div>
+  <li class="card q-card"><a href="{{ item.url }}">
+    <span class="q-icon">{{ icon(ICON[item.art] or "ui_info") }}</span>
+    <span class="q-text"><h2>{{ item.q }}</h2><p>{{ item.a }}</p><span class="read">Read the answer →</span></span>
+  </a></li>
 {%- endif %}{% endfor %}
+</ul>
