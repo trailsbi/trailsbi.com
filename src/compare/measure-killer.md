@@ -31,7 +31,12 @@ related:
 {% from "macros/components.njk" import compareTable with context %}
 Measure Killer, by Brunner BI, is the tool most often recommended on the Power BI forums for finding columns and measures nothing uses. Its free edition works on one model at a time in Power BI Desktop; its Enterprise edition connects to the Power BI service.<sup><a href="#r1">1</a></sup> TrailsBI reads Power BI project files offline and is free and open source.<sup><a href="#r2">2</a></sup>
 
-## Where Measure Killer is stronger
+## Each is stronger at something
+
+<div class="vs-boxes">
+<section class="vs-box">
+
+### Where Measure Killer is stronger
 
 - **It works with the Power BI service.** Enterprise analyses shared semantic models and all their connected reports tenant-wide, including Excel, paginated, composite and downstream reports. TrailsBI only sees reports saved as Power BI projects in the folders you give it.
 - **It can clean up for you.** Enterprise offers one-click online cleanup of objects in service models. TrailsBI lists what to remove and changes nothing.
@@ -39,7 +44,10 @@ Measure Killer, by Brunner BI, is the tool most often recommended on the Power B
 - **It covers Analysis Services models** (SSAS and Azure AS) in Enterprise.
 - **Its free edition is generous** for one model in Desktop: column-level lineage for the open model and removal of unused columns and measures.
 
-## Where TrailsBI helps
+</section>
+<section class="vs-box vs-box--ours">
+
+### Where TrailsBI helps
 
 - **Shared models with many reports, at no cost.** TrailsBI reads a model and every report on it, in as many workspace folders as you give it, for free. In Measure Killer, shared models with connected reports need Enterprise at $108 per user per month, billed annually.<sup><a href="#r1">1</a></sup>
 - **No connection to anything.** No sign-in, no tenant access, no workspace permissions. It reads files, which suits locked-down environments and models with sensitive names.
@@ -48,6 +56,9 @@ Measure Killer, by Brunner BI, is the tool most often recommended on the Power B
 - **Open source.** Apache-2.0, readable Python with no dependencies.
 
 The cost of tools comes up often in forum threads about cleanup:
+
+</section>
+</div>
 
 {% quote "reddit-r6" %}
 

@@ -51,3 +51,9 @@ test("cmd with uv renders the installer switch and a copy button", () => {
 test("the component gallery has no answer panel", () => {
   assert.equal(gallery().querySelector(".answer, .tree"), null);
 });
+
+// A severity badge draws its icon, as in the tool (design decision, 28 Dec 2026): sync-icons reads the
+// ICONS.update blocks of icons.py too, where the sev_ icons are.
+test("icons.json has the severity icons, so no severity badge is drawn empty", () => {
+  for (const k of ["sev_error", "sev_warning", "sev_info", "sev_pass"]) assert.ok(icons.icons[k], `${k} is missing`);
+});

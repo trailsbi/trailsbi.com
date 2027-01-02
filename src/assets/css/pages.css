@@ -618,3 +618,22 @@
 @media (max-width: 700px) { .dp-grid, .dp-ask { grid-template-columns: minmax(0, 1fr); } }
 .dp-mail { display: flex; justify-content: center; margin: -8px 0 24px; }
 .dp-mail .cmd { width: auto; }
+
+/* Comparison pages as the Compare board (design decision, 2 Jan 2027). */
+.article-kicker { display: inline-block; margin: 0 0 14px; padding: 3px 10px; border-radius: 999px; background: var(--tb-surface-subtle); color: var(--tb-text-emphasis, var(--ink)); font-size: 12px; font-weight: 600; }
+.vs-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 0; }
+.vs-box { padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; }
+.vs-box--ours { background: var(--tb-surface-subtle); }
+.article .body .vs-box h3 { margin: 0 0 10px; font-size: 16px; }
+.article .body .vs-box ul { margin: 0; padding-left: 18px; }
+.article .body .vs-box li { font-size: 15px; }
+.article .body .vs-box li strong { font-weight: inherit; }
+.faq-open > h3 { margin: 0; padding: 18px 0 6px; border-top: 1px solid var(--line); font-size: 16px; }
+.faq-open > p { margin: 0 0 18px; color: var(--ink-2); }
+.article-invite { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 48px 0 0; }
+.article-invite .try { padding: 20px 22px; border-radius: 16px; background: var(--tb-surface-subtle); }
+.article-invite .try p { margin: 0 0 12px; }
+.article-invite .try .small { margin: 0 0 12px; font-size: 14px; }
+.article-invite .try .small:last-child { margin: 12px 0 0; }
+@media (max-width: 700px) { .vs-boxes, .article-invite { grid-template-columns: minmax(0, 1fr); } }
+.faq-open { max-width: 38em; }

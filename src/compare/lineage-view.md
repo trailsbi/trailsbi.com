@@ -31,19 +31,30 @@ related:
 {% from "macros/components.njk" import compareTable with context %}
 Lineage view shows the relationships between the items in a workspace and their external dependencies.<sup><a href="#r1">1</a></sup> Impact analysis, opened from a semantic model, shows how many workspaces, reports and dashboards might be affected by a change.<sup><a href="#r2">2</a></sup> TrailsBI reads the project files and follows each column and measure to the visuals that use it.
 
-## Where Power BI's lineage view is stronger
+## Each is stronger at something
+
+<div class="vs-boxes">
+<section class="vs-box">
+
+### Where Power BI's lineage view is stronger
 
 - **It shows what is actually published,** live, in the service, with no files to export.
 - **It covers every item type** in a workspace, including dataflows, dashboards and other Fabric items, not just semantic models and reports.
 - **Impact analysis includes usage:** unique visitors and views on the affected items over the last 30 days.
 - **It can notify contacts** of the affected items about a change.
 
-## Where TrailsBI helps
+</section>
+<section class="vs-box vs-box--ours">
+
+### Where TrailsBI helps
 
 - **It goes below the item.** Columns, measures, visuals and pages, not just which reports use a model.
 - **No permissions needed.** Impact analysis needs write permission on the model; lineage view needs a Pro licence and a Contributor role or above. TrailsBI reads files.<sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup>
 - **Across workspaces.** Impact analysis can't analyse a semantic model shown in lineage but located in another workspace. TrailsBI joins reports to their models across all the workspace folders you give it.
 - **Before you publish.** It checks the change in your project, so broken visuals are found before anyone opens a report.
+
+</section>
+</div>
 
 {% quote "fabric-4298263" %}
 

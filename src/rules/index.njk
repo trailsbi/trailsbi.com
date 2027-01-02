@@ -13,31 +13,28 @@ breadcrumbs: [{ name: Docs, url: /docs/ }, { name: Rules, url: /rules/ }]
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a> / Rules</nav>
 <h1>Rules</h1>
 <p class="lede">The {{ doc.count }} rules behind the <a href="/lineage/health/">Health</a> and <a href="/lineage/ai-readiness/">AI Readiness</a> views. Each has a page with an example and how to fix it.</p>
+{#- As the Rules board (design decision, 2 Jan 2027): a search and severity buttons, each category's count
+    beside its name, its rules as rows of name, severity and what it checks, the first three shown and the
+    rest behind "Show all". Without the script every rule shows. -#}
 <div class="rule-filter" id="rule-filter" hidden>
-  <label class="vh" for="rule-q">Search the rules</label>
-  <input id="rule-q" type="search" placeholder="Search by name, ID or what it's about" autocomplete="off" spellcheck="false">
-  <label class="vh" for="rule-view">View</label>
-  <select id="rule-view">
-    <option value="">Both views</option>
-    {%- for v in doc.views %}
-    <option value="{{ v.view }}">{{ v.name }}</option>
-    {%- endfor %}
-  </select>
-  <label class="vh" for="rule-sev">Severity</label>
-  <select id="rule-sev"><option value="">Any severity</option><option value="error">Error</option><option value="warning">Warning</option><option value="info">Info</option></select>
+  <label class="rule-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="vh">Search the rules</span><input id="rule-q" type="search" placeholder="Search {{ doc.count }} rules" autocomplete="off" spellcheck="false"></label>
+  <div class="tb-segment" id="rule-sev" role="group" aria-label="Severity"><button type="button" data-sev="" aria-pressed="true">All</button><button type="button" data-sev="error" aria-pressed="false">Errors</button><button type="button" data-sev="warning" aria-pressed="false">Warnings</button><button type="button" data-sev="info" aria-pressed="false">Info</button></div>
 </div>
-<p class="rule-count" id="rule-count" role="status"></p>
+<p class="rule-count vh" id="rule-count" role="status"></p>
 {%- for v in doc.views %}{% if v.count %}
 <section class="rule-view" data-view="{{ v.view }}">
   <h2 id="{{ v.id }}">{{ v.name }}</h2>
   {%- for c in v.categories %}
   <div class="rule-cat">
-    <h3 id="{{ c.id }}">{{ c.name }}</h3>
+    <h3 id="{{ c.id }}">{{ c.name }} <span class="rule-n">{{ c.rules.length }}</span></h3>
+    <div class="rule-box">
     <ul class="rule-list">
       {%- for r in c.rules %}
-      <li data-sev="{{ r.severity }}" data-id="{{ r.id }}"><div><a href="{{ r.url }}">{{ r.title }}</a>{{ sev(r.severity) }}</div><p>{{ r.description }}</p></li>
+      <li data-sev="{{ r.severity }}" data-id="{{ r.id }}"><a href="{{ r.url }}">{{ r.title }}</a>{{ sev(r.severity) }}<p>{{ r.description }}</p></li>
       {%- endfor %}
     </ul>
+    {%- if c.rules.length > 3 %}<button type="button" class="rule-all" hidden>Show all {{ c.rules.length }} rules</button>{% endif %}
+    </div>
   </div>
   {%- endfor %}
 </section>

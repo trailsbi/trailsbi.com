@@ -10,6 +10,9 @@ const css = readFileSync(join(repo, "src/trailsbi/web/styles.css"), "utf8");
 const block = py.slice(py.indexOf("ICONS = {"), py.indexOf("\n}", py.indexOf("ICONS = {")));
 const icons = {};
 for (const m of block.matchAll(/^\s*"(\w+)":\s*"(.*)",\s*$/gm)) icons[m[1]] = m[2].replace(/'/g, '"');
+// The ICONS.update(...) blocks after it too: the segmented controls' icons and the severity icons (sev_*).
+for (const u of py.matchAll(/^ICONS\.update\(([\s\S]*?)^\)/gm))
+  for (const m of u[1].matchAll(/^\s*"(\w+)":\s*"(.*)",\s*$/gm)) icons[m[1]] = m[2].replace(/'/g, '"');
 if (Object.keys(icons).length < 50) throw new Error(`Only ${Object.keys(icons).length} icons parsed from icons.py`);
 
 const KINDS = ["source", "query", "table", "column", "calc", "measure", "calcgroup", "visual", "page", "model", "report"];

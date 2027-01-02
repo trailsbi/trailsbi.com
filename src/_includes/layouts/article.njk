@@ -4,6 +4,9 @@
 {% from "macros/components.njk" import cmd, figure as fig, limits as limitsBox, faq as faqList, sources as sourceList, related as relatedList, authorBox with context %}
 {% block content %}
 {%- set body = content | headingIds -%}
+{#- Comparison pages as the Compare board (design decision, 2 Jan 2027): a Compare pill over the title, the
+    questions open, Related in the page, the two invitations at its end, and only "On this page" beside it. -#}
+{%- set isCompare = tags and ("compare" in tags) -%}
 <div class="wrap article">
   <article class="article-main">
     {%- if breadcrumbs and breadcrumbs.length %}
@@ -11,6 +14,7 @@
       {%- for c in breadcrumbs %}<a href="{{ c.url }}">{{ c.name }}</a> / {% endfor %}<span aria-current="page">{{ question or title }}</span>
     </nav>
     {%- endif %}
+    {%- if isCompare %}<p class="article-kicker">Compare</p>{% endif %}
     <h1>{{ question or title }}</h1>
     <p class="lede">{{ lede | safe }}</p>
     <p class="meta">
@@ -28,15 +32,42 @@
     {%- if limits %}{{ limitsBox(limits) }}{% endif %}
     {%- if faq %}
     <h2 id="questions">Questions</h2>
+    {%- if isCompare %}
+    <div class="faq-open">
+      {%- for f in faq %}
+      <h3>{{ f.q }}</h3><p>{{ f.a | safe }}</p>
+      {%- endfor %}
+    </div>
+    {%- else %}
     {{ faqList(faq) }}
+    {%- endif %}
     {%- endif %}
     {%- if sources %}
     <h2 id="sources">Sources</h2>
     {{ sourceList(sources) }}
     {%- endif %}
+    {%- if isCompare %}
+    {%- if related %}
+    <h2 id="related">Related</h2>
+    {{ relatedList(related) }}
+    {%- endif %}
+    <div class="article-invite">
+      <div class="try">
+        <p><strong>Try it on your own project.</strong></p>
+        {{ cmd("cmd-end", "pip install trailsbi") }}
+        <p class="small"><a href="/setup/">Installation →</a></p>
+      </div>
+      <div class="try">
+        <p><strong>Help shape what TrailsBI does next.</strong></p>
+        <p class="small">Half an hour with the TrailsBI team.</p>
+        <a class="btn small" href="/design-partners/">Become a design partner</a>
+      </div>
+    </div>
+    {%- endif %}
     {{ authorBox() }}
   </article>
   <aside class="article-side" aria-label="On this page">
+    {%- if not isCompare %}
     <div class="try">
       <p>Try it on your own project.</p>
       {#- pip only: the box has no pip/uv switch, so it must not follow a choice made elsewhere. #}
@@ -51,6 +82,7 @@
       <p>Help shape what TrailsBI does next. Half an hour with TrailsBI Team.</p>
       <a class="btn small quiet" href="/design-partners/">Become a design partner</a>
     </div>
+    {%- endif %}
     <div>
       <h2 class="side-h">On this page</h2>
       <ul class="toc">
@@ -58,9 +90,10 @@
         {%- if limits %}<li><a href="#limits-h">What it doesn't see</a></li>{% endif %}
         {%- if faq %}<li><a href="#questions">Questions</a></li>{% endif %}
         {%- if sources %}<li><a href="#sources">Sources</a></li>{% endif %}
+        {%- if isCompare and related %}<li><a href="#related">Related</a></li>{% endif %}
       </ul>
     </div>
-    {%- if related %}
+    {%- if related and not isCompare %}
     <div>
       <h2 class="side-h">Related</h2>
       {{ relatedList(related) }}
