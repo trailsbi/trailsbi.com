@@ -3,13 +3,12 @@ layout: layouts/page.njk
 permalink: /samples/
 title: Sample reports from Microsoft, analysed with TrailsBI
 description: TrailsBI pages built from Microsoft's public Power BI sample reports. Open each one in your browser, with every view and what TrailsBI found in it.
-extraCss: [pages.css, live.css]
-livePage: true
+extraCss: [pages.css]
 bodyClass: samples-page no-frame
 breadcrumbs: [{ name: Samples, url: /samples/ }]
 ---
 {#- The samples, laid out like the latest article on Articles (the user, 9 Dec 2026): each sample in its own
-    wide box, its text on the left and its first screenshot on the right, with the hover dots (live.js).
+    wide box, its text on the left and its first screenshot on the right.
     Its footer links to its Scan, Lineage and Diff pages, each on its own (Multiple Workspaces has no Diff);
     the screenshot links to Lineage. -#}
 {%- macro feature(s) -%}

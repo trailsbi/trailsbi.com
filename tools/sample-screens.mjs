@@ -24,7 +24,11 @@ const PICKS = {
   rs: { trace: "Revenue Won", graph: "Revenue Won", table: "Opportunities" },
   ra: { trace: "TotalSales", graph: "TotalSalesTY", table: "Sales" },
 };
-const DARK = new Set(["ss-lineage", "ss-trace", "ss-graph", "ss-model", "ss-reports", "ss-health", "ws-overview"]);
+const DARK = new Set(["ss-lineage", "ss-trace", "ss-graph", "ss-model", "ss-reports", "ss-health", "ws-overview", "ss-cards", "ss-mono", "rs-trace"]);
+// Views drawn for one sample only: the Lineage page's own pictures, so no picture shows twice there (the user,
+// 31 Dec 2026). Cards: Store Sales on the Map in Detailed with Details closed, every card's counts in view.
+// Mono: Store Sales in Compact with entity color off.
+const ONLY = { cards: "ss", mono: "ss" };
 
 const sleep = (p, ms) => p.waitForTimeout(ms);
 async function tab(p, name) { await p.locator(`[data-tab="${name}"]`).first().click(); await sleep(p, 700); }
@@ -68,6 +72,9 @@ const VIEWS = {
   health: async (p) => { await tab(p, "health"); },
   ai: async (p) => { await tab(p, "ai"); },
   summary: async (p) => { await tab(p, "sum"); },
+  cards: async (p) => { await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dDetailed"); await find(p, "Sales TY"); await press(p, "#sideHide"); },
+  // Mono through the page's saved Appearance (trailsbi.icons), read when the page loads; taken off again after.
+  mono: async (p) => { await p.evaluate(() => localStorage.setItem("trailsbi.icons", "mono")); await p.reload({ waitUntil: "networkidle" }); await p.evaluate((t) => document.documentElement.setAttribute("data-theme", t), p.__theme); await sleep(p, 600); await tab(p, "graph"); await press(p, "#lnMap"); await press(p, "#dCompact"); await find(p, "Sales LY"); await press(p, "#sideHide"); },
 };
 
 const server = await startServer(0);
@@ -95,11 +102,14 @@ try {
     for (const [id, k] of Object.entries(PICKS)) {
       for (const [view, go] of Object.entries(VIEWS)) {
         const name = `${id}-${view}`;
+        if (ONLY[view] && ONLY[view] !== id) continue;
         if (theme === "dark" && !DARK.has(name)) continue;
         const p = await open(ctx, id, theme);
         try {
+          p.__theme = theme;
           await go(p, k);
           await snap(p, theme === "dark" ? `${name}-dark` : name);
+          await p.evaluate(() => localStorage.removeItem("trailsbi.icons"));
           if (theme === "light") facts[name] = await text(p);
         } catch (e) { console.log(`  ${name}: ${e.message.split("\n")[0]}`); }
         await p.close();

@@ -6,7 +6,7 @@
 // site's product window, "Free · Open source" bottom left and trailsbi.com in the accent colour bottom right.
 // Writes src/img/og/<slug>.jpg, src/og.jpg (home) and manifest.json; the build tests fail if the questions change without re-running this.
 // Drawn at 2x (2400 x 1260) and saved as JPEG: LinkedIn shrinks a 1200 x 630 PNG into a blurred card, so the
-// Diff, Scan and Lineage cards came out soft (Adnaan, 15 Dec 2026). The page is still laid out at 1200 x 630.
+// Diff, Scan and Lineage cards came out soft (15 Dec 2026). The page is still laid out at 1200 x 630.
 // Usage: npm run og   (needs Playwright's Chromium: npx playwright install chromium)
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -24,7 +24,7 @@ const toolFor = (q) => (components.find((c) => (c.answers || []).includes(q.q)) 
 const images = [...live.map((q) => ({ slug: q.slug, h: q.q, p: q.a, chip: `TrailsBI ${toolFor(q)}` })),
   ...components.map((c) => ({ slug: c.slug, h: c.name, p: c.line.replace(/ (\S+)$/, "\u00a0$1"), chip: "Free tool", tool: true }))];
 // The home page's image (src/og.jpg, the default for every page without its own): the home headline and lead,
-// read from src/index.njk so the image says what the page says (Adnaan, 30 Dec 2026).
+// read from src/index.njk so the image says what the page says (30 Dec 2026).
 const home = read("src/index.njk");
 const homeH = home.match(/<h1 class="h-title">([^<]*)<span>([^<]*)<\/span><\/h1>/);
 const homeP = home.match(/<p class="h-lead">([^<]*)<\/p>/);

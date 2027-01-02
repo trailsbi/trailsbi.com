@@ -1,5 +1,4 @@
 {
-  "_note": "The TrailsBI MCP server's tools as the homepage lists them, and its MCP Registry name (server.json in the tool). tests/home.test.mjs checks both against the tool when it is checked out next to the site.",
-  "tools": ["trailsbi_where_used", "trailsbi_diff", "trailsbi_scan", "trailsbi_lineage", "trailsbi_list"],
-  "registry": "io.github.trailsbi/trailsbi"
+ "_note": "The TrailsBI MCP server's MCP Registry name (server.json in the tool), shown under the homepage's MCP section. tests/home.test.mjs checks it against the tool when it is checked out next to the site. The homepage no longer lists the tools (1 Jan 2027).",
+ "registry": "io.github.trailsbi/trailsbi"
 }

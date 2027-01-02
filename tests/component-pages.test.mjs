@@ -36,7 +36,7 @@ test("each component has its page, with the 2.0 boards' headline, its command, i
     assert.ok(exists(url), `${url} is missing`);
     const doc = page(url);
     assert.equal(doc.querySelector("h1").text.trim(), pages2[c.slug].h1, url);
-    assert.equal(doc.querySelector("main .tb-eyebrow").text.trim(), c.name, url);
+    assert.equal(doc.querySelector("main .p-hero .tb-eyebrow"), null, `${url}: the hero has its old label`); // gone, 1 Jan 2027
     assert.equal(doc.querySelector("title").text, c.title, url);
     assert.equal(doc.querySelector('meta[name="description"]').getAttribute("content"), c.description, url);
     assert.equal(doc.querySelector(".p-hero .p-cmd code").text, pages2[c.slug].command, url);
@@ -65,7 +65,7 @@ test("structured data names each one, free, with its FAQ and a breadcrumb", () =
   }
 });
 
-// 1200 x 630 drawn at 2x, as a JPEG: LinkedIn blurred the 1x PNGs (Adnaan, 15 Dec 2026).
+// 1200 x 630 drawn at 2x, as a JPEG: LinkedIn blurred the 1x PNGs (15 Dec 2026).
 test("each page has its own share image, 1200 x 630 at 2x", () => {
   for (const c of components()) {
     const og = page(`/${c.slug}/`).querySelector('meta[property="og:image"]').getAttribute("content");
@@ -175,4 +175,13 @@ test("the Scan and Diff pages show the tool's own Shop runs", () => {
   }
   for (const td of page("/scan/").querySelectorAll(".h-table tbody td.tb-mono")) assert.match(td.text, /^.{2}\*{5}$/);
   assert.ok(norm(out.diff).includes(norm(page("/diff/").querySelector(".h-v-bad").text)));
+});
+
+// Each Lineage-view picture shows once on the Lineage page (the user, 31 Dec 2026: the same Store Sales
+// picture was there four times): the hero, the cards, the Details pane and Appearance each have their own.
+test("the Lineage page shows each Lineage-view picture once", () => {
+  const srcs = page("/lineage/").querySelectorAll("main img.shot-light").map((i) => i.getAttribute("src"))
+    .filter((s) => /-(trace|cards|mono)\.jpg$/.test(s));
+  assert.equal(srcs.length, 4, srcs.join(" "));
+  assert.equal(new Set(srcs).size, 4, srcs.join(" "));
 });

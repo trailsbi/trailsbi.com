@@ -551,18 +551,18 @@ test("Scan and Diff on a laptop have no side lines", async () => {
   }
 });
 
-// The tool pages' hero (2.0 boards): the tool's name above a centred title, the lede and its command, then the
+// The tool pages' hero (2.0 boards): a centred title with no label above it (1 Jan 2027), the lede and its command, then the
 // product window with that tool's own report, under the floating header.
 test("Scan, Lineage and Diff on a laptop and a phone: the hero starts under the header, then the tool's window", async () => {
   for (const u of ["/scan/", "/lineage/", "/diff/"]) for (const [w, h] of [[1440, 900], [390, 844]]) {
     const { page, context } = await open(u, { viewport: { width: w, height: h } });
     const r = await page.evaluate(() => {
-      const header = document.querySelector(".top").getBoundingClientRect().bottom, eyebrow = document.querySelector(".p-hero .tb-eyebrow").getBoundingClientRect(), win = document.querySelector(".h-stage .h-window").getBoundingClientRect(), hero = document.querySelector(".p-hero").getBoundingClientRect();
-      return { gap: Math.round(eyebrow.top - header), after: Math.round(win.top - hero.bottom), name: document.querySelector(".p-hero .tb-eyebrow").textContent.trim() };
+      const header = document.querySelector(".top").getBoundingClientRect().bottom, eyebrow = document.querySelector(".p-hero h1").getBoundingClientRect(), win = document.querySelector(".h-stage .h-window").getBoundingClientRect(), hero = document.querySelector(".p-hero").getBoundingClientRect();
+      return { gap: Math.round(eyebrow.top - header), after: Math.round(win.top - hero.bottom), name: document.querySelectorAll(".p-hero .tb-eyebrow").length };
     });
     assert.ok(r.gap >= 40, `${u} at ${w}px: the hero starts ${r.gap}px under the header`);
     assert.ok(r.after >= 0 && r.after <= 40, `${u} at ${w}px: the window is ${r.after}px under the hero`);
-    assert.match(r.name, /^TrailsBI (Scan|Lineage|Diff)$/, u);
+    assert.equal(r.name, 0, `${u}: the label is back`);
     await context.close();
   }
 });

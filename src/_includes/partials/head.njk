@@ -12,7 +12,7 @@
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 {#- ?v= makes LinkedIn and others fetch the images again after a redesign; raise it when they change (the user, 14 Dec 2026; 3 for the sharper 2x JPEGs, 15 Dec 2026; 4 for the 2.0 frame, 5 for the 2.0 home image, 30 Dec 2026; 6 for "Now it takes seconds", 31 Dec 2026). #}
 <meta property="og:image" content="{{ site.url }}{{ ogImage or '/og.jpg' }}?v=6">
-{#- The size and type, so LinkedIn makes its large card and not the blurred 160 px thumbnail (Adnaan, 15 Dec 2026):
+{#- The size and type, so LinkedIn makes its large card and not the blurred 160 px thumbnail (15 Dec 2026):
     the images (tools/og-images.mjs), /og.jpg included, are 1200 x 630 drawn at 2x. #}
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="2400">
@@ -27,12 +27,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="TrailsBI blog" href="/blog/feed.xml">
-{#- What the audit's Link headers would say, in HTML, because GitHub Pages can't send headers (Adnaan, 26 Dec 2026):
+{#- What the audit's Link headers would say, in HTML, because GitHub Pages can't send headers (26 Dec 2026):
     the sitemap, and /llms.txt as the description of the whole site for agents. #}
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="describedby" type="text/plain" title="llms.txt" href="/llms.txt">
 {#- The page's Markdown copy, for agents (lib/markdown-copy.js): the pages llms.txt lists. GitHub Pages can't
-    answer Accept: text/markdown, so this link is how an agent finds it (Adnaan, 26 Dec 2026). #}
+    answer Accept: text/markdown, so this link is how an agent finds it (26 Dec 2026). #}
 {%- if page.outputPath and page.outputPath.endsWith(".html") and not draft and not eleventyExcludeFromCollections and page.url != "/404.html" %}
 <link rel="alternate" type="text/markdown" href="{{ page.url | markdownUrl }}">
 {%- endif %}
@@ -41,9 +41,6 @@
 {#- Pages of the site that keep the docs menu also need docs.css. #}
 {%- set sheets = extraCss or [] %}{% if page.url in docs.linked and "docs.css" not in sheets %}{% set sheets = sheets.concat(["docs.css"]) %}{% endif %}
 <link rel="stylesheet" href="/assets/css/{{ sheets | cssBundle }}.css">
-{%- if livePage %}
-<script src="/assets/js/init.js"></script>
-{%- endif %}
 {%- if page.url == "/" or page.url == "/lineage/" %}
 <script src="/assets/js/visual-link.js"></script>
 {%- endif %}

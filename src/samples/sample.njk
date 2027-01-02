@@ -6,8 +6,7 @@ pagination:
   alias: s
   addAllPagesToCollections: true
 permalink: "/samples/{{ s.title | slugify }}/lineage/"
-extraCss: [pages.css, live.css]
-livePage: true
+extraCss: [pages.css]
 bodyClass: no-frame
 tool: lineage
 ---
@@ -19,7 +18,7 @@ tool: lineage
     {%- for st in s.stats %}<div><dt>{{ st.label }}</dt><dd>{{ st.n }}</dd></div>{% endfor %}
   </dl>
   <div class="actions"><a class="btn" href="{{ s.links[0].href }}">Open the Lineage report</a></div>
-  {#- The views as Articles' cards, two to a row, with the hover dots (the user, 9 Dec 2026). -#}
+  {#- The views as Articles' cards, two to a row (the user, 9 Dec 2026). -#}
   <div class="view-cards">
     {%- for v in s.views %}
     <figure class="card fig">
