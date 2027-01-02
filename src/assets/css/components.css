@@ -183,6 +183,7 @@
 :is(.prose, .article-main) .lede { color: var(--tb-text-subtle); font-size: var(--fs-lede); }
 :is(.prose, .article-main .body) :not(pre):not(.cmd) > code { padding: 1px 6px; border-radius: 6px; background: var(--tb-surface-subtle); color: var(--tb-text-emphasis); font-size: .88em; }
 :is(.prose, .article-main .body) pre { padding: 16px 18px; border: 0; border-radius: 12px; background: var(--tb-code-surface); color: var(--tb-code-text); font-size: 13px; line-height: 1.65; }
+:is(.prose, .article-main .body) pre code { padding: 0; background: none; color: inherit; font-size: inherit; }
 .article-main .body .cmd { border: 0; border-radius: 12px; background: var(--tb-code-surface); min-height: 48px; padding: 8px 10px 8px 18px; }
 .article-main .body .cmd code { color: var(--tb-code-text); font-size: 13px; }
 .article-main .body .cmd .copy { width: 28px; height: 28px; border-radius: 7px; background: color-mix(in srgb, var(--tb-code-text) 10%, transparent); color: var(--tb-code-text); }

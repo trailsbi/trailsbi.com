@@ -183,6 +183,7 @@
 .docs-body :not(pre) > code { padding: 1px 6px; border-radius: 6px; background: var(--tb-surface-subtle); color: var(--tb-text-emphasis); font-size: .88em; }
 .docs-body pre, :is(.docs-body, .prose) .cmd { border: 0; border-radius: 12px; background: var(--tb-code-surface); color: var(--tb-code-text); }
 .docs-body pre { padding: 16px 18px; font-size: 13px; line-height: 1.65; }
+:is(.docs-body, .prose) pre code { padding: 0; background: none; color: inherit; font-size: inherit; } /* light theme: the code keeps the dark box's light text (design decision, 2 Jan 2027) */
 :is(.docs-body, .prose) .cmd { min-height: 48px; padding: 8px 10px 8px 18px; }
 :is(.docs-body, .prose) .cmd code { padding: 0; background: none; color: var(--tb-code-text); font-size: 13px; }
 :is(.docs-body, .prose) .cmd .copy { width: 28px; height: 28px; border-radius: 7px; background: color-mix(in srgb, var(--tb-code-text) 10%, transparent); color: var(--tb-code-text); }
