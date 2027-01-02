@@ -12,8 +12,8 @@ order: 1
 breadcrumbs:
   - { name: Docs, url: /docs/ }
 figure:
-  img: /img/ws-workspace.jpg
-  alt: "TrailsBI Workspace view on Microsoft's samples arranged as two workspaces, with one semantic model and its three reports selected"
+  img: /samples/img/ws-overview.jpg
+  alt: "TrailsBI Workspace view on Microsoft's samples arranged as two workspaces, with the Competitive Marketing Analysis semantic model and its three reports selected"
   width: 1600
   height: 900
   caption: "The Workspace view across two workspace folders of Microsoft's samples."

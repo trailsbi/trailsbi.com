@@ -546,3 +546,5 @@
 .samples-page .samples-band .tb-band p { margin: 14px 0 0; max-width: 600px; font-size: 18px; line-height: 1.5; color: var(--tb-text-inverted-subtle); }
 .samples-band .tb-band a { text-decoration: none; }
 .samples-band .h-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }   /* as in v2.css, which this page does not load */
+/* "See it on a real model" in a grey box, as the docs view board shows it (design decision, 2 Jan 2027). */
+.sample-link { margin: 28px 0 0; padding: 14px 18px; border-radius: var(--tb-radius-xl, 12px); background: var(--tb-surface-muted, var(--paper-2)); }

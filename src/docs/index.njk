@@ -8,25 +8,20 @@ description: How to install and run TrailsBI, compare versions of a Power BI pro
 breadcrumbs: [{ name: Docs, url: /docs/ }]
 bodyClass: docs-home
 ---
-{#- Each section as its "home" in nav.json says: big cards, small cards with the drawing on the left, both for the
-    pages that have a drawing, or a list of all its pages. Without one, it's in the menu only. #}
-<h1 class="vh">Docs</h1>
+{#- The docs home as its board lays it out (design decision, 2 Jan 2027): no menu beside it, the title and a line on
+    what the docs cover, then each section of nav.json as text cards, three to a row, every page of it. The search
+    stays under the line. #}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/" aria-current="page">Docs</a></nav>
+<h1>Docs</h1>
+<p class="lede docs-lede">How to install and run TrailsBI, compare versions of a Power BI project, check it for secrets, and understand the files it writes.</p>
 {% include "partials/docs-search.njk" %}
-{%- for section in docs.sections %}{% if section.home %}
+{%- for section in docs.sections %}
 <section>
-  {%- if section.home != "big" %}<h2>{{ section.name }}</h2>{% endif %}
-  {%- if section.home == "list" %}
-  <ul class="docs-list">
+  <h2>{{ section.name }}</h2>
+  <ul class="docs-cards docs-grid3">
     {%- for p in section.pages %}
-    <li><a href="{{ p.url }}">{{ p.title }}</a><p>{{ p.description }}</p></li>
+    <li><div class="docs-text"><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.description }}</p></div></li>
     {%- endfor %}
   </ul>
-  {%- else %}
-  <ul class="docs-cards docs-{{ section.home }}">
-    {%- for p in section.pages %}{% if p.art %}
-    <li><div class="docs-art">{% docsArt p.art %}</div><div class="docs-text"><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.description }}</p></div></li>
-    {%- endif %}{% endfor %}
-  </ul>
-  {%- endif %}
 </section>
-{%- endif %}{% endfor %}
+{%- endfor %}

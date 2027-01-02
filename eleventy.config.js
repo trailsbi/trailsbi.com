@@ -7,7 +7,7 @@ import yaml from "js-yaml";
 import markdownIt from "markdown-it";
 import { jsonldFor } from "./lib/jsonld.js";
 import { releaseChanges } from "./lib/changelog.js";
-import { readDocs } from "./lib/docs.js";
+import { lastChanged, readDocs } from "./lib/docs.js";
 import { docsArt } from "./lib/docs-art.js";
 import { lineageArt } from "./lib/lineage-art.js";
 import release from "./src/_data/release.js";
@@ -132,6 +132,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("readableDate", (d) => {
     const date = d instanceof Date ? d : new Date(d + "T00:00:00Z");
     return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  });
+  // A site file's last change in git (the docs' Updated date), and the page before and after one in the docs' menu.
+  eleventyConfig.addFilter("siteUpdated", (inputPath = "") => lastChanged(".", inputPath.replace(/^\.\//, "")));
+  eleventyConfig.addFilter("menuAround", (order = [], url = "") => {
+    const i = order.findIndex((o) => o.url === url);
+    return i < 0 ? { prev: null, next: null } : { prev: order[i - 1] ?? null, next: order[i + 1] ?? null };
   });
   eleventyConfig.addFilter("isoDate", (d) => {
     const date = d instanceof Date ? d : new Date(d);

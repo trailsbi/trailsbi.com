@@ -9,12 +9,5 @@ permalink: "{{ doc.url }}"
 <div class="docs-body">
 {{ doc.html | safe }}
 </div>
-<div class="docs-foot">
-  {%- if doc.prev or doc.next %}
-  <nav class="docs-steps" aria-label="Previous and next page">
-    {%- if doc.prev %}<a class="docs-prev" href="{{ doc.prev.url }}"><span>Previous</span>{{ doc.prev.title }}</a>{% endif %}
-    {%- if doc.next %}<a class="docs-next" href="{{ doc.next.url }}"><span>Next</span>{{ doc.next.title }}</a>{% endif %}
-  </nav>
-  {%- endif %}
-  <p>Something wrong or missing? <a href="{{ site.github }}/issues">Tell us on GitHub</a>.</p>
-</div>
+{%- set prev = doc.prev %}{% set next = doc.next %}{% set edit = doc.edit %}{% set updated = doc.updated %}
+{% include "partials/docs-foot.njk" %}

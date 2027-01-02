@@ -12,7 +12,7 @@ order: 6
 breadcrumbs:
   - { name: Docs, url: /docs/ }
 figure:
-  img: /img/cma-ai.jpg
+  img: /samples/img/cma-ai.jpg
   alt: "TrailsBI AI Readiness view on Microsoft's Competitive Marketing Analysis sample"
   width: 1600
   height: 900

@@ -12,7 +12,7 @@ order: 3
 breadcrumbs:
   - { name: Docs, url: /docs/ }
 figure:
-  img: /img/ra-diagram.jpg
+  img: /samples/img/ra-diagram.jpg
   alt: "TrailsBI Model view relationship diagram on Microsoft's Retail Analysis sample"
   width: 1600
   height: 900

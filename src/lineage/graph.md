@@ -13,10 +13,10 @@ order: 2
 breadcrumbs:
   - { name: Docs, url: /docs/ }
 figure:
-  img: /img/hero-lineage.jpg
-  alt: "TrailsBI Lineage view with Units YoY Change selected on Microsoft's Competitive Marketing Analysis sample"
-  width: 2000
-  height: 697
+  img: /samples/img/lin-lineage.jpg
+  alt: "TrailsBI Lineage view with Units Previous Year selected on Microsoft's Competitive Marketing Analysis sample"
+  width: 1600
+  height: 900
   caption: "The Lineage view on Microsoft's Competitive Marketing Analysis sample."
 sample:
   href: /samples/live/cma.html

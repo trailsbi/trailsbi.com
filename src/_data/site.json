@@ -4,6 +4,7 @@
   "tagline": "Free tools for Power BI projects: Lineage, Scan and Diff.",
   "github": "https://github.com/trailsbi/trailsbi",
   "visualRepo": "https://github.com/trailsbi/trailsbi-visual",
+  "siteRepo": "https://github.com/trailsbi/trailsbi.com",
   "youtube": "https://youtube.com/@trailsbi",
   "pypi": "https://pypi.org/project/trailsbi/",
   "marketplace": "https://marketplace.microsoft.com/en-us/product/trailsbi.trailsbi",

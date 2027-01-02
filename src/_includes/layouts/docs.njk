@@ -1,8 +1,8 @@
 {% extends "layouts/base.njk" %}
 {#- The docs: the menu and search, the text, and "On this page". -#}
 {% block content %}
-<div class="wrap docs">
-  {% include "partials/docs-menu.njk" %}
+<div class="wrap docs{% if bodyClass == 'docs-home' %} docs-wide{% endif %}">
+  {%- if bodyClass != 'docs-home' %}{% include "partials/docs-menu.njk" %}{% else %}<script src="/assets/js/docs.js"></script>{% endif %}
   <div class="docs-main">
     {{ content | safe }}
     <p class="docs-ask">Using TrailsBI at work? <a href="/design-partners/">Help shape what it does next</a>.</p>

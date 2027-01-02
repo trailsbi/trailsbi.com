@@ -28,9 +28,12 @@
     </div>
     <h2 id="answers-these-questions">Answers these questions</h2>
     {{ relatedList(answers) | replace('class="related"', 'class="related answers"') | safe }}
-    <p class="sample-link">See it on a real model: <a href="{{ sample.href }}">{{ sample.name }}</a>. Open the {{ sample.view }} view from the side rail.</p>
+    <p class="sample-link">See it on a real model: <a href="{{ sample.href }}">{{ sample.name }}</a>. Open the {{ sample.view }} view from the sidebar.</p>
   </article>
   {%- if inDocs %}
+  {%- set around = docs.order | menuAround(page.url) %}{% set prev = around.prev %}{% set next = around.next %}
+  {%- set edit = site.siteRepo + "/edit/main/" + (page.inputPath | replace("./", "")) %}{% set updated = page.inputPath | siteUpdated %}
+  {% include "partials/docs-foot.njk" %}
   </div>
   <aside class="docs-toc" aria-label="On this page">
     <h2 class="side-h">On this page</h2>

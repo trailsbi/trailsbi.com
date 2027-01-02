@@ -1,0 +1,13 @@
+{#- The end of a docs page, as the docs boards show it (design decision, 2 Jan 2027): the previous and next page
+    in the menu as two cards, then Edit this page on GitHub and the day it last changed. Set prev, next, edit,
+    updated before the include. #}
+<div class="docs-foot">
+  {%- if prev or next %}
+  <nav class="docs-steps" aria-label="Previous and next page">
+    {%- if prev %}<a class="docs-prev" href="{{ prev.url }}"><span>Previous</span>{{ prev.title }}</a>{% else %}<span class="docs-step-gap" aria-hidden="true"></span>{% endif %}
+    {%- if next %}<a class="docs-next" href="{{ next.url }}"><span>Next</span>{{ next.title }}</a>{% endif %}
+  </nav>
+  {%- endif %}
+  <p class="docs-meta"><a href="{{ edit }}">Edit this page on GitHub</a>{% if updated %} <span aria-hidden="true">·</span> Updated <time datetime="{{ updated }}">{{ updated | readableDate }}</time>{% endif %}</p>
+  <p>Something wrong or missing? <a href="{{ site.github }}/issues">Tell us on GitHub</a>.</p>
+</div>

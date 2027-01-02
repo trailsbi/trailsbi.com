@@ -3,7 +3,8 @@
 (function () {
   var menu = document.querySelector(".docs-menu");
   var wide = matchMedia("(min-width: 1024px)");
-  function fit() { menu.open = wide.matches; }
+  // The docs home has no menu (design decision, 2 Jan 2027), only the search.
+  function fit() { if (menu) menu.open = wide.matches; }
   fit();
   wide.addEventListener("change", fit);
   // The docs home has its search in the text, which comes after this script.
@@ -115,7 +116,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || /^(input|textarea|select)$/i.test(e.target.tagName)) return;
     e.preventDefault();
-    if (menu.contains(box)) menu.open = true;
+    if (menu && menu.contains(box)) menu.open = true;
     input.focus();
   });
   }

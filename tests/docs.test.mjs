@@ -15,6 +15,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const FIXTURE = join(ROOT, "tests", "fixtures", "trailsbi");
 const OPTS = { github: "https://github.com/trailsbi/trailsbi", version: "2.0.0", site: "https://trailsbi.com" };
 const docs = readDocs(FIXTURE, OPTS);
+const docsOf = (dir) => readDocs(dir, OPTS);
 const html = (slug) => parse(docs.pages.find((p) => p.slug === slug).html);
 
 /** A copy of the fixture, changed. */
@@ -46,9 +47,12 @@ test("the page's own title is in its file only: the site shows the menu's", () =
   assert.equal(html("diff").querySelector("h1"), null);
 });
 
-test("each page knows the one before and after it", () => {
+// Previous and next follow the menu, the site's own pages in it included (design decision, 2 Jan 2027).
+test("each page knows the one before and after it in the menu", () => {
   const [diff, scan] = docs.pages;
-  assert.deepEqual([diff.prev, diff.next?.url, scan.prev?.url, scan.next], [null, "/docs/scan/", "/docs/diff/", null]);
+  assert.deepEqual([diff.prev?.url, diff.next?.url, scan.prev?.url, scan.next], ["/setup/", "/docs/scan/", "/docs/diff/", null]);
+  assert.deepEqual(docs.order.map((o) => o.url), ["/setup/", "/docs/diff/", "/docs/scan/"]);
+  assert.match(diff.edit, /\/edit\/main\/docs\/impact\.md$/);
 });
 
 test("headings have the ids GitHub gives them, so a link works in both places", () => {
@@ -122,7 +126,7 @@ test("search has the text of every section, with where it is", () => {
 
 test("a trailsbi without docs has none", () => {
   const dir = changed((d) => rmSync(d, { recursive: true }));
-  assert.deepEqual(readDocs(dir, OPTS), { pages: [], sections: [], search: [], home: [], linked: [], rules: [], ruleIndex: [] });
+  assert.deepEqual(readDocs(dir, OPTS), { pages: [], sections: [], search: [], home: [], linked: [], order: [], rules: [], ruleIndex: [] });
   rmSync(dir, { recursive: true });
 });
 
@@ -152,7 +156,9 @@ test("with docs, the site has the pages, the menu entries, the index and the sit
   rmSync(out, { recursive: true });
 });
 
-test("docs home: search on top, then each section as its home in nav.json says", () => {
+// The docs home as its board lays it out (design decision, 2 Jan 2027): the title and a line, the search, then every
+// section of nav.json as text cards, every page of it, and no menu beside it.
+test("docs home: title, a line and the search on top, then every section as text cards", () => {
   const dir = changed((d) => {
     const nav = JSON.parse(readFileSync(join(d, "nav.json"), "utf8"));
     nav.sections.push({ name: "Reference", home: "list", pages: [{ title: "T", url: "/trust/", description: "About T" }] });
@@ -162,21 +168,24 @@ test("docs home: search on top, then each section as its home in nav.json says",
   const { out, r, read } = build(dir);
   assert.equal(r.status, 0, r.stderr);
   const home = parse(read("docs/index.html"));
-  const of = (kind) => home.querySelectorAll(`.docs-cards.docs-${kind} > li`).map((c) => [c.querySelector("h3 a").getAttribute("href"), c.querySelector("svg")?.getAttribute("class")]);
-  assert.deepEqual(of("big"), [["/setup/", "da da-install"]]);
-  assert.deepEqual(of("small"), [["/docs/diff/", "da da-diff"]], "a guide without a drawing is in the menu only");
-  assert.deepEqual(home.querySelectorAll(".docs-list > li").map((c) => [c.querySelector("a").getAttribute("href"), c.querySelector("p").text]), [["/trust/", "About T"]]);
-  assert.equal(home.querySelector("h1").getAttribute("class"), "vh", "the heading is for screen readers only");
-  assert.equal(home.querySelector(".lede"), null);
-  assert.deepEqual(home.querySelectorAll(".docs-main h2").map((h) => h.text), ["Guides", "Reference"]);
-  for (const svg of home.querySelectorAll(".docs-cards svg")) assert.equal(svg.getAttribute("aria-hidden"), "true");
+  assert.deepEqual(home.querySelectorAll(".docs-main section").map((s) => [s.querySelector("h2").text, s.querySelectorAll(".docs-cards > li").map((c) => [c.querySelector("h3 a").getAttribute("href"), c.querySelector("p").text])]), [
+    ["Get started", [["/setup/", docsOf(dir).sections[0].pages[0].description]]],
+    ["Guides", docsOf(dir).sections[1].pages.map((p) => [p.url, p.description])],
+    ["Reference", [["/trust/", "About T"]]],
+    ["Help", [["/support/", "x"]]],
+  ]);
+  assert.equal(home.querySelectorAll(".docs-cards svg").length, 0, "a card still has a drawing");
+  assert.equal(home.querySelector("h1").text, "Docs");
+  assert.ok(home.querySelector(".lede"), "no line under the title");
+  assert.equal(home.querySelector(".docs-nav"), null, "the docs home has the menu");
   const inside = home.querySelector(".docs-main").innerHTML;
   assert.ok(inside.indexOf('id="docs-search"') > 0 && inside.indexOf('id="docs-search"') < inside.indexOf("docs-cards"), "the search isn't on top");
   for (const id of ["docs-search", "docs-results", "docs-status"]) assert.equal(home.querySelectorAll(`[id="${id}"]`).length, 1, id);
-  assert.ok(!home.querySelectorAll(".docs-nav a").some((a) => a.getAttribute("href") === "/docs/"), "Home is still in the menu");
-  assert.ok(home.querySelectorAll(".docs-nav a").some((a) => a.getAttribute("href") === "/support/"), "Help isn't in the menu");
   assert.ok(home.querySelectorAll("header.top a").some((a) => a.getAttribute("href") === "/docs/"));
-  assert.ok(parse(read("docs/diff/index.html")).querySelector(".docs-left #docs-search"), "a page has the search in its menu");
+  const diff = parse(read("docs/diff/index.html"));
+  assert.ok(diff.querySelector(".docs-left #docs-search"), "a page has the search in its menu");
+  assert.ok(!diff.querySelectorAll(".docs-nav a").some((a) => a.getAttribute("href") === "/docs/"), "Home is still in the menu");
+  assert.ok(diff.querySelectorAll(".docs-nav a").some((a) => a.getAttribute("href") === "/support/"), "Help isn't in the menu");
   rmSync(out, { recursive: true });
   rmSync(dir, { recursive: true });
 });
@@ -245,7 +254,7 @@ test("without docs, the site builds and nothing links to them", () => {
 test("every docs page of this build has the menu, the search and one title", { skip: !exists("/docs/") }, () => {
   for (const u of pages().filter((x) => x.startsWith("/docs/"))) {
     const d = page(u);
-    assert.ok(d.querySelector(".docs-nav") && d.querySelector("#docs-search"), u);
+    assert.ok((u === "/docs/" || d.querySelector(".docs-nav")) && d.querySelector("#docs-search"), u);
     assert.equal(d.querySelectorAll("h1").length, 1, u);
   }
 });

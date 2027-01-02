@@ -88,13 +88,13 @@ test("docs on a laptop: the menu is open even when it was closed on a narrow win
 });
 
 for (const w of [320, 390, 820]) {
+  // The docs home has no menu (design decision, 2 Jan 2027); a docs page's menu is closed on a narrow screen.
   test(`docs at ${w}px: the menu is closed, opens with a click, and leads to a page`, { skip }, async () => {
-    const { page, context } = await open(HOME, { viewport: { width: w, height: 800 } });
+    const { page, context } = await open(PAGE, { viewport: { width: w, height: 800 } });
     assert.ok(!(await page.locator(".docs-nav").isVisible()));
-    assert.ok((await page.locator("#docs-search").boundingBox()).y < 220, "the search is far down");
     await page.locator(".docs-menu > summary").click();
-    await page.locator(`.docs-nav a[href="${PAGE}"]`).click();
-    await page.waitForURL("**" + PAGE);
+    await page.locator('.docs-nav a[href="/docs/scan/"]').click();
+    await page.waitForURL("**/docs/scan/");
     assert.ok(!(await page.locator(".docs-toc").isVisible()));
     await context.close();
   });
@@ -113,7 +113,7 @@ for (const w of [320, 390, 820]) {
 test("docs without JavaScript: the menu is there, and no search box that does nothing", { skip }, async () => {
   for (const [w, u] of [[390, PAGE], [1280, PAGE], [390, HOME], [1280, HOME]]) {
     const { page, context } = await open(u, { javaScriptEnabled: false, viewport: { width: w, height: 800 } });
-    assert.ok(await page.locator(".docs-nav").isVisible(), `${w}px`);
+    if (u === PAGE) assert.ok(await page.locator(".docs-nav").isVisible(), `${w}px`);
     assert.ok(!(await page.locator("#docs-search").isVisible()), `${w}px`);
     await context.close();
   }
@@ -127,63 +127,38 @@ test("docs in print: no menu, search or On this page", { skip }, async () => {
   await context.close();
 });
 
-for (const [w, cols] of [[1440, 2], [1100, 2], [820, 2], [390, 1], [320, 1]]) {
-  test(`docs home at ${w}px: the search, two big cards, eight small ones and a list, nothing cut off`, { skip }, async () => {
+// The docs home as its board lays it out (design decision, 2 Jan 2027): the search under the title, then every
+// section as text cards, three to a row on a laptop, two on a tablet, one on a phone, nothing cut off.
+for (const [w, cols] of [[1440, 3], [1100, 3], [820, 2], [390, 1], [320, 1]]) {
+  test(`docs home at ${w}px: the search, then every section's cards, ${cols} to a row, nothing cut off`, { skip }, async () => {
     const { page, context } = await open(HOME, { viewport: { width: w, height: 900 } });
     const r = await page.evaluate(() => {
       const box = (el) => el.getBoundingClientRect(), all = (s) => [...document.querySelectorAll(s)];
-      const big = all(".docs-big > li"), small = all(".docs-small > li");
-      const space = small.map((c) => { const s = c.querySelector(".docs-art svg"), m = box(s.querySelector(".da-main")), b = box(s.querySelector(".da-back")); return [m.left - box(c).left, box(c.querySelector("h3")).left - b.right]; });
-      const cols = (list) => new Set(list.map((c) => Math.round(box(c).left))).size;
-      const size = (list) => new Set(list.map((c) => `${Math.round(box(c.querySelector("svg")).width)}x${Math.round(box(c.querySelector("svg")).height)}`)).size;
-      const cs = getComputedStyle(small[0].querySelector(".docs-art"));
+      const cards = all(".docs-cards > li"), lineage = all(".docs-main section").find((s) => s.querySelector("h2").textContent.trim() === "Lineage");
       return {
-        n: [big.length, small.length, all(".docs-list > li").length],
-        cols: [cols(big), cols(small)],
-        near: space.filter(([l, r]) => l < 20 || r < 20 || Math.abs(l - r) > 2).map((x) => x.map(Math.round)),
-        // the guides are grouped by component (Lineage, Diff, Scan): within a group the cards are one height
-        heights: Math.max(...all(".docs-small").map((g) => new Set([...g.children].map((c) => Math.round(box(c).height))).size)),
-        sizes: [size(big), size(small)],
-        left: small.filter((c) => box(c.querySelector("svg")).right <= box(c.querySelector("h3")).left).length,
-        cut: [...big, ...small].filter((c) => { const s = box(c.querySelector("svg")); return [".da-main", ".da-back"].some((q) => { const b = box(c.querySelector(q)); return b.left < s.left - 1 || b.right > s.right + 1; }); }).length,
-        over: all(".docs-cards > li").filter((c) => c.scrollWidth > c.clientWidth).length,
-        plain: [cs.backgroundColor, cs.borderRightWidth],
-        search: [Math.round(box(document.getElementById("docs-search")).height), Math.round(box(document.getElementById("docs-search")).width), Math.round(box(document.querySelector(".docs-main")).width), box(document.getElementById("docs-search")).bottom < box(big[0]).top],
+        n: cards.length, menu: !!document.querySelector(".docs-nav"),
+        cols: new Set([...lineage.querySelectorAll(".docs-cards > li")].map((c) => Math.round(box(c).left))).size,
+        over: cards.filter((c) => c.scrollWidth > c.clientWidth).length,
+        wide: document.documentElement.scrollWidth <= innerWidth,
+        search: box(document.getElementById("docs-search")).bottom < box(cards[0]).top,
       };
     });
-    assert.deepEqual(r.n, [2, 8, 7]); // Scan 1, Lineage's six views (the user, 9 Dec 2026), Diff 1; list +2: Python, MCP for Agents (1.9.3); +1: Rules
-    assert.deepEqual(r.cols, [cols, cols]);
-    assert.deepEqual(r.near, [], "a small card's drawing has the same space on both sides, 20px or more");
-    assert.equal(r.heights, 1, "the small cards differ in height");
-    assert.deepEqual([r.sizes, r.left, r.cut, r.over], [[1, 1], 8, 0, 0]);
-    assert.deepEqual(r.plain, ["rgba(0, 0, 0, 0)", "0px"], "a small card's drawing has no panel and no line");
-    assert.ok(r.search[0] >= 48 && r.search[1] >= Math.min(r.search[2], 480) - 1 && r.search[3], `search ${r.search}`);
+    assert.ok(r.n >= 25, `${r.n} cards`);
+    assert.equal(r.menu, false, "the docs home has the menu");
+    assert.equal(r.cols, cols);
+    assert.deepEqual([r.over, r.wide, r.search], [0, true, true]);
     await context.close();
   });
 }
 
-test("docs home: the menu's and the footer's headings are those of every docs page", { skip }, async () => {
+test("docs home: the footer's headings are those of every docs page", { skip }, async () => {
   const sizes = [];
   for (const u of [HOME, PAGE]) {
     const { page, context } = await open(u);
-    sizes.push(await page.evaluate(() => [".docs-nav h2", ".foot h2"].map((s) => { const c = getComputedStyle(document.querySelectorAll(s)[1]); return [c.fontSize, c.marginTop, c.marginBottom]; })));
+    sizes.push(await page.evaluate(() => [".foot h2"].map((s) => { const c = getComputedStyle(document.querySelectorAll(s)[1]); return [c.fontSize, c.marginTop, c.marginBottom]; })));
     await context.close();
   }
   assert.deepEqual(sizes[0], sizes[1]);
-});
-
-test("docs home: the drawings are one set: same height, same place, same distance to the shape behind", { skip }, async () => {
-  const { page, context } = await open(HOME, { viewport: { width: 1440, height: 900 } });
-  const all = await page.evaluate(() => [...document.querySelectorAll(".docs-cards svg")].map((svg) => {
-    const m = svg.getScreenCTM(); // of the drawing, which a small card shows the middle of
-    const b = (s) => { const r = svg.querySelector(s).getBoundingClientRect(); return { x: (r.x - m.e) / m.a, y: (r.y - m.f) / m.d, w: r.width / m.a, h: r.height / m.d }; };
-    const main = b(".da-main"), back = b(".da-back");
-    const n = (v) => Math.round(v * 2) / 2;
-    return { dx: n(back.x - main.x), dy: n(back.y - main.y), y: n(main.y), h: n(main.h), center: n((main.x + back.x + back.w) / 2) };
-  }));
-  for (const one of all) assert.deepEqual(one, all[0]);
-  assert.ok(Math.abs(all[0].center - 180) <= 1, `centered at ${all[0].center}`);
-  await context.close();
 });
 
 test("the menu stays when you follow any of its links, and while you scroll", { skip }, async () => {

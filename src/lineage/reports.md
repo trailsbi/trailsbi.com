@@ -12,7 +12,7 @@ order: 4
 breadcrumbs:
   - { name: Docs, url: /docs/ }
 figure:
-  img: /img/rs-reports.jpg
+  img: /samples/img/rs-reports.jpg
   alt: "TrailsBI Reports view on Microsoft's Regional Sales sample"
   width: 1600
   height: 900

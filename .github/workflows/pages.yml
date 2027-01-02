@@ -28,7 +28,10 @@ jobs:
     outputs:
       indexnow-urls: ${{ steps.indexnow.outputs.urls }}
     steps:
+      # Full history, for each docs page's Updated date (git log; design decision, 2 Jan 2027).
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       # The tool's CHANGELOG gives the current version, the changelog page and the roadmap's
       # Shipped list. Read it at the latest release tag, not main, so the site never shows a

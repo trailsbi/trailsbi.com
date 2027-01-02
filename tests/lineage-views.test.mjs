@@ -68,10 +68,12 @@ test("visual page links to the Marketplace listing and the visual's releases", (
   assert.ok(hrefs.includes(site.visualRepo + "/releases/latest"));
 });
 
-// The docs home's Lineage section shows the six views as cards, each with its own drawing (the user, 9 Dec
-// 2026); the Lineage guides (Workspaces, Leave pages out, Show it in Power BI, Saved runs) are in the menu.
-test("docs home: the Lineage section is the six views' cards, each with its own drawing", () => {
+// The docs home's Lineage section: every page of the section as a text card, views first, as the docs home board
+// lays it out (design decision, 2 Jan 2027).
+test("docs home: the Lineage section is a text card for each of its pages, the six views first", () => {
   const sec = page("/docs/").querySelectorAll(".docs-main section").find((s) => s.querySelector("h2")?.text.trim() === "Lineage");
-  const cards = sec.querySelectorAll(".docs-cards > li").map((c) => [c.querySelector("h3 a").getAttribute("href"), c.querySelector("svg")?.getAttribute("class")]);
-  assert.deepEqual(cards, ["lineage", "workspace", "model", "reports", "health", "ai-readiness"].map((v) => [`/lineage/${v === "lineage" ? "graph" : v}/`, `da da-view-${v}`]));
+  const cards = sec.querySelectorAll(".docs-cards > li").map((c) => c.querySelector("h3 a").getAttribute("href"));
+  assert.deepEqual(cards.slice(0, 6), ["lineage", "workspace", "model", "reports", "health", "ai-readiness"].map((v) => `/lineage/${v === "lineage" ? "graph" : v}/`));
+  assert.ok(cards.length > 6, cards.join(" "));
+  assert.equal(sec.querySelectorAll("svg").length, 0);
 });
