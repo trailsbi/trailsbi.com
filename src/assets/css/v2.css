@@ -232,6 +232,19 @@
 .p-health ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--tb-ui-s-size); color: var(--tb-text); }
 .p-new { background: var(--tb-danger-subtle); color: var(--tb-danger); }
 .p-fixed { background: var(--tb-success-subtle); color: var(--tb-success); }
+/* Diff's panels with the tool's entity icons (design decision, 2 Jan 2027). */
+.h-ent { display: inline-flex; align-items: baseline; gap: 4px; font-weight: 500; color: var(--tb-text-emphasis); }
+.h-ent svg { width: 14px; height: 14px; flex: none; align-self: center; color: var(--c, currentColor); fill: none; stroke: currentColor; stroke-width: var(--tb-icon-stroke, 1.75); stroke-linecap: round; stroke-linejoin: round; }
+.h-note { color: var(--tb-text-subtle); font-weight: 400; }
+.p-cause .h-ent { color: inherit; }
+.h-verdict .tb-icon { width: 18px; height: 18px; flex: none; }
+.p-changed td { vertical-align: top; }
+.p-changed .p-dax { margin-top: 8px; }
+.p-changed .p-effect { margin: 0; }
+.p-health li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.p-pr-title { display: flex; align-items: center; gap: 8px; }
+.p-pr-title .tb-icon { width: 20px; height: 20px; flex: none; }
+.p-pr-sum { margin: 0 0 12px; padding-left: 18px; font-size: var(--tb-ui-s-size); color: var(--tb-text); }
 .p-pr { border: 1px solid var(--tb-border); border-radius: var(--tb-radius-xl); background: var(--tb-surface); overflow: hidden; }
 .p-pr .h-from { margin: 0; padding: 10px 16px 14px; }
 .p-pr-head { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--tb-border); background: var(--tb-surface-muted); font-size: var(--tb-ui-s-size); color: var(--tb-text-subtle); }
@@ -253,6 +266,7 @@
 .p-health-window { margin-top: 40px; width: 100%; aspect-ratio: 16 / 9; }
 /* The Lineage board (design decision, 2 Jan 2027): a caption under the hero window; parts of the page at their
    own size on a card; the views as tabs over one big window; Health's top in a grey box. */
+.h-caption:not(.on) { visibility: hidden; } /* home: the caption goes with the Lineage picture */
 .p-caption { margin: 12px 0 0; text-align: center; font-size: var(--tb-ui-s-size); color: var(--tb-text-subtle); }
 .p-part { margin: 0 auto; width: var(--w); max-width: 100%; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-xl); background: var(--tb-surface); box-shadow: var(--tb-shadow-selected); overflow: hidden; }
 /* Each part at its own size (src/_data/linShots.json, from tools/lineage-page-screens.mjs). */

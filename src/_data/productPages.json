@@ -77,14 +77,14 @@
     "show": "health"
    },
    {
-    "h": "On every pull request.",
-    "p": "The Diff action posts the same report on each pull request. Run it in a build, or locally as Markdown or JSON, against a saved run or another folder.",
-    "show": "pr"
-   },
-   {
     "h": "In the terminal too.",
     "p": "The command prints the report and writes the page next to it. It saves no run and changes none of the project files.",
     "show": "terminal"
+   },
+   {
+    "h": "On every pull request.",
+    "p": "The Diff action posts the same report on each pull request. Run it in a build, or locally as Markdown or JSON, against a saved run or another folder.",
+    "show": "pr"
    }
   ]
  },

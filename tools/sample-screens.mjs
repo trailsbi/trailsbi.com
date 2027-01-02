@@ -27,7 +27,7 @@ const ALL = {
 // TRAILSBI_SAMPLES=cma,ss draws only those samples (and ws only when it is named).
 const WANT = (process.env.TRAILSBI_SAMPLES || "").split(",").filter(Boolean);
 const PICKS = Object.fromEntries(Object.entries(ALL).filter(([id]) => !WANT.length || WANT.includes(id)));
-const DARK = new Set(["ss-lineage", "ss-trace", "ss-graph", "ss-model", "ss-reports", "ss-health", "ws-overview", "ss-cards", "ss-mono", "rs-trace"]);
+const DARK = new Set(["cma-trace", "ss-lineage", "ss-trace", "ss-graph", "ss-model", "ss-reports", "ss-health", "ws-overview", "ss-cards", "ss-mono", "rs-trace"]);
 // Views drawn for one sample only: the Lineage page's own pictures, so no picture shows twice there (the user,
 // 31 Dec 2026). Cards: Store Sales on the Map in Detailed with Details closed, every card's counts in view.
 // Mono: Store Sales in Compact with entity color off.

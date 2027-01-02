@@ -37,6 +37,8 @@ bodyClass: home
     {%- endfor %}
     <figcaption class="vh">{{ screens.lineage.alt }}</figcaption>
   </figure>
+  {#- The board's caption under the window (design decision, 2 Jan 2027), for the Lineage picture it opens on. #}
+  <p class="p-caption h-caption on" data-pane="lineage" aria-hidden="true">{{ screens.lineage.alt }}</p>
 </section>
 
 <section class="h-sec">
@@ -123,7 +125,7 @@ bodyClass: home
     <p>Lineage draws the whole chain from data source to visual. Select a measure and everything that feeds it and everything that uses it lights up, with the DAX and the Power Query steps in one pane.</p>
     <a class="tb-card__link" href="/lineage/">See Lineage <span aria-hidden="true">→</span></a>
   </div>
-  <figure class="h-window tb-window h-window-s">{{ screen("lineage", "h-shot") }}</figure>
+  <figure class="h-window tb-window h-window-s">{{ screen("lineage-follow", "h-shot") }}</figure>
 </section>
 
 <section class="h-sec h-feature">

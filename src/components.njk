@@ -83,38 +83,44 @@
       {%- elif r.show == "verdicts" %}
       <div class="h-verdicts">
         <p class="h-verdict h-v-bad">{{ icon("missing") }}<span>{{ f.diffHeadline }}</span></p>
-        <p class="h-verdict h-v-warn"><span>Nothing TrailsBI checks breaks. 3 visuals may show different numbers.</span></p>
-        <p class="h-verdict h-v-ok"><span>Nothing TrailsBI checks breaks.</span></p>
+        <p class="h-verdict h-v-warn">{{ icon("missing") }}<span>Nothing TrailsBI checks breaks. 3 visuals may show different numbers.</span></p>
+        <p class="h-verdict h-v-ok">{{ icon("ui_check") }}<span>Nothing TrailsBI checks breaks.</span></p>
         <ul class="p-counts">{% for l in f.diffSummary %}{% if not l.startsWith("Health") %}<li>{{ l }}</li>{% endif %}{% endfor %}</ul>
       </div>
       {%- elif r.show == "breaks" %}
+      {#- The Diff board's panels (design decision, 2 Jan 2027): the tool's entity icons on each name. #}
       <div class="h-panel p-breaks">
-        <p class="p-panel-h">Broken by this change</p>
+        <p class="p-panel-h">Broken by this change <span class="tb-count">{{ f.breaks.length }}</span></p>
         {%- for b in f.breaks %}
-        <div class="p-break"><p class="p-cause">{{ b.cause }} breaks:</p><ul>{% for w in b.what %}<li>{{ w }}</li>{% endfor %}</ul></div>
+        <div class="p-break"><p class="p-cause">{{ b.cause | entCause | safe }} breaks:</p><ul>{% for w in b.what %}<li>{{ w | entWhere | safe }}</li>{% endfor %}</ul></div>
         {%- endfor %}
       </div>
       {%- elif r.show == "code" %}
-      {%- for ch in f.changes %}{% if ch.code.length %}
-      <div class="h-panel p-change">
-        <p class="p-panel-h"><span class="tb-badge p-badge">{{ ch.verb }}</span> {{ ch.what }}</p>
-        <pre class="tb-codeblock p-dax" tabindex="0">{% for l in ch.code %}<span class="{{ 'p-del' if l.startsWith('-') else 'p-add' }}">{{ l }}</span>
-{% endfor %}</pre>
-        <p class="p-effect">{{ ch.effect | capitalize }}</p>
-      </div>
-      {%- endif %}{% endfor %}
+      <div class="tb-table-wrap p-changed"><table class="tb-table h-table">
+        <thead><tr><th scope="col">What changed <span class="tb-count">{{ (f.changes | withCode).length }}</span></th><th scope="col">What</th><th scope="col">Effect</th></tr></thead>
+        <tbody>
+        {%- for ch in f.changes %}{% if ch.code.length %}
+        <tr><td>{{ ch.verb }}</td><td>{{ ch.what | entObject | safe }}
+          <pre class="tb-codeblock p-dax" tabindex="0">{% for l in ch.code %}<span class="{{ 'p-del' if l.startsWith('-') else 'p-add' }}">{{ l }}</span>
+{% endfor %}</pre></td><td class="p-effect">{{ ch.effect | capitalize }}</td></tr>
+        {%- endif %}{% endfor %}
+        </tbody>
+      </table></div>
       {%- elif r.show == "health" %}
       <div class="h-panel p-health">
-        <ul>{% for l in f.health %}{% if loop.index <= 8 %}{% set parts = l.split(": ") %}<li><span class="tb-badge {{ 'p-new' if parts[0] == 'New' else 'p-fixed' }}">{{ parts[0] }}</span> {{ parts.slice(1).join(": ") }}</li>{% endif %}{% endfor %}</ul>
-        <p class="h-from">{{ f.health.length - 8 }} more in the report.</p>
+        <p class="p-panel-h">Health and readiness</p>
+        <ul>{% for l in f.health %}{% if loop.index <= 6 %}<li>{{ l | entFinding | safe }}</li>{% endif %}{% endfor %}</ul>
+        {%- set ready = (f.diffSummary | last).split("Structural readiness ")[1] %}
+        <p class="h-from">{% if ready %}Structural readiness {{ ready }}. {% endif %}{{ f.health.length - 6 }} more in the report.</p>
       </div>
       {%- elif r.show == "pr" %}
       <div class="p-pr">
         <p class="p-pr-head"><span class="p-pr-bot">TrailsBI Diff</span> commented</p>
         <div class="p-pr-body">
-          <p class="p-pr-title">{{ f.diffHeadline }}</p>
+          <p class="p-pr-title">{{ icon("missing") }}<span>{{ f.diffHeadline }}</span></p>
+          <ul class="p-pr-sum">{% for l in f.diffSummary %}{% if not l.startsWith("Health") %}<li>{{ l }}</li>{% endif %}{% endfor %}</ul>
           <p class="p-panel-h">Broken by this change</p>
-          {%- for b in f.breaks %}<p class="p-cause">{{ b.cause }} breaks:</p><ul>{% for w in b.what %}<li>{{ w }}</li>{% endfor %}</ul>{% endfor %}
+          {%- for b in f.breaks %}<p class="p-cause">{{ b.cause | entCause | safe }} breaks:</p><ul>{% for w in b.what %}<li>{{ w | entWhere | safe }}</li>{% endfor %}</ul>{% endfor %}
         </div>
         <p class="h-from">A shortened example of the comment. The action posts the whole report.</p>
       </div>

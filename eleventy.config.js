@@ -1,5 +1,6 @@
 // Eleventy configuration for trailsbi.com. Input src/, output _site/.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import * as entities from "./lib/entities.js";
 import { dirname, join, resolve } from "node:path";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import yaml from "js-yaml";
@@ -56,6 +57,11 @@ export default function (eleventyConfig) {
   // Markdown for strings that come from data (the tool's CHANGELOG), and small list helpers.
   const md = markdownIt({ html: false, linkify: true });
   eleventyConfig.addFilter("releaseChanges", releaseChanges);
+  eleventyConfig.addFilter("entCause", entities.cause);
+  eleventyConfig.addFilter("entWhere", entities.where);
+  eleventyConfig.addFilter("entObject", entities.object);
+  eleventyConfig.addFilter("entFinding", entities.finding);
+  eleventyConfig.addFilter("withCode", (changes = []) => changes.filter((c) => c.code && c.code.length));
   eleventyConfig.addFilter("md", (text = "") => md.render(text));
   eleventyConfig.addFilter("firstLine", (text = "") => {
     const line = text.split("\n").find((l) => l.trim().startsWith("- ")) || "";

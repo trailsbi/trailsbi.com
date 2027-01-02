@@ -1,11 +1,11 @@
 {
  "_note": "Pictures of the tool in the 2.0 site's product windows and cards, one per theme. src/img/tool/ comes from tools/tool-screens.mjs (the Shop test project); src/samples/img/ from tools/sample-screens.mjs (Microsoft's samples). Both are the 2.0 tool's own pages, drawn in CI.",
  "lineage": {
-  "light": "/samples/img/ss-trace.jpg",
-  "dark": "/samples/img/ss-trace-dark.jpg",
+  "light": "/samples/img/lin-hero.jpg",
+  "dark": "/samples/img/lin-hero-dark.jpg",
   "width": 1600,
   "height": 900,
-  "alt": "The Store Sales sample in TrailsBI Lineage: Total Sales Var selected, with what feeds it and what depends on it."
+  "alt": "The Competitive Marketing Analysis sample in TrailsBI Lineage, Compact view: Units Previous Year selected, with what feeds it and what depends on it."
  },
  "scan": {
   "light": "/img/tool/scan-light.jpg",
@@ -181,5 +181,12 @@
   "width": 1600,
   "height": 900,
   "alt": "The Multiple Workspaces sample with Scope open: the semantic models and reports of two workspaces, to pick which ones the views read."
+ },
+ "lineage-follow": {
+  "light": "/samples/img/cma-trace.jpg",
+  "dark": "/samples/img/cma-trace-dark.jpg",
+  "width": 1600,
+  "height": 900,
+  "alt": "The Competitive Marketing Analysis sample in TrailsBI Lineage, Detailed view: the measure Revenue traced, with its DAX, its data source and the 12 things that depend on it in the Details pane."
  }
 }
