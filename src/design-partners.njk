@@ -4,7 +4,7 @@ permalink: /design-partners/
 title: Design partners | TrailsBI
 description: Help shape what comes next in TrailsBI. Who design partners are, what you get, what we ask of you, and how to write to us.
 extraCss: [pages.css]
-bodyClass: box-page no-frame
+bodyClass: box-page no-frame dp-page
 breadcrumbs: [{ name: Design partners, url: /design-partners/ }]
 mail:
   subject: TrailsBI - Design Partner Opportunity
@@ -32,33 +32,36 @@ mail:
 <div class="write">
   <a class="btn" href="{{ site.partnerBooking }}" data-goatcounter-click="book-call">Book 30 minutes</a>
   <a class="btn quiet" data-goatcounter-click="email-us" href="mailto:{{ site.partnerEmail }}?subject={{ mail.subject | urlencode }}&amp;body={{ mail.body | replace("\n", "\r\n") | urlencode }}">Email us</a>
-  {{ cmd("partner-email", site.partnerEmail) }}
 </div>
+<div class="dp-mail">{{ cmd("partner-email", site.partnerEmail) }}</div>
 
-{#- The lists as the Articles page's cards (the user, 9 Dec 2026), three to a row. -#}
+{#- As the Design partners board lays it out (design decision, 2 Jan 2027): a centered top, the roles as
+    cards with an entity icon, what you get as one numbered grid, and what we ask as two boxes. -#}
 <h2>Is this you?</h2>
 <ul class="post-cards box-cards">
-  <li class="card"><h3>You build</h3><p class="post-lede">Finding where a number comes from takes longer than building the next one.</p></li>
-  <li class="card"><h3>You inherit</h3><p class="post-lede">Somebody left, and now you own a model and thirty reports that nobody can explain.</p></li>
-  <li class="card"><h3>You lead</h3><p class="post-lede">Your team works on the same models, and the map of it all is in your head.</p></li>
-  <li class="card"><h3>You govern</h3><p class="post-lede">You answer for Power BI across the company, and can't see what depends on what.</p></li>
-  <li class="card"><h3>You consult</h3><p class="post-lede">Every client is a new maze, and the first week goes into drawing it.</p></li>
-  <li class="card"><h3>You prepare for AI</h3><p class="post-lede">You want Copilot and agents to give answers that people can trust.</p></li>
+  <li class="card"><span class="dp-icon"><svg class="dp-ic dp-ic--measure" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3" rx=".8"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg></span><h3>You build</h3><p class="post-lede">Finding where a number comes from takes longer than building the next one.</p></li>
+  <li class="card"><span class="dp-icon"><svg class="dp-ic dp-ic--table" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.75h18M9 4v16M15 4v16"/></svg></span><h3>You inherit</h3><p class="post-lede">Somebody left, and now you own a model and thirty reports that nobody can explain.</p></li>
+  <li class="card"><span class="dp-icon"><svg class="dp-ic dp-ic--page" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h11l5 5v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M16 5v3.5A1.5 1.5 0 0 0 17.5 10H21"/><path d="M7 12.5h5M7 15.5h8"/></svg></span><h3>You lead</h3><p class="post-lede">Your team works on the same models, and the map of it all is in your head.</p></li>
+  <li class="card"><span class="dp-icon"><svg class="dp-ic dp-ic--source" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>You govern</h3><p class="post-lede">You answer for Power BI across the company, and can't see what depends on what.</p></li>
+  <li class="card"><span class="dp-icon"><svg class="dp-ic dp-ic--query" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M4 9.5h16M10 4v5.5"/><path d="M2 18h7M6 15l3 3-3 3"/></svg></span><h3>You consult</h3><p class="post-lede">Every client is a new maze, and the first week goes into drawing it.</p></li>
+  <li class="card"><span class="dp-icon"><svg class="dp-ic dp-ic--visual" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><rect x="5" y="11" width="3.5" height="10" rx=".6"/><rect x="10.25" y="5" width="3.5" height="16" rx=".6"/><rect x="15.5" y="14" width="3.5" height="7" rx=".6"/></svg></span><h3>You prepare for AI</h3><p class="post-lede">You want Copilot and agents to give answers that people can trust.</p></li>
 </ul>
 
 <h2>What you get</h2>
-<ul class="post-cards box-cards">
-  <li class="card"><h3>Your worst task, rethought</h3><p class="post-lede">Bring the one you dread. We work out together what it would take to make it disappear.</p></li>
-  <li class="card"><h3>Your Power BI, mapped</h3><p class="post-lede">We help you run TrailsBI on your own projects and read what it finds with you. Your files stay with you.</p></li>
-  <li class="card"><h3>First look</h3><p class="post-lede">You try new ideas while they can still change.</p></li>
-  <li class="card"><h3>A say in the roadmap</h3><p class="post-lede">You see what we plan, and tell us what should come first, and what shouldn't come at all.</p></li>
-  <li class="card"><h3>The maker on the line</h3><p class="post-lede">You talk to the person who writes the code, not to a support queue.</p></li>
-  <li class="card"><h3>Your name on it, or not</h3><p class="post-lede">We credit you if you like, and say nothing if you don't.</p></li>
+<ul class="dp-grid">
+  <li><p class="dp-num">01</p><h3>Your worst task, rethought</h3><p class="post-lede">Bring the one you dread. We work out together what it would take to make it disappear.</p></li>
+  <li><p class="dp-num">02</p><h3>Your Power BI, mapped</h3><p class="post-lede">We help you run TrailsBI on your own projects and read what it finds with you. Your files stay with you.</p></li>
+  <li><p class="dp-num">03</p><h3>First look</h3><p class="post-lede">You try new ideas while they can still change.</p></li>
+  <li><p class="dp-num">04</p><h3>A say in the roadmap</h3><p class="post-lede">You see what we plan, and tell us what should come first, and what shouldn't come at all.</p></li>
+  <li><p class="dp-num">05</p><h3>The maker on the line</h3><p class="post-lede">You talk to the person who writes the code, not to a support queue.</p></li>
+  <li><p class="dp-num">06</p><h3>Your name on it, or not</h3><p class="post-lede">We credit you if you like, and say nothing if you don't.</p></li>
 </ul>
 
 <h2>What we ask</h2>
-<p>Half an hour to start. After that, try things that aren't finished, and be blunt about them.</p>
-
-<div class="card note box-note">
-  <p><strong>Don't send project files, screenshots or a client's names.</strong> We never need them. Your email and our notes from it are used only for this, and deleted when you ask. See the <a href="/privacy/">privacy policy</a>.</p>
+<div class="dp-ask">
+  <div class="dp-ask-time"><p>Half an hour to start. After that, try things that aren't finished, and be blunt about them.</p></div>
+  <div class="dp-ask-files">
+    <p class="dp-ask-head"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg>Keep your files</p>
+    <p><strong>Don't send project files, screenshots or a client's names.</strong> We never need them. Your email and our notes from it are used only for this, and deleted when you ask. See the <a href="/privacy/">privacy policy</a>.</p>
+  </div>
 </div>
